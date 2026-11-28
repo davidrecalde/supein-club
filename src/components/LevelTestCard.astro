@@ -175,7 +175,7 @@ const bars = (seed: number) => Array.from({ length: 40 }, (_, i) => Math.round(2
           <p class="lt3-est-desc" data-est-desc></p>
           <p class="lt3-near" data-near hidden><TrendingUp size={17} /><span></span></p>
         </div>
-        <p class="lt3-disc"><Info size={18} /><span>この結果は、{total}問の回答から推定した<b>目安</b>です。公式のレベル認定試験ではありません。スペイン語力を公式に証明するには、セルバンテス文化センターの<b>DELE</b>が必要です。</span></p>
+        <p class="lt3-disc"><Info size={18} /><span>この結果は、{total}問の回答から推定した<b>目安</b>です。公式のレベル認定試験ではありません。スペイン語力を公式に証明したい場合は、<a href="/language/learn-spanish/dele/">DELE</a>などの公式試験を受験してください。</span></p>
         <div class="lt3-skills">
           {skills.map((s) => (
             <div class="lt3-sk" data-skill-box={s}><p>{SKILL_LABEL[s]}</p><b><span data-ok>0</span><small> / <span data-total>0</span></small></b><i><u data-fill></u></i></div>
@@ -761,6 +761,7 @@ const bars = (seed: number) => Array.from({ length: 40 }, (_, i) => Math.round(2
   .lt3-near[hidden] { display: none !important; }
   .lt3-disc { display: flex; gap: 12px; margin-top: 28px !important; padding: 16px 18px; border-left: 4px solid var(--lt3-navy); border-radius: 0 12px 12px 0; background: var(--lt3-soft); font-size: 13.5px; line-height: 1.8; color: #3a4654; }
   .lt3-disc svg { margin-top: 3px; color: var(--lt3-navy); }
+  .lt3-disc a { color: var(--lt3-navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .lt3-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 24px; }
   .lt3-sk { padding: 12px 14px; border: 1px solid var(--lt3-rule); border-radius: 12px; }
   .lt3-sk p { font-size: 12.5px; font-weight: 700; color: var(--lt3-mute); }
