@@ -76,7 +76,7 @@ const MONTHS = [
   { cluster: 'september-festivals', fest: 'ラ・メルセ祭', headline: 'ワイン収穫祭とバルセロナのラ・メルセ祭' },
   { cluster: 'october-festivals', fest: 'エル・ピラール祭', headline: 'エル・ピラール祭とスペイン国家の日' },
   { cluster: 'november-festivals', fest: 'カスタニャーダ・マゴスト', headline: '焼き栗のカスタニャーダ・マゴストと諸聖人の日' },
-  { cluster: 'december-festivals', fest: 'クリスマスと大晦日', headline: 'クリスマスマーケットと大晦日の12粒のブドウ' },
+  { cluster: 'december-festivals', fest: 'クリスマスと大晦日', headline: 'クリスマスマーケット、ベレン、大晦日の12粒のブドウ' },
 ];
 const months = (await Promise.all(MONTHS.map(async (m, i) => {
   const a = articles.find((x) => x.data.cluster === m.cluster && slugOf(x) === m.cluster);
