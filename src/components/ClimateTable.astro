@@ -1,0 +1,69 @@
+---
+// Tabla del clima de un mes en 6 ciudades (serie /travel/best-season/). Datos: src/data/climate.ts (AEMET).
+import { CITIES, CLIMATE_PERIOD, MONTH_NAMES } from '../data/climate';
+
+interface Props {
+  month: number; // 1–12
+}
+const { month } = Astro.props;
+const i = month - 1;
+const fmt = (n: number) => n.toFixed(1);
+---
+<div class="climate-table">
+  <table>
+    <caption>{MONTH_NAMES[i]}の平年値（AEMET、{CLIMATE_PERIOD}）</caption>
+    <thead>
+      <tr>
+        <th scope="col">都市</th>
+        <th scope="col">最高気温</th>
+        <th scope="col">最低気温</th>
+        <th scope="col">降水量</th>
+        <th scope="col">雨の日</th>
+        <th scope="col">日照時間</th>
+      </tr>
+    </thead>
+    <tbody>
+      {CITIES.map((c) => {
+        const d = c.months[i];
+        return (
+          <tr>
+            <th scope="row">{c.name}</th>
+            <td>{fmt(d.tmax)}℃</td>
+            <td>{fmt(d.tmin)}℃</td>
+            <td>{d.rain}mm</td>
+            <td>{fmt(d.rainDays)}日</td>
+            <td>{d.sun === null ? '—' : `${d.sun}時間`}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+  <p class="climate-note">
+    最高・最低気温は月の平均。雨の日は降水量1mm以上の日数。出典：
+    {CITIES.map((c, k) => (
+      <>
+        <a href={c.url} target="_blank" rel="nofollow noopener noreferrer">{c.station}</a>{k < CITIES.length - 1 ? '、' : ''}
+      </>
+    ))}
+    （スペイン気象庁AEMET）。
+  </p>
+</div>
+
+<style>
+  .climate-table { overflow-x: auto; margin: 24px 0; }
+  .climate-table table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+  .climate-table caption { caption-side: top; text-align: left; font-weight: 700; color: #002147; padding: 0 0 8px; }
+  .climate-table th, .climate-table td { padding: 8px 10px; border-bottom: 1px solid #e5e7eb; text-align: right; white-space: nowrap; }
+  .climate-table thead th { background: #002147; color: #fff; font-weight: 600; text-align: right; }
+  .climate-table thead th:first-child, .climate-table tbody th { text-align: left; }
+  .climate-table tbody th, .climate-table tbody td { background: #fff; color: #1A1A1A; }
+  .climate-table tbody th { font-weight: 600; }
+  .climate-table tbody tr:nth-child(even) th, .climate-table tbody tr:nth-child(even) td { background: #FAFAF8; }
+  @media (max-width: 640px) {
+    .climate-table table { font-size: 12.5px; min-width: 0; }
+    .climate-table th, .climate-table td { padding: 7px 4px; }
+    .climate-table thead th { white-space: normal; line-height: 1.3; }
+  }
+  .climate-note { font-size: 12px; color: #6b7280; margin-top: 8px; line-height: 1.6; }
+  .climate-note a { color: inherit; }
+</style>

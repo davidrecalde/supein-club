@@ -84,6 +84,12 @@ const articles = defineCollection({
     readingTime: z.number().optional(),
     heroImage: image().optional(),
     heroImageAlt: z.string().optional(),
+    // Imagen principal con licencia libre (Wikimedia Commons…): autor y licencia («Autor / CC BY-SA 4.0»),
+    // página de la obra y texto de la licencia. Se muestran bajo la imagen y van al ImageObject del schema
+    // en lugar del «© supein.club» por defecto.
+    heroImageCredit: z.string().optional(),
+    heroImageCreditUrl: z.string().url().optional(),
+    heroImageLicenseUrl: z.string().url().optional(),
     video: z.object({
       youtubeId: z.string(),
       /** YouTubeへの実際のアップロード日。省略時はpubDateを代用（SEO.astro参照）。 */

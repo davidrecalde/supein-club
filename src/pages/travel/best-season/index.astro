@@ -5,37 +5,100 @@ import SEO from '../../../components/SEO.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import LineBanner from '../../../components/LineBanner.astro';
+import ClimateChart from '../../../components/ClimateChart.astro';
+import { CITIES, MONTH_NAMES, MONTH_SLUGS } from '../../../data/climate';
 
 const articles = await getCollection('articles', ({ data }) => !data.draft && data.pillar === 'travel' && data.cluster === 'best-season');
-const sorted = articles.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const slugOf = (a: (typeof articles)[number]) => a.id.replace(/\.(md|mdx)$/, '').split('/')[2] ?? a.data.cluster;
+const published = new Set(articles.map(slugOf));
+// Los meses en orden de calendario (enero → diciembre), no por fecha de publicación.
+const sorted = [...articles].sort((a, b) => MONTH_SLUGS.indexOf(slugOf(a)) - MONTH_SLUGS.indexOf(slugOf(b)));
+
+const city = (id: string) => CITIES.find((c) => c.id === id)!;
+const madrid = city('madrid'), sevilla = city('sevilla'), bilbao = city('bilbao');
+const months = MONTH_NAMES.map((name, i) => ({
+  name,
+  slug: MONTH_SLUGS[i],
+  live: published.has(MONTH_SLUGS[i]),
+  madrid: madrid.months[i],
+  sevilla: sevilla.months[i],
+  bilbao: bilbao.months[i],
+}));
 
 const breadcrumbs = [
   { name: 'ホーム', url: '/' },
   { name: 'スペイン旅行', url: '/travel/' },
   { name: 'ベストシーズン', url: '/travel/best-season/' },
 ];
+const title = 'スペイン旅行のベストシーズン｜月別の気温・服装・祝日ガイド';
+const description = 'スペイン旅行のベストシーズンは春（4〜6月）と秋（9〜10月）。マドリード、バルセロナ、セビリアなど6都市の月別の気温をグラフで比較し、各月の服装や祝日、旅のポイントを月別ガイドで紹介します。';
 ---
 <BaseLayout>
-  <SEO slot="seo" title="スペイン旅行 ベストシーズン・月別気候ガイド" description="スペイン旅行のベストシーズンは春（4〜6月）と秋（9〜10月）です。月別の気候・気温・降水量と観光のポイント、避けたい真夏の猛暑や観光地の混雑時期、地域ごとの気候の違い、服装の目安、祝祭日の情報まで、旅程を組む際の参考として詳しく解説します。" canonical="https://supein.club/travel/best-season/" breadcrumbs={breadcrumbs} robots={sorted.length > 0 ? 'index, follow' : 'noindex, follow'} />
+  <SEO slot="seo" title={title} description={description} canonical="https://supein.club/travel/best-season/" breadcrumbs={breadcrumbs} robots={sorted.length > 0 ? 'index, follow' : 'noindex, follow'} />
   <section class="bg-navy text-white py-12 px-4">
     <div class="max-w-4xl mx-auto">
       <Breadcrumb items={breadcrumbs} dark />
-      <h1 class="font-serif text-3xl md:text-4xl font-bold leading-tight mt-4">スペイン旅行 ベストシーズン</h1>
-      <p class="text-white/80 text-lg mt-3 max-w-2xl">月別の気候・観光シーズン・混雑状況を把握して、最高のスペイン旅行を計画しよう。</p>
+      <h1 class="font-serif text-3xl md:text-4xl font-bold leading-tight mt-4">スペイン旅行のベストシーズン</h1>
+      <p class="text-white/80 text-lg mt-3 max-w-2xl">月ごとの気温や雨、祝日を知って、旅の時期を決めよう。12か月の旅行ガイドを順次公開しています。</p>
     </div>
   </section>
-  <section class="max-w-7xl mx-auto px-4 py-12">
-    {sorted.length > 0 ? (
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {sorted.map((a) => {
-          const parts = a.id.replace(/\.(md|mdx)$/, '').split('/');
-          const slug = parts[2] ?? a.data.cluster;
-          return <ArticleCard title={a.data.title} description={a.data.description} href={`/travel/best-season/${slug}/`} pillar="travel" image={a.data.image} imageAlt={a.data.imageAlt} heroImage={a.data.heroImage} heroImageAlt={a.data.heroImageAlt} pubDate={a.data.pubDate} />;
-        })}
-      </div>
-    ) : (
-      <p class="text-muted text-center py-12">記事を準備中です。近日公開予定。</p>
-    )}
+
+  <section class="max-w-4xl mx-auto px-4 py-12 bs-prose">
+    <h2>スペイン旅行に向いているのはいつ？</h2>
+    <p>スペインは地域によって気候が大きく違います。多くの旅行者にとって過ごしやすいのは、春（4〜6月）と秋（9〜10月）です。下のグラフは、スペイン気象庁（AEMET）の平年値による月別の平均最高気温です。</p>
+    <ClimateChart />
+    <ul class="bs-seasons">
+      <li><b>春（3〜5月）</b>：マドリードの平均最高気温は3月の16℃から5月の22℃へ。観光にちょうどよい季節ですが、3〜4月のセマナ・サンタ（聖週間）は各地が混み合います。</li>
+      <li><b>夏（6〜8月）</b>：7月の平均最高気温はセビリアで36℃、マドリードで32℃。南部や内陸は日中の暑さが厳しく、北部のビルバオは25℃前後と比較的過ごしやすい時期です。</li>
+      <li><b>秋（9〜11月）</b>：9月はまだ暑さが残り、10〜11月は雨が増えます（バルセロナの10月の降水量は平均91mm）。</li>
+      <li><b>冬（12〜2月）</b>：マドリードの平均最低気温は3℃前後まで下がりますが、カナリア諸島のテネリフェは最高気温21〜22℃と暖かいままです。</li>
+    </ul>
+    <p>渡航前の基本情報は<a href="/travel/spain-travel-basics/">「スペイン旅行の基本情報完全ガイド」</a>、1年の祭りの日程は<a href="/culture/traditions/">「スペインの祭り完全ガイド」</a>でまとめています。</p>
+
+    <h2>月別ガイド</h2>
+    <p>各月の数字は、マドリードの平均最高／最低気温、セビリアの平均最高気温、ビルバオの雨の日数（降水量1mm以上）です。</p>
+    <ol class="bs-months">
+      {months.map((mo) => {
+        const body = (
+          <>
+            <span class="bs-name">{mo.name}</span>
+            <span class="bs-stat">マドリード {mo.madrid.tmax.toFixed(0)}℃／{mo.madrid.tmin.toFixed(0)}℃</span>
+            <span class="bs-stat">セビリア {mo.sevilla.tmax.toFixed(0)}℃ · ビルバオの雨 {mo.bilbao.rainDays.toFixed(0)}日</span>
+            <span class="bs-status">{mo.live ? 'ガイドを読む' : '準備中'}</span>
+          </>
+        );
+        return <li class={mo.live ? 'is-live' : ''}>{mo.live ? <a href={`/travel/best-season/${mo.slug}/`}>{body}</a> : <div>{body}</div>}</li>;
+      })}
+    </ol>
   </section>
+
+  {sorted.length > 0 && (
+    <section class="max-w-7xl mx-auto px-4 pb-12">
+      <h2 class="font-serif text-2xl font-bold text-navy mb-6">公開中の月別ガイド</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {sorted.map((a) => (
+          <ArticleCard title={a.data.title} description={a.data.description} href={`/travel/best-season/${slugOf(a)}/`} pillar="travel" image={a.data.image} imageAlt={a.data.imageAlt} heroImage={a.data.heroImage} heroImageAlt={a.data.heroImageAlt} pubDate={a.data.pubDate} />
+        ))}
+      </div>
+    </section>
+  )}
   <LineBanner slim />
 </BaseLayout>
+
+<style>
+  .bs-prose h2 { font-size: 1.5rem; font-weight: 700; color: #002147; margin: 2.5rem 0 1rem; }
+  .bs-prose h2:first-child { margin-top: 0; }
+  .bs-prose p { line-height: 1.9; margin: 0 0 1rem; color: #1A1A1A; }
+  .bs-prose a { color: #C8102E; text-decoration: underline; text-underline-offset: 3px; }
+  .bs-seasons { margin: 1.5rem 0; padding-left: 1.2rem; line-height: 1.9; }
+  .bs-seasons li { margin-bottom: .5rem; }
+  .bs-months { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 768px) { .bs-months { grid-template-columns: repeat(4, 1fr); } }
+  .bs-months li > a, .bs-months li > div { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 12px; border: 1px solid #e5e7eb; background: #fff; height: 100%; text-decoration: none; color: #1A1A1A; }
+  .bs-months li.is-live > a { border-color: #002147; box-shadow: 0 2px 10px rgba(0,33,71,.08); }
+  .bs-months li.is-live > a:hover { border-color: #C8102E; }
+  .bs-name { font-size: 1.25rem; font-weight: 700; color: #002147; }
+  .bs-stat { font-size: 12px; color: #4b5563; line-height: 1.5; }
+  .bs-status { margin-top: 6px; font-size: 12px; font-weight: 700; color: #9ca3af; }
+  .is-live .bs-status { color: #C8102E; }
+</style>

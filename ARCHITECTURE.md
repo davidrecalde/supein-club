@@ -307,6 +307,17 @@ El `srcset` (480/800/1200) es para el navegador; el schema es para Google y no l
 - **Notas de prensa:** antes su og:image era el logo de la web; ahora es su imagen a 1200 px, con `srcset` en la página. El aniversario (2026-05-30) y el jurado de la paella (2026-06-07) no tienen original grande: su 16:9 es una ampliación.
 - **Verificación (2026-11-10):** 430 páginas con imagen, 1290 `ImageObject` con medidas iguales a las del archivo, imagen principal siempre 16:9 y ≥1200 px, ningún 1:1 por debajo de 50.000 píxeles.
 
+## Serie «ベストシーズン» (/travel/best-season/, 2026-11-30)
+
+- **Hub** `src/pages/travel/best-season/index.astro`: gráfica de máximas por mes (`ClimateChart.astro`, 4 ciudades, paleta validada con el validador de dataviz; etiquetas directas, tooltip y tabla), resumen por estaciones y rejilla de los 12 meses (enlazada solo cuando el mes existe). Pasa a `index, follow` en cuanto hay un artículo; ya no está en `noindexPaths.ts`.
+- **Meses**: `src/content/articles/travel/best-season/<mes>.mdx` (`cluster: best-season`) → `/travel/best-season/<mes>/` (slugs en inglés: `january` … `december`, en `MONTH_SLUGS`).
+- **Datos**: `src/data/climate.ts`, normales de la AEMET 1981-2010 de 6 estaciones (Madrid Retiro, Barcelona Aeropuerto, Sevilla Aeropuerto, Granada Aeropuerto, Bilbao Aeropuerto, Santa Cruz de Tenerife) y salida/puesta de sol en Madrid el día 15. `ClimateTable.astro` (`month={n}`) pinta la tabla de cada mes. Fuente única: si cambian los datos, cambian a la vez el hub y los 12 meses.
+- **Intenciones**: hub = «スペイン ベストシーズン»; mes = «スペイン X月 旅行/気温/服装»; las guías `/culture/<mes>-festivals/` se quedan con los festivales (sin clima) y se enlazan en ambos sentidos. Los festivos de cada mes cambian cada año: revisarlos al empezar el año.
+
+## Crédito de la imagen principal (2026-11-30)
+
+Si la imagen principal de un artículo es de terceros con licencia libre (Wikimedia Commons…), el frontmatter lleva `heroImageCredit` («Autor / CC BY-SA 4.0»), `heroImageCreditUrl` (página de la obra) y `heroImageLicenseUrl`. `ArticleLayout` muestra «写真：…» bajo la imagen y `SEO.astro` pone ese crédito y esa licencia en los `ImageObject` en vez del «© supein.club» por defecto (que solo vale para imágenes propias).
+
 ## Casos especiales a documentar explícitamente
 
 **`/food/spain-map/[province]/` — colección aparte, no artículos.** Vive en la colección `spain-map` (`src/content/spain-map/`, schema propio en `content/config.ts`), no en `articles`. 53 páginas. Confirmado archivo por archivo (ver `barcelona.mdx` como referencia completa): en general **no contienen nombres de restaurantes ni negocios concretos** — es overview editorial genérico (platos típicos, barrios, FAQ) más un botón de salida (`ProvinceMapEmbed.astro`, `<a href={mapUrl} target="_blank">`, **no es un iframe embebido**) hacia un mapa de Google Maps que el copy del propio sitio describe como "curado por スペイン倶楽部" — 5 de las 53 provincias (madrid, barcelona, sevilla, valencia, pais-vasco) son guías editoriales completas creadas el 2026-05-24 en una sesión anterior con Claude; las otras 48 son entradas ligeras creadas el 2026-09-07 en esta sesión. **Diferénciar claramente esta página de cualquier futura página de rankings de restaurantes reales** (el artefacto CRE — `<CRECard>`, ver sección CRECard de `CLAUDE.md` — sí muestra negocios con nombre, rating y reseñas; `spain-map` no).

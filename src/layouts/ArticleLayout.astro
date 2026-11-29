@@ -34,7 +34,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, h1, description, pubDate, updatedDate, pillar, cluster, image, imageAlt, lead, faq, faqTitle, quiz, levelTest, relatedArticles, relatedPages, sources, readingTime, heroImage, heroImageAlt, level, articleRole } = entry.data;
+const { title, h1, description, pubDate, updatedDate, pillar, cluster, image, imageAlt, lead, faq, faqTitle, quiz, levelTest, relatedArticles, relatedPages, sources, readingTime, heroImage, heroImageAlt, heroImageCredit, heroImageCreditUrl, heroImageLicenseUrl, level, articleRole } = entry.data;
 // og:image en 1200 px para Google Discover (la página sirve tamaños menores con srcset).
 const discover = heroImage ? await discoverImage(heroImage) : undefined;
 // Recortes 16:9 / 4:3 / 1:1 en alta resolución para el schema (ImageObject).
@@ -122,6 +122,9 @@ const stepItemList = isRoadmapHub
     imageHeight={discover?.height}
     imageAlt={heroImage ? heroImageAlt || title : undefined}
     schemaImages={heroSchemaImages}
+    imageCredit={heroImage ? heroImageCredit : undefined}
+    imageCreditUrl={heroImage ? heroImageCreditUrl : undefined}
+    imageLicenseUrl={heroImage ? heroImageLicenseUrl : undefined}
     type="article"
     article={entry}
     author={author}
@@ -229,6 +232,11 @@ const stepItemList = isRoadmapHub
               data-pagefind-meta="image[src], image_alt[alt]"
             />
           </figure>
+          {heroImageCredit && (
+            <p style="margin:8px 4px 0;font-size:12px;line-height:1.5;color:rgba(255,255,255,0.65);text-align:right;">
+              写真：{heroImageCreditUrl ? <a href={heroImageCreditUrl} target="_blank" rel="nofollow noopener noreferrer" style="color:inherit;text-decoration:underline;">{heroImageCredit}</a> : heroImageCredit}
+            </p>
+          )}
           <LevelBadge level={level} categoryLabel={categoryLabel} />
         </div>
       )}
