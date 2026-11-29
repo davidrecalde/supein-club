@@ -25,6 +25,10 @@ interface Props {
   imageAlt?: string;
   /** Recortes 16:9, 4:3 y 1:1 en alta resolución para el schema (utils/images.ts). */
   schemaImages?: SchemaImage[];
+  /** Imagen con licencia libre: autor y licencia, página de la obra y URL de la licencia. Sin ellos, © supein.club. */
+  imageCredit?: string;
+  imageCreditUrl?: string;
+  imageLicenseUrl?: string;
 }
 
 const {
@@ -45,6 +49,9 @@ const {
   imageHeight,
   imageAlt,
   schemaImages,
+  imageCredit,
+  imageCreditUrl,
+  imageLicenseUrl,
 } = Astro.props;
 
 // Sin max-image-preview:large, Google limita el tamaño de miniatura que
@@ -188,11 +195,20 @@ if (schemaImages?.length) {
       height: img.height,
       caption,
       inLanguage: lang === 'es' ? 'es' : 'ja',
-      creditText: 'supein.club',
-      creator: { '@id': `${siteUrl}/#organization` },
-      copyrightNotice: '© Club Español en Japón スペイン倶楽部 supein.club',
-      license: siteUrl,
-      acquireLicensePage: `${siteUrl}/contact/`,
+      ...(imageCredit
+        ? {
+            // Foto de terceros con licencia libre: se acredita a su autor, no a supein.club.
+            creditText: imageCredit,
+            ...(imageLicenseUrl ? { license: imageLicenseUrl } : {}),
+            ...(imageCreditUrl ? { acquireLicensePage: imageCreditUrl } : {}),
+          }
+        : {
+            creditText: 'supein.club',
+            creator: { '@id': `${siteUrl}/#organization` },
+            copyrightNotice: '© Club Español en Japón スペイン倶楽部 supein.club',
+            license: siteUrl,
+            acquireLicensePage: `${siteUrl}/contact/`,
+          }),
     });
   }
   webPage.primaryImageOfPage = pageImageRefs![0];

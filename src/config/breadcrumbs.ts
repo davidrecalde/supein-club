@@ -22,7 +22,7 @@ export const slugToJapanese: Record<string, string> = {
   'spain-hotels': 'スペインホテル',
   'travel-cost': '旅行費用',
   'itineraries': '旅行プラン',
-  'best-season': '旅行シーズン',
+  'best-season': 'ベストシーズン',
 
   // Food clusters
   'food-routes': 'グルメルート',

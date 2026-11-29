@@ -1,0 +1,126 @@
+---
+// Gráfica de líneas: media de las máximas mes a mes en 4 ciudades (hub /travel/best-season/).
+// Datos: src/data/climate.ts (AEMET 1981-2010). Paleta validada con el validador de dataviz (modo claro,
+// superficie #fff): pasa CVD y visión normal; dos tonos quedan por debajo de 3:1, por eso cada línea
+// lleva etiqueta directa y hay vista de tabla.
+import { CITIES, CLIMATE_PERIOD, MONTH_NAMES } from '../data/climate';
+
+const SERIES = [
+  { id: 'madrid', color: '#257de0' },
+  { id: 'sevilla', color: '#C8102E' },
+  { id: 'tenerife', color: '#00b894' },
+  { id: 'barcelona', color: '#f2a600' },
+].map((s) => ({ ...s, city: CITIES.find((c) => c.id === s.id)! }));
+
+const W = 720, H = 340, L = 44, R = 104, T = 16, B = 34;
+const yMax = 40;
+const x = (i: number) => L + (i * (W - L - R)) / 11;
+const y = (v: number) => T + (1 - v / yMax) * (H - T - B);
+const path = (vals: number[]) => vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+
+// Etiquetas directas al final de cada línea, separadas al menos 16 px.
+const ends = SERIES.map((s) => ({ s, y: y(s.city.months[11].tmax) })).sort((a, b) => a.y - b.y);
+for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 16) ends[k].y = ends[k - 1].y + 16;
+const tipData = MONTH_NAMES.map((name, i) => ({ name, vals: SERIES.map((s) => ({ n: s.city.name, c: s.color, v: s.city.months[i].tmax })) }));
+---
+<figure class="cc">
+  <figcaption class="cc-title">月別の平均最高気温（℃）</figcaption>
+  <ul class="cc-legend">
+    {SERIES.map((s) => <li><span class="cc-sw" style={`background:${s.color}`}></span>{s.city.name}</li>)}
+  </ul>
+  <div class="cc-plot">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="マドリード、セビリア、テネリフェ、バルセロナの月別平均最高気温の折れ線グラフ">
+      {[0, 10, 20, 30, 40].map((v) => (
+        <g>
+          <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} class="cc-grid" />
+          <text x={L - 8} y={y(v) + 4} class="cc-axis" text-anchor="end">{v}</text>
+        </g>
+      ))}
+      {MONTH_NAMES.map((n, i) => <text x={x(i)} y={H - 10} class="cc-axis" text-anchor="middle">{n.replace('月', '')}</text>)}
+      <text x={W - R} y={H - 10} class="cc-axis" text-anchor="start" dx="8">月</text>
+      <line class="cc-cross" x1="0" x2="0" y1={T} y2={H - B} />
+      {SERIES.map((s) => (
+        <g>
+          <path d={path(s.city.months.map((d) => d.tmax))} fill="none" stroke={s.color} stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+          {s.city.months.map((d, i) => <circle cx={x(i)} cy={y(d.tmax)} r="4" fill={s.color} stroke="#fff" stroke-width="2" />)}
+        </g>
+      ))}
+      {ends.map(({ s, y: ly }) => (
+        <text x={W - R + 10} y={ly + 4} class="cc-label">{s.city.name} {s.city.months[11].tmax.toFixed(0)}℃</text>
+      ))}
+      {MONTH_NAMES.map((_, i) => (
+        <rect class="cc-hit" data-i={i} x={x(i) - (W - L - R) / 22} y={T} width={(W - L - R) / 11} height={H - T - B} />
+      ))}
+    </svg>
+    <div class="cc-tip" role="status" aria-live="polite"></div>
+  </div>
+  <details class="cc-table">
+    <summary>表で見る（6都市の最高・最低気温）</summary>
+    <div class="cc-scroll">
+      <table>
+        <thead><tr><th scope="col">月</th>{CITIES.map((c) => <th scope="col">{c.name}</th>)}</tr></thead>
+        <tbody>
+          {MONTH_NAMES.map((n, i) => (
+            <tr><th scope="row">{n}</th>{CITIES.map((c) => <td>{c.months[i].tmax.toFixed(1)}／{c.months[i].tmin.toFixed(1)}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="cc-note">最高／最低（℃）。AEMET平年値（{CLIMATE_PERIOD}）。</p>
+  </details>
+  <script type="application/json" class="cc-data" set:html={JSON.stringify(tipData)} />
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.cc').forEach((root) => {
+    const data = JSON.parse(root.querySelector('.cc-data')!.textContent || '[]');
+    const svg = root.querySelector('svg')!;
+    const tip = root.querySelector<HTMLElement>('.cc-tip')!;
+    const cross = root.querySelector<SVGLineElement>('.cc-cross')!;
+    const hide = () => { tip.style.opacity = '0'; cross.style.opacity = '0'; };
+    root.querySelectorAll<SVGRectElement>('.cc-hit').forEach((r) => {
+      const show = () => {
+        const i = Number(r.dataset.i);
+        const cx = Number(r.getAttribute('x')) + Number(r.getAttribute('width')) / 2;
+        cross.setAttribute('x1', String(cx)); cross.setAttribute('x2', String(cx)); cross.style.opacity = '1';
+        const d = data[i];
+        tip.innerHTML = `<b>${d.name}</b>` + d.vals.slice().sort((a: any, b: any) => b.v - a.v).map((v: any) => `<span><i style="background:${v.c}"></i>${v.n} ${v.v.toFixed(1)}℃</span>`).join('');
+        const box = svg.getBoundingClientRect();
+        const px = (cx / 720) * box.width;
+        tip.style.left = `${Math.min(Math.max(px - 80, 0), box.width - 170)}px`;
+        tip.style.opacity = '1';
+      };
+      r.addEventListener('mouseenter', show);
+      r.addEventListener('focus', show);
+      r.addEventListener('touchstart', show, { passive: true });
+    });
+    svg.addEventListener('mouseleave', hide);
+  });
+</script>
+
+<style>
+  .cc { margin: 24px auto; max-width: 760px; }
+  .cc-title { font-weight: 700; color: #002147; font-size: 16px; margin-bottom: 8px; }
+  .cc-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 0 0 8px; font-size: 13px; color: #1A1A1A; }
+  .cc-legend li { display: flex; align-items: center; gap: 6px; }
+  .cc-sw { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+  .cc-plot { position: relative; }
+  .cc-plot svg { width: 100%; height: auto; display: block; }
+  .cc-grid { stroke: #e5e7eb; stroke-width: 1; }
+  .cc-axis { font-size: 12px; fill: #6b7280; }
+  .cc-label { font-size: 12px; fill: #1A1A1A; font-weight: 600; }
+  .cc-cross { stroke: #9ca3af; stroke-width: 1; opacity: 0; pointer-events: none; }
+  .cc-hit { fill: transparent; cursor: crosshair; }
+  .cc-tip { position: absolute; top: 4px; left: 0; width: 170px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.1); padding: 8px 10px; font-size: 12px; line-height: 1.6; color: #1A1A1A; opacity: 0; pointer-events: none; transition: opacity .12s; }
+  .cc-tip :global(b) { display: block; color: #002147; }
+  .cc-tip :global(span) { display: flex; align-items: center; gap: 6px; }
+  .cc-tip :global(i) { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .cc-table { margin-top: 12px; font-size: 13px; }
+  .cc-table summary { cursor: pointer; color: #002147; font-weight: 600; }
+  .cc-scroll { overflow-x: auto; }
+  .cc-table table { border-collapse: collapse; width: 100%; min-width: 560px; margin-top: 8px; }
+  .cc-table th, .cc-table td { padding: 6px 8px; border-bottom: 1px solid #e5e7eb; text-align: right; white-space: nowrap; }
+  .cc-table thead th { background: #002147; color: #fff; font-weight: 600; }
+  .cc-table th:first-child { text-align: left; }
+  .cc-note { font-size: 12px; color: #6b7280; margin-top: 6px; }
+</style>

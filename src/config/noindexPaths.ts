@@ -32,7 +32,6 @@ export const NOINDEX_PATHS = [
   // Soluciones del test de nivel: solo se enlazan desde el resultado del test (noindex,follow fijo).
   '/language/learn-spanish/level-test/kaisetsu/',
   '/travel/andalusia/',
-  '/travel/best-season/',
   '/travel/canarias/',
   '/travel/ibiza/',
   '/travel/itineraries/',
