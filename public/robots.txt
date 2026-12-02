@@ -4,6 +4,7 @@
 # Un solo grupo a proposito: un grupo con nombre (p. ej. Googlebot) anula
 # por completo al grupo "*" y sus Disallow dejan de aplicarse.
 # Cloudflare no modifica este archivo (Bot Preference Sync desactivado).
+# rss.xml como segundo sitemap: Google lo usa para descubrir antes lo nuevo.
 
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
@@ -11,3 +12,4 @@ Disallow: /api/
 Disallow: /cdn-cgi/
 
 Sitemap: https://supein.club/sitemap-index.xml
+Sitemap: https://supein.club/rss.xml

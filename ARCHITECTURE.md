@@ -346,6 +346,7 @@ Decisión de David: todos los rastreadores son bienvenidos, también los bots de
   - `Content-Signal: search=yes, ai-input=yes, ai-train=yes` declara los usos permitidos (contentsignals.org). Google ignora la línea.
   - `Disallow: /api/` (formulario de suscripción) y `Disallow: /cdn-cgi/` (rutas internas de Cloudflare que salían como 404 en GSC; ninguna página las carga).
   - Sin `Allow: /`: es redundante y, en los lectores que aplican la primera regla que coincide (como `urllib.robotparser`), anulaba los `Disallow`.
+  - Dos `Sitemap`: `sitemap-index.xml`, con todas las URL indexables, y `rss.xml`, con todos los artículos ordenados por `pubDate`. Google recomienda combinar sitemap y feed, porque el feed le avisa antes de lo nuevo, que es lo que cuenta para Discover. Todas las URL del feed están también en el sitemap; si algún día el feed incluye páginas noindex, hay que filtrarlas en `src/pages/rss.xml.js`. El feed también se envió como sitemap en Search Console.
 - **Comprobación tras cada cambio:** `curl https://supein.club/robots.txt` debe coincidir con el archivo del repo. Si aparecen líneas que no están en él, Cloudflare ha vuelto a activar el robots.txt gestionado.
 
 ## Crédito de la imagen principal (2026-11-30)
