@@ -57,6 +57,7 @@ faq:
 ---
 
 import AthletePersonSchema from '../../../../components/AthletePersonSchema.astro';
+import KeyFacts from '../../../../components/KeyFacts.astro';
 
 <AthletePersonSchema
   name="Lamine Yamal"
@@ -66,7 +67,14 @@ import AthletePersonSchema from '../../../../components/AthletePersonSchema.astr
   url="https://supein.club/football/lamine-yamal/"
 />
 
-# ラミン・ヤマル完全ガイド｜ラ・マシアの神童からワールドカップの主役へ
+<KeyFacts asOf="2026-12-03" items={[
+  { label: '生年月日', value: '2007年7月13日（19歳）' },
+  { label: '出身', value: 'エスプルグス・デ・リョブレガット生まれ、マタロ育ち' },
+  { label: 'ポジション', value: '右ウイング' },
+  { label: '所属', value: '<a href="/football/fcbarcelona/">FCバルセロナ</a>（ラ・マシア出身）' },
+  { label: '代表での実績', value: 'ユーロ2024優勝（大会最年少得点）、<a href="/football/world-cup-2026/">2026年ワールドカップ優勝</a>' },
+  { label: '「304」の意味', value: '育ったマタロのロカフォンダ地区の郵便番号（08304）の下3桁' },
+]} />
 
 ラミン・ヤマルは、パウ・クバルシやニコ・ウィリアムスとともに、スペインを2024年欧州選手権、そして2026年ワールドカップの頂点に導いた新世代を象徴する選手です。しかし代表の主力に上り詰める以前、彼はマタロの街でバルセロナのユニフォームを夢見る一人の少年でした。
 

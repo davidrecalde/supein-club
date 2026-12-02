@@ -13,6 +13,7 @@ import { NOINDEX_PATHS } from './src/config/noindexPaths.ts';
 import { VERB_CONTENT } from './src/data/conjugation/content.ts';
 import redirectsIntegration from './src/integrations/redirects.mjs';
 import cspCheckIntegration from './src/integrations/csp-check.mjs';
+import h1CheckIntegration from './src/integrations/h1-check.mjs';
 
 // Genera el índice de búsqueda de Pagefind al final del build, enganchado
 // al propio ciclo de vida de Astro (astro:build:done) en vez de depender
@@ -157,6 +158,8 @@ export default defineConfig({
     pagefindIntegration(),
     // Falla el build si la CSP de public/_headers bloquea Web3Forms, la analítica o YouTube.
     cspCheckIntegration(),
+    // Falla el build si alguna página tiene más de un <h1>.
+    h1CheckIntegration(),
     // La última: escribe dist/_redirects y las páginas de respaldo (src/data/redirects.txt).
     redirectsIntegration(),
   ],

@@ -1,0 +1,64 @@
+---
+// Bloque 「要点」 al principio de un artículo: 3–6 datos clave con la fecha del dato.
+// Para qué: que el lector y las respuestas de IA (AI Overviews, AI Mode) encuentren el dato concreto
+// en las primeras líneas, con su fecha. Google cita mejor los datos fechados y estructurados
+// (plan de IA generativa, 2026-12-03). Sin schema propio: el contenido es HTML visible normal.
+//
+// Uso en un .mdx:
+//   import KeyFacts from '../../../../components/KeyFacts.astro';
+//   <KeyFacts asOf="2026-12-03" items={[{ label: '通算成績', value: '265試合…' }]} />
+// `value` admite HTML sencillo (enlaces internos, <strong>).
+interface Item {
+  label: string;
+  value: string;
+}
+interface Props {
+  /** Fecha del dato (YYYY-MM-DD); se muestra como 「2026年12月3日時点」. */
+  asOf: string;
+  items: Item[];
+  /** Título del bloque; por defecto 「要点」. */
+  title?: string;
+}
+
+const { asOf, items, title = '要点' } = Astro.props;
+const [y, m, d] = asOf.split('-').map(Number);
+const asOfJa = `${y}年${m}月${d}日時点`;
+---
+<aside class="key-facts" aria-label={`${title}（${asOfJa}）`}>
+  <p class="kf-head">
+    <span class="kf-title">{title}</span>
+    <time class="kf-date" datetime={asOf}>{asOfJa}</time>
+  </p>
+  <dl class="kf-list">
+    {items.map((item) => (
+      <div class="kf-row">
+        <dt>{item.label}</dt>
+        <dd set:html={item.value} />
+      </div>
+    ))}
+  </dl>
+</aside>
+
+<style>
+  .key-facts {
+    margin: 0 0 2rem;
+    padding: 18px 20px;
+    border: 1px solid #E3E6EA;
+    border-left: 4px solid #002147;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .kf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 10px; }
+  .kf-title { font-family: 'Noto Sans JP', sans-serif; font-size: 15px; font-weight: 700; color: #002147; letter-spacing: .04em; }
+  .kf-date { font-size: 12px; color: #5A6B80; }
+  .kf-list { margin: 0; }
+  .kf-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid #EEF0F3; }
+  .kf-row:first-child { border-top: 0; }
+  .kf-row dt { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 700; color: #002147; }
+  .kf-row dd { margin: 0; font-size: 14px; line-height: 1.7; color: #1A1A1A; }
+  .kf-row dd :global(a) { color: #C8102E; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 480px) {
+    .key-facts { padding: 16px; }
+    .kf-row { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
