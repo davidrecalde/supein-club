@@ -1,36 +1,15 @@
+# robots.txt de supein.club
+# Todos los rastreadores son bienvenidos: buscadores y bots de IA
+# (busqueda, agentes y entrenamiento). Decision de David, 2026-12-02.
+# Un solo grupo a proposito: un grupo con nombre (p. ej. Googlebot) anula
+# por completo al grupo "*" y sus Disallow dejan de aplicarse.
+# Cloudflare no modifica este archivo (Bot Preference Sync desactivado).
+# rss.xml como segundo sitemap: Google lo usa para descubrir antes lo nuevo.
+
 User-agent: *
-Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Disallow: /api/
-
-User-agent: Googlebot
-Allow: /
-Disallow: /api/
-
-User-agent: Bingbot
-Allow: /
-Disallow: /api/
-
-User-agent: Google-Extended
-Allow: /
-Disallow: /api/
-
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /api/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-
-User-agent: Claude-SearchBot
-Allow: /
-Disallow: /api/
-
-# Pendiente de decisión (bots de entrenamiento):
-# User-agent: GPTBot
-# Disallow: /
-#
-# User-agent: ClaudeBot
-# Disallow: /
+Disallow: /cdn-cgi/
 
 Sitemap: https://supein.club/sitemap-index.xml
+Sitemap: https://supein.club/rss.xml
