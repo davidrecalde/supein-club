@@ -39,6 +39,7 @@ const otherPillars = [
 
 const foodFaq = [
   { question: 'スペイン料理のコンテンツはどこから見ればいいですか？', answer: 'バルとレストランでの過ごし方をまず知りたい方は<a href="/food/tapas/">「タパス文化完全ガイド」</a>から。地方ごとの食文化を一気に知りたい方は<a href="/food/food-routes/">「地方グルメルート」</a>がおすすめです。' },
+  { question: '季節ごとのスペイン料理を知りたい場合は？', answer: '冬の煮込み料理、春の聖週間のお菓子、夏の冷製スープ、秋のキノコと栗まで、季節ごとの定番料理と郷土菓子、月ごとの行事と料理のカレンダーを<a href="/food/seasonal-dishes/">「スペインの季節の料理」</a>にまとめています。' },
   { question: '本場のパエリアについて知りたい場合は？', answer: '歴史・格付け・本場の技法までを<a href="/food/paella/">「パエリア完全ガイド」</a>で詳しく解説しています。' },
   { question: 'ハモン・イベリコの格付けの違いを知りたい場合は？', answer: '等級（ベジョータ・セボ・デ・カンポなど）の違いを<a href="/food/jamon-iberico/">「ハモン・イベリコ完全ガイド」</a>で解説しています。' },
   { question: 'スペインワインの選び方がわかりません。', answer: 'DO・DOCa・クリアンサなどの格付けと、11の主要産地を<a href="/food/spanish-wine/">「スペインワイン完全ガイド」</a>にまとめています。' },
@@ -49,7 +50,7 @@ const foodFaq = [
 // ── Artículos por bloque (cluster); dentro de cada bloque, los principales primero y en orden de visitas ──
 const articles = await getCollection('articles', ({ data }) => !data.draft && data.pillar === 'food' && !data.cluster.startsWith('spain-map-'));
 const BLOCKS = [
-  { id: 'dishes', tag: '名物料理・食材', clusters: ['spanish-desserts', 'paella', 'souvenirs', 'jamon-iberico', 'olive-oil'] },
+  { id: 'dishes', tag: '名物料理・食材', clusters: ['spanish-desserts', 'seasonal-dishes', 'paella', 'souvenirs', 'jamon-iberico', 'olive-oil'] },
   { id: 'bar', tag: 'バル・食事', clusters: ['tapas', 'spain-bar-restaurant', 'spain-dining-times'] },
   { id: 'zones', tag: '美食ゾーン', clusters: ['food-routes'] },
   { id: 'more', tag: '', clusters: ['spanish-vocabulary', 'columbian-exchange', 'spanish-wine'] },

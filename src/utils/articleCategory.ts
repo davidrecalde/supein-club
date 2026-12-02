@@ -38,6 +38,7 @@ const tagCategories: Record<string, { tag: string; label: string }[]> = {
 
 const foodClusterCategories: { clusters: string[]; label: string }[] = [
   { clusters: ['food-routes'], label: '地方グルメルート' },
+  { clusters: ['seasonal-dishes'], label: '季節の料理' },
   { clusters: ['paella', 'jamon-iberico', 'souvenirs', 'spanish-desserts', 'olive-oil'], label: '名物料理・食材ガイド' },
   { clusters: ['columbian-exchange'], label: '食の歴史' },
   { clusters: ['spanish-wine'], label: 'スペインワイン' },
