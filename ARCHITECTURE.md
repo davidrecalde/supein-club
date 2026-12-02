@@ -451,6 +451,19 @@ Arquitectura de 2 niveles ya prevista en el schema (`cluster: "spain-map-{provin
 
 **「優先ソース」 de Google (18 de noviembre de 2026):** `PreferredSourceCTA.astro` rediseñado: pregunta (「この記事は役に立ちましたか？」, configurable con `eyebrow`), título 「Googleでスペイン倶楽部を「優先ソース」に追加」, explicación fiel a la guía de Google (más presencia en 「トップニュース」 para quien elige el sitio; no cambia el posicionamiento normal) y botón 「Googleで追加する」. Enlace directo `https://www.google.com/preferences/source?q=supein.club` con diseño propio, sin el JavaScript de Google (sin cambios en la CSP). Ubicación: artículos, justo después del contenido (antes, al final de la página); unidades del curso, antes de la navegación; páginas de verbo, tras la quiz; provincias, tras el FAQ. Clics en GA4: `preferred_source_clicked` (`page`), desde `BaseLayout` con `a[data-preferred-source]`.
 
+**「お気に入り」 (Favorites) de Google (2 de diciembre de 2026):**
+- **Qué cambió:** desde el 1 de diciembre de 2026, Favorites sustituye a Preferred Sources y a las Discover Follows. El sitio favorito sale con la etiqueta 「お気に入り」 en 「トップニュース」 y tiene más opciones de aparecer como enlace de apoyo en AIモード y AIによる概要.
+- **Qué pide Google:** cambiar el texto de los botones propios a 「お気に入りに追加」 ([guía](https://developers.google.com/search/docs/appearance/favorites?hl=ja)).
+- **Cambios en `PreferredSourceCTA.astro`:**
+  - Enlace nuevo: `https://www.google.com/preferences/favorites?q=supein.club`.
+  - Título 「Googleでスペイン倶楽部を「お気に入り」に追加」 y botón 「お気に入りに追加」.
+  - El texto explica Top Stories, AIモード y AIによる概要.
+- **Qué no cambia:**
+  - Se mantienen el diseño propio y la ausencia de JavaScript externo, así que la CSP no cambia.
+  - Se conservan el nombre del componente, el atributo `data-preferred-source` y el evento de GA4 `preferred_source_clicked`, para no romper la serie de datos.
+- **Botón oficial:** el de `publisher.js` (comprobado el 2 de diciembre) aún dice 「優先するニュース提供元に追加」 / «Add to Preferred Sources». Google no lo ha actualizado todavía; no se usa.
+- **Requisito de Google:** el sitio debe estar incluido en las funciones de IA generativa de la Búsqueda (ajuste de Search Console).
+
 **supein.club como proyecto de NODA (20 de noviembre de 2026, decisión de David):** supein.club es un proyecto de NODA (agencia de Tokio, noda.tokyo) y su herramienta de marketing. Cambios:
 - **Pie (`Footer.astro`):** «© 2018–{año}» en lugar del año actual solo; el proyecto empezó en 2018. El enlace «by NODA» deja de llevar `nofollow` y `noreferrer` (`rel="noopener"`): transmite autoridad y NODA verá la procedencia de las visitas.
 - **Schema (`SEO.astro`):** la `Organization` lleva `parentOrganization` con NODA (`@id: https://noda.tokyo/#organization`, con su LinkedIn e Instagram en `sameAs`). La web nueva de noda.tokyo debe usar ese mismo `@id` en su schema.

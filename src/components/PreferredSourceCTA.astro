@@ -1,10 +1,12 @@
 ---
-// Invitación a elegir supein.club como «優先ソース» (preferred source) de Google: enlace directo a
-// https://www.google.com/preferences/source?q=supein.club con diseño propio, como permite la guía de
-// Google (https://developers.google.com/search/docs/appearance/preferred-sources). Sin JavaScript externo.
-// Efecto según Google: el sitio aparece más en 「トップニュース」 (y en AI Overviews / AI Mode) para
-// quien lo elige; no dice que cambie el posicionamiento normal. El clic se mide en GA4
-// (preferred_source_clicked, BaseLayout).
+// Invitación a añadir supein.club a las «お気に入り» (Favorites) de Google. Desde el 1 de diciembre de 2026,
+// «Favorites» sustituye a «Preferred Sources» (優先ソース) y a las Discover Follows.
+// Enlace directo https://www.google.com/preferences/favorites?q=supein.club con diseño propio, como permite la guía
+// de Google (https://developers.google.com/search/docs/appearance/favorites?hl=ja), que pide usar el texto
+// 「お気に入りに追加」. Sin JavaScript externo, así que la CSP no cambia.
+// Efecto según Google: para quien elige el sitio, más presencia en 「トップニュース」 y como enlace de apoyo en
+// AIモード / AIによる概要, con la etiqueta 「お気に入り」. No cambia el posicionamiento normal.
+// El clic se mide en GA4 con el evento preferred_source_clicked (BaseLayout); el nombre se conserva por continuidad.
 interface Props {
   /** Pregunta de cabecera: por defecto la de los artículos. */
   eyebrow?: string;
@@ -13,7 +15,7 @@ interface Props {
 const { eyebrow = 'この記事は役に立ちましたか？' } = Astro.props;
 ---
 <a
-  href="https://www.google.com/preferences/source?q=supein.club"
+  href="https://www.google.com/preferences/favorites?q=supein.club"
   target="_blank"
   rel="noopener noreferrer"
   class="preferred-source-cta"
@@ -29,9 +31,9 @@ const { eyebrow = 'この記事は役に立ちましたか？' } = Astro.props;
   </span>
   <span class="psc-body">
     <span class="psc-eyebrow">{eyebrow}</span>
-    <span class="psc-title">Googleでスペイン倶楽部を「優先ソース」に追加</span>
-    <span class="psc-text">ニュース性のある検索で、スペイン倶楽部の記事が「トップニュース」に表示されやすくなります。Googleアカウントで選ぶだけ、無料です。</span>
-    <span class="psc-btn">Googleで追加する
+    <span class="psc-title">Googleでスペイン倶楽部を<span class="psc-nb">「お気に入り」に追加</span></span>
+    <span class="psc-text">Google検索の「トップニュース」や「AIモード」「AIによる概要」で、スペイン倶楽部の記事が「お気に入り」バッジ付きで表示されやすくなります。Googleアカウントで選ぶだけ、無料です。</span>
+    <span class="psc-btn">お気に入りに追加
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
     </span>
   </span>
@@ -59,6 +61,7 @@ const { eyebrow = 'この記事は役に立ちましたか？' } = Astro.props;
   .psc-body { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
   .psc-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #5A6B80; }
   .psc-title { margin-top: 2px; font-size: 16px; font-weight: 700; line-height: 1.5; color: #002147; word-break: auto-phrase; }
+  .psc-nb { white-space: nowrap; }
   .psc-text { margin-top: 6px; font-size: 13px; line-height: 1.75; color: #4b5563; }
   .psc-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 42px; padding: 0 18px; border-radius: 999px; background: #1A73E8; color: #fff; font-size: 14px; font-weight: 700; }
   .preferred-source-cta:hover .psc-btn { background: #1765CC; }
