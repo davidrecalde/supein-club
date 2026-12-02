@@ -26,6 +26,7 @@ export const slugToJapanese: Record<string, string> = {
 
   // Food clusters
   'food-routes': 'グルメルート',
+  'seasonal-dishes': '季節の料理',
   'paella': 'パエリア',
   'tapas': 'タパス',
   'spanish-wine': 'スペインワイン',
