@@ -140,3 +140,11 @@
 
 /language/learn-spanish/learn-spanish/    /language/learn-spanish/    301
 /language/dele/    /language/learn-spanish/dele/    301
+# 404 de Search Console (informe del 2026-12-02): URL antiguas o incompletas que aún rastrea Google
+/food/spain-map-avila/    /food/spain-map/avila/    301
+/living/study/    /living/study-spain/    301
+/living/student-visa/student-visa-application/    /living/student-visa/    301
+/living/working-holiday/working-holiday-conditions/    /living/working-holiday/    301
+/language/learn-spanish/start-here/    /language/learn-spanish/    301
+/b1/subjunctive/    /language/learn-spanish/b1/subjunctive/    301
+/travel/barcelona/gaudi-hidden-    /travel/barcelona/gaudi-hidden-gems/    301

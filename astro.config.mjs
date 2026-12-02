@@ -10,6 +10,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NOINDEX_PATHS } from './src/config/noindexPaths.ts';
+import { VERB_CONTENT } from './src/data/conjugation/content.ts';
 import redirectsIntegration from './src/integrations/redirects.mjs';
 import cspCheckIntegration from './src/integrations/csp-check.mjs';
 
@@ -47,6 +48,44 @@ function listFiles(dir, ext) {
     return e.isDirectory() ? listFiles(full, ext) : full.endsWith(ext) ? [full] : [];
   });
 }
+
+// lastmod del sitemap (auditoría de Search Console, 2026-12-02): la fecha real de cada página, para que
+// Google priorice el rastreo de lo nuevo o lo actualizado. Artículos: updatedDate o, si no hay, pubDate
+// (misma URL que getArticleUrl); unidades del curso: updated; verbos: updated de src/data/conjugation/content.ts.
+// Las páginas sin fecha conocida (hubs, listados) van sin lastmod.
+function buildLastmod() {
+  const SITE = 'https://supein.club';
+  const map = new Map();
+  const fmOf = (file) => readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+  const field = (fm, key) => fm.match(new RegExp(`^${key}:[ \t]*["']?([^"'\r\n]+)`, 'm'))?.[1]?.trim();
+  const day = (v) => v?.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+  for (const file of [...listFiles('src/content/articles', '.mdx'), ...listFiles('src/content/articles', '.md')]) {
+    const fm = fmOf(file);
+    if (/^draft:\s*true/m.test(fm)) continue;
+    const date = day(field(fm, 'updatedDate')) ?? day(field(fm, 'pubDate'));
+    const pillar = field(fm, 'pillar');
+    const cluster = field(fm, 'cluster');
+    if (!date || !pillar || !cluster) continue;
+    const rest = path.relative('src/content/articles', file).split(path.sep).join('/').replace(/\.mdx?$/, '').split('/').slice(2);
+    if (rest.at(-1) === 'index') rest.pop();
+    const slug = rest.length ? rest.join('/') : cluster;
+    const url = cluster.startsWith('spain-map-')
+      ? `/${pillar}/spain-map/${cluster.slice('spain-map-'.length)}/${slug}/`
+      : slug === cluster ? `/${pillar}/${cluster}/` : `/${pillar}/${cluster}/${slug}/`;
+    map.set(SITE + url, date);
+  }
+  for (const file of listFiles('src/content/units', '.mdx')) {
+    const fm = fmOf(file);
+    const url = field(fm, 'url');
+    const date = day(field(fm, 'updated'));
+    if (url && date && /^draft:\s*false/m.test(fm)) map.set(SITE + url, date);
+  }
+  for (const [verb, content] of Object.entries(VERB_CONTENT)) {
+    if (day(content.updated)) map.set(`${SITE}/language/learn-spanish/verb-conjugation/${verb}/`, day(content.updated));
+  }
+  return map;
+}
+const LASTMOD = buildLastmod();
 
 function courseLinkCheckIntegration() {
   return {
@@ -108,6 +147,11 @@ export default defineConfig({
       filter: (page) =>
         !NOINDEX_PATHS.some((path) => page.endsWith(path)) &&
         !/\/articles\/\d+\/$/.test(page),
+      serialize(item) {
+        const lastmod = LASTMOD.get(item.url);
+        if (lastmod) item.lastmod = lastmod;
+        return item;
+      },
     }),
     courseLinkCheckIntegration(),
     pagefindIntegration(),

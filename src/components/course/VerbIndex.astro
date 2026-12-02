@@ -1,0 +1,31 @@
+---
+// Lista enlazada de todos los verbos con página de conjugación, por frecuencia (CORPES XXI).
+// Da a cada página de verbo enlaces desde páginas fuertes del curso, no solo desde el hub
+// del conjugador (auditoría de Search Console, 2026-12-02: 52 verbos «descubiertos sin indexar»).
+import { CONJUGATION_URL, verbUrl } from '../../data/conjugation';
+import { VERB_CONTENT } from '../../data/conjugation/content';
+import { COURSE_EXTRA_VERBS, VERB_RANKING } from '../../data/conjugation/ranking';
+
+const verbs = [...VERB_RANKING, ...COURSE_EXTRA_VERBS].filter((v) => VERB_CONTENT[v.infinitive]).sort((a, b) => a.rank - b.rank);
+---
+<nav class="verb-index" aria-label="よく使う動詞の活用表">
+  <ul>
+    {verbs.map((v) => (
+      <li>
+        <a href={verbUrl(v.infinitive)}><span class="vi-es">{v.infinitive}</span><span class="vi-ja">{v.meaning}</span></a>
+      </li>
+    ))}
+  </ul>
+  <p class="vi-more"><a href={CONJUGATION_URL}>動詞の活用一覧と覚え方を見る →</a></p>
+</nav>
+
+<style>
+  .verb-index ul { list-style: none; padding: 0; margin: 1rem 0 0.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .verb-index li { margin: 0; }
+  .verb-index a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid #e3e5ea; border-radius: 10px; text-decoration: none; color: #002147; background: #fff; height: 100%; }
+  .verb-index a:hover { border-color: #002147; }
+  .verb-index .vi-es { font-weight: 700; font-size: 1rem; }
+  .verb-index .vi-ja { font-size: 0.8rem; color: #5b5f66; line-height: 1.4; }
+  .verb-index .vi-more { margin-top: 0.75rem; }
+  .verb-index .vi-more a { display: inline; border: 0; padding: 0; background: none; color: #A00D24; font-weight: 700; text-decoration: underline; }
+</style>
