@@ -19,10 +19,23 @@
 // Cloudflare Pages sirve primero cualquier archivo estático real que exista
 // bajo /food/ (páginas reales, sin tocar esta ruta) y solo cae aquí cuando
 // no hay ningún archivo estático que coincida.
+import { PROVINCES } from '../../data/provinces';
+
 export const prerender = false;
 
 const { oldSpainMap } = Astro.params;
 const segments = (oldSpainMap ?? '').split('/').filter(Boolean);
+
+// Página de provincia antigua (/food/spain-map-{provincia}/, un solo segmento). Solo se redirige
+// si la provincia existe, para no mandar URL basura a un 404. La regla de src/data/redirects.txt
+// para /food/spain-map-avila/ no se aplicaba: _routes.json envía /food/spain-map-* al worker y
+// los _redirects de Cloudflare no actúan sobre esas rutas (comprobado el 2026-12-03: daba 404).
+if (segments.length === 1) {
+  const match = segments[0].match(/^spain-map-([a-z-]+)$/);
+  if (match && PROVINCES[match[1]]) {
+    return Astro.redirect(`/food/spain-map/${match[1]}/`, 301);
+  }
+}
 
 if (segments.length === 2) {
   const match = segments[0].match(/^spain-map-([a-z-]+)$/);

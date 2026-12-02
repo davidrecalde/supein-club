@@ -336,6 +336,10 @@ Informe de páginas no indexadas (7 exportaciones «Coverage Drilldown», en `SE
 - **Página alternativa con canonical (1, `/?s={search_term_string}`):** venía de la `SearchAction` del schema `WebSite`, cuya URL no existe (el buscador es Pagefind) y cuyo resultado retiró Google en 2024. Se quita `potentialAction` de `SEO.astro`.
 - **404 (67):** las de spain-map, guías antiguas y páginas de la web anterior ya redirigían (301). Se añaden 301 para las 7 que quedaban (`/food/spain-map-avila/`, `/living/study/`, `/living/student-visa/student-visa-application/`, `/living/working-holiday/working-holiday-conditions/`, `/language/learn-spanish/start-here/`, `/b1/subjunctive/`, `/travel/barcelona/gaudi-hidden-`). Se dejan en 404: `/upload/*.m3u8` (no son nuestras), `/api/subscribe` y `/cdn-cgi/l/email-protection`.
 - **Rastreada sin indexar (2):** `/terms/` y `/rss.xml`, normal.
+- **Revisión del 2026-12-03:** el 301 de `/food/spain-map-avila/` añadido en `redirects.txt` no funcionaba y daba 404. Lo mismo pasaba con cualquier `/food/spain-map-{provincia}/` de un solo segmento.
+  - **Por qué:** `public/_routes.json` envía `/food/spain-map-*` al worker, y en esas rutas Cloudflare no aplica `_redirects`.
+  - **Arreglo:** `src/pages/food/[...oldSpainMap].astro` redirige también las URL de un segmento, solo si la provincia está en `PROVINCES`, y se quita la regla inútil de `redirects.txt`.
+  - **Regla general:** las redirecciones bajo `/food/spain-map-*` van en esa ruta, nunca en `redirects.txt`.
 
 ### robots.txt y bots de IA (2026-12-02)
 
