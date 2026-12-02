@@ -31,6 +31,11 @@ export const NOINDEX_PATHS = [
   '/language/learn-spanish/welcome/',
   // Soluciones del test de nivel: solo se enlazan desde el resultado del test (noindex,follow fijo).
   '/language/learn-spanish/level-test/kaisetsu/',
+  // Páginas de servicios: «SEO対象外» (sin keyword propia). Antes las bloqueaba robots.txt, pero el grupo
+  // «Googlebot: Allow: /» anulaba ese bloqueo y Google no podía ver la intención: ahora noindex,follow (2026-12-02).
+  '/services/spanish-lessons/',
+  '/services/study-abroad-support/',
+  '/services/travel-consulting/',
   '/travel/andalusia/',
   '/travel/canarias/',
   '/travel/ibiza/',
