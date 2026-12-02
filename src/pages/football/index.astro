@@ -10,6 +10,7 @@ import FAQSection from '../../components/FAQSection.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 import ArticleDisclaimer from '../../components/ArticleDisclaimer.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
+import KeyFacts from '../../components/KeyFacts.astro';
 import { getArticleUrl } from '../../utils/articles';
 
 const author = await getEntry('authors', 'david-recalde');
@@ -151,8 +152,18 @@ function renderCard(a: Article) {
   />
   <section class="max-w-6xl mx-auto px-5 py-14">
     <p class="text-muted text-base leading-relaxed mb-12 border-l-2 border-primary pl-5">
-      スペインサッカーは、情熱的なファン文化と長い歴史を持つ、世界有数のフットボール大国です。スペインのサッカーには数々の名門クラブと伝説的な選手たちが存在し、その一つひとつに深いストーリーがあります。本カテゴリでは、サッカーとスペインにまつわるクラブの歴史から最新の話題まで、日本語で幅広く紹介しています。
+      スペインサッカーは、1部リーグ「<a href="/football/la-liga/" class="text-primary underline">ラ・リーガ</a>」（20クラブ）を頂点とする、世界有数のサッカー大国です。レアル・マドリードとFCバルセロナの「エル・クラシコ」、ラ・マシアに代表される育成、そして2026年ワールドカップを制したスペイン代表で知られ、日本からは久保建英がレアル・ソシエダでプレーしています。本カテゴリでは、クラブの歴史から試合日程、日本での視聴方法まで日本語で紹介しています。
     </p>
+    <div class="max-w-[780px] mb-12">
+      <KeyFacts asOf="2026-12-03" items={[
+        { label: '1部リーグ', value: 'ラ・リーガ（LaLiga EA Sports）20クラブ・全38節' },
+        { label: '2025-26王者', value: 'FCバルセロナ（29回目）。最多優勝はレアル・マドリードの36回' },
+        { label: '次のエル・クラシコ', value: '最短で2027年2月6日のスペイン・スーパーカップ決勝（<a href="/football/el-clasico/schedule/">日程と日本時間</a>）' },
+        { label: 'スペイン代表', value: '<a href="/football/world-cup-2026/">2026年ワールドカップ優勝</a>' },
+        { label: '日本人選手', value: '<a href="/football/kubo-takefusa/">久保建英</a>（<a href="/football/real-sociedad/">レアル・ソシエダ</a>）' },
+        { label: '日本での視聴', value: 'DAZN・U-NEXT（<a href="/football/la-liga/#日本からの視聴方法">視聴方法</a>）' },
+      ]} />
+    </div>
     {categoryAnchors.length > 0 && (
       <>
         <h2 id="categories" class="font-sans font-bold text-xl text-navy mb-5">カテゴリ</h2>
@@ -197,7 +208,7 @@ function renderCard(a: Article) {
   <div class="max-w-[780px]">
     <h2 class="font-sans font-bold text-xl text-navy mb-4">スペインサッカーの構造｜リーグの仕組み</h2>
     <p class="text-muted leading-relaxed mb-6">
-      スペインサッカーの頂点に立つのは、男子1部リーグ「LaLiga EA Sports」です。20クラブが総当たりのホーム&アウェイ方式で対戦し、年間38節・380試合が行われます。その下に2部リーグ「LaLiga Hypermotion」があり、毎シーズン入れ替えが行われます。女子には独立した1部リーグ「<a href="/football/liga-f-women/" class="text-primary underline">リーガF（Liga F Moeve）</a>」があります。リーグ戦と並行して、全ディビジョンのクラブが参加できる国内カップ戦「コパ・デル・レイ（国王杯）」も行われます。
+      スペインサッカーの頂点に立つのは、男子1部リーグ「LaLiga EA Sports」です。20クラブが総当たりのホーム&アウェイ方式で対戦し、年間38節・380試合が行われます。その下に2部リーグ「LaLiga Hypermotion」があり、毎シーズン入れ替えが行われます。女子には独立した1部リーグ「<a href="/football/liga-f-women/" class="text-primary underline">リーガF（Liga F Moeve）</a>」があります。リーグ戦と並行して、全ディビジョンのクラブが参加できる国内カップ戦「コパ・デル・レイ（国王杯）」も行われます。3部以下を含む全国リーグの構成（何部まであるか）は、<a href="/football/la-liga/#スペインのリーグは何部まで" class="text-primary underline">「ラ・リーガ完全ガイド」</a>にまとめています。
     </p>
 
     <h2 class="font-sans font-bold text-xl text-navy mb-4">ラ・リーガ20クラブ一覧【2026-27シーズン】</h2>

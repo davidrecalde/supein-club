@@ -1490,3 +1490,23 @@ y  = 0.966 * y0 + 9.5
 ```
 
 Excepciones: las islas Canarias están dibujadas en un recuadro aparte (con `transform`), así que sus puntos se colocan en el centroide de cada isla dentro del SVG; en Baleares se usa también la forma real de cada isla. Los pueblos costeros pueden caer en el mar por la simplificación de la costa: hay que desplazarlos al punto de tierra más cercano. Antes de publicar, verificar con un test punto-en-polígono que cada parada cae dentro de **su** provincia o isla, no solo dentro de alguna provincia resaltada.
+
+## Citas en IA generativa y un solo h1 (2026-12-03)
+
+En el informe «Funciones de IA generativa» de Search Console (del 31/08 al 30/11/2026), las páginas de fútbol tenían la mayoría de las impresiones con un CTR del 0,4–1,3 %. Las búsquedas concretas con datos («歴代 結果», «日程», «何部まで») convierten mucho mejor. El plan está en Obsidian: `05 Contenidos/Plan IA generativa (fútbol y gastronomía)`.
+
+- **`src/components/KeyFacts.astro`:** bloque 「要点（YYYY年M月D日時点）」 con 3–6 datos clave y su fecha, al principio del artículo. Se importa en el MDX; `value` admite HTML sencillo. Sin schema propio.
+  - **Dónde está:** El Clásico, su calendario, La Liga, FC Barcelona, Real Sociedad, Lamine Yamal, paella y la portada `/football/`.
+  - **Mantenimiento:** al cambiar un dato hay que cambiar también `asOf`. Las fechas del frontmatter solo cambian con «HAZ FRESHNESS».
+- **Respuesta directa** al principio de cada página: blockquote 「結論」 en el calendario del Clásico y en Messi contra Ronaldo; primera línea con la liga en la Real Sociedad.
+- **Tablas:**
+  - los 10 últimos Clásicos en `/football/el-clasico/`;
+  - los cuatro partidos de la Supercopa 2027 (Estambul, del 2 al 6 de febrero de 2027) en el calendario;
+  - las categorías de la liga española en `/football/la-liga/#スペインのリーグは何部まで`;
+  - los 10 dulces de `/food/spanish-desserts/`.
+- **Para no canibalizar:**
+  - `/football/el-clasico/` es la página del historial y de los resultados; «次はいつ» enlaza al calendario.
+  - El calendario no repite el historial.
+  - La estructura de categorías vive en La Liga; la portada `/football/` solo la resume y enlaza.
+- **Corregido:** la fecha de fundación del Barça era el 29 de noviembre de 1899, en el Gimnàs Solé, no el 29 de octubre. En La Liga se quitó un `## よくある質問` vacío que duplicaba el FAQ del layout.
+- **Un solo h1:** 23 MDX repetían el título con `# …` además del `<h1>` del layout; Bing Webmaster Tools lo marcó como error grave. El título lo pinta siempre el layout y en el MDX los encabezados empiezan en `##`. `src/integrations/h1-check.mjs` hace fallar el build si alguna página tiene más de un `<h1>`.
