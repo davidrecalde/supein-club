@@ -16,6 +16,7 @@ import Chip from '../components/jarvis/Chip.astro';
 import Columnas from '../components/jarvis/Columnas.astro';
 import Linea from '../components/jarvis/Linea.astro';
 import Mini from '../components/jarvis/Mini.astro';
+import { conTraduccion, es } from '../components/jarvis/traduccion';
 import { dec, dur, fecha, mes, n, pct, rango, semana, variacion } from '../components/jarvis/formato';
 
 const g = web.ga4;
@@ -82,7 +83,7 @@ const lectura = [
   `${temaLider.tema} reúne el ${pct((temaLider.vistas / vistasJp) * 100, 0)} de las páginas vistas desde Japón; ${temaSube.tema.toLowerCase()} es el tema que más crece (${conSigno(temaSube.v)}).`,
   `Instagram suma ${n(ig.seguidores - ig.seguidores_previo)} seguidores en la semana y llega a ${n(ig.seguidores)}; ${n(segRedes)} seguidores entre todas las redes.`,
   kwSuben.length === 2
-    ? `En Bing Japón suben las búsquedas de 「${kwSuben[0].keyword}」 (${conSigno(kwSuben[0].variacion)}) y 「${kwSuben[1].keyword}」 (${conSigno(kwSuben[1].variacion)}) en las últimas 4 semanas.`
+    ? `En Bing Japón suben las búsquedas de ${conTraduccion(kwSuben[0].keyword)}, ${conSigno(kwSuben[0].variacion)}, y ${conTraduccion(kwSuben[1].keyword)}, ${conSigno(kwSuben[1].variacion)}, en las últimas 4 semanas.`
     : '',
 ].filter(Boolean);
 
@@ -212,7 +213,7 @@ const temasKw = t.temas
       const pico = k.serie.reduce((a, p) => (p.impresiones > a.impresiones ? p : a), k.serie[0]);
       return {
         ...k,
-        tip: `${k.keyword}\nÚltimas 4 semanas: ${n(k.ultimas4)} búsquedas\n4 semanas anteriores: ${n(k.anteriores4)}\nPico: ${n(pico.impresiones)} (semana del ${fecha(pico.semana)})`,
+        tip: `${k.keyword}${es(k.keyword) ? `\n${es(k.keyword)}` : ''}\nÚltimas 4 semanas: ${n(k.ultimas4)} búsquedas\n4 semanas anteriores: ${n(k.anteriores4)}\nPico: ${n(pico.impresiones)} (semana del ${fecha(pico.semana)})`,
       };
     }),
   }));
@@ -440,7 +441,10 @@ const generado = web.generado.slice(0, 10);
               g.paginas.slice(0, 8).map((p, i) => (
                 <li>
                   <span class="mono pos">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="pag-titulo" lang="ja">{p.titulo}</span>
+                  <span class="texto-trad">
+                    <a class="pag-titulo" href={`https://supein.club${p.ruta}`} target="_blank" rel="noopener" lang="ja">{p.titulo}<span class="externo" aria-hidden="true">↗</span><span class="sr"> (se abre en una ventana nueva)</span></a>
+                    {es(p.titulo) && <small class="trad">{es(p.titulo)}</small>}
+                  </span>
                   <span class="etiqueta mono">{p.tema}</span>
                   <span class="mono pag-valor">{n(p.vistas)}</span>
                 </li>
@@ -503,7 +507,7 @@ const generado = web.generado.slice(0, 10);
             <div class="tabla-caja"><table class="consultas">
               <thead><tr><th>Consulta</th><th>Clics</th><th>Impr.</th><th>Pos.</th></tr></thead>
               <tbody>
-                {s.consultas.slice(0, 10).map((q) => <tr><td lang="ja">{q.consulta}</td><td>{n(q.clics)}</td><td>{n(q.impresiones)}</td><td>{dec(q.posicion)}</td></tr>)}
+                {s.consultas.slice(0, 10).map((q) => <tr><td><span lang="ja">{q.consulta}</span>{es(q.consulta) && <small class="trad">{es(q.consulta)}</small>}</td><td>{n(q.clics)}</td><td>{n(q.impresiones)}</td><td>{dec(q.posicion)}</td></tr>)}
               </tbody>
             </table></div>
           </div>
@@ -515,8 +519,8 @@ const generado = web.generado.slice(0, 10);
             <ul class="alza">
               {
                 s.consultas_en_alza.slice(0, 10).map((q) => (
-                  <li data-tip={`${q.consulta}\n${n(q.impresiones_previo)} → ${n(q.impresiones)} impresiones\nPosición media ${dec(q.posicion)} · ${n(q.clics)} clics`}>
-                    <span lang="ja">{q.consulta}</span>
+                  <li data-tip={`${q.consulta}${es(q.consulta) ? `\n${es(q.consulta)}` : ''}\n${n(q.impresiones_previo)} → ${n(q.impresiones)} impresiones\nPosición media ${dec(q.posicion)} · ${n(q.clics)} clics`}>
+                    <span class="texto-trad"><span lang="ja">{q.consulta}</span>{es(q.consulta) && <small class="trad">{es(q.consulta)}</small>}</span>
                     <span class="mono">{n(q.impresiones_previo)} → <b>{n(q.impresiones)}</b></span>
                     <Chip v={q.nueva ? null : variacion(q.impresiones, q.impresiones_previo)} nuevo="nueva" />
                   </li>
@@ -529,7 +533,7 @@ const generado = web.generado.slice(0, 10);
             <p class="panel-sub">Bing alimenta Copilot y parte de la búsqueda de ChatGPT.</p>
             <Columnas id="bing" titulo="Impresiones semanales en Bing" columnas={bingCols} clases={['s3']} w={460} h={200} cada={3} />
             <ul class="alza compacta">
-              {b.consultas.slice(0, 5).map((q) => <li><span lang="ja">{q.consulta}</span><span class="mono"><b>{n(q.impresiones)}</b> impr. · {n(q.clics)} clics</span></li>)}
+              {b.consultas.slice(0, 5).map((q) => <li><span class="texto-trad"><span lang="ja">{q.consulta}</span>{es(q.consulta) && <small class="trad">{es(q.consulta)}</small>}</span><span class="mono"><b>{n(q.impresiones)}</b> impr. · {n(q.clics)} clics</span></li>)}
             </ul>
           </div>
         </div>
@@ -589,7 +593,10 @@ const generado = web.generado.slice(0, 10);
               ig.publicaciones_destacadas.map((p) => (
                 <li>
                   <span class="mono post-fecha">{fecha(p.fecha)}</span>
-                  <a class="post-titulo" href={p.url} target="_blank" rel="noopener noreferrer" lang="ja">{p.titulo}</a>
+                  <span class="texto-trad">
+                    <a class="post-titulo" href={p.url} target="_blank" rel="noopener noreferrer" lang="ja">{p.titulo}<span class="externo" aria-hidden="true">↗</span><span class="sr"> (Instagram, se abre en una ventana nueva)</span></a>
+                    {es(p.titulo) && <small class="trad">{es(p.titulo)}</small>}
+                  </span>
                   <span class="etiqueta mono">{p.tema}</span>
                   <span class="mono post-cifras">
                     <span>Alcance <b>{n(p.alcance)}</b></span>
@@ -618,7 +625,7 @@ const generado = web.generado.slice(0, 10);
                 <ul class="kws">
                   {x.keywords.map((k) => (
                     <li>
-                      <span class="kw" lang="ja">{k.keyword}</span>
+                      <span class="kw texto-trad"><span lang="ja">{k.keyword}</span>{es(k.keyword) && <small class="trad">{es(k.keyword)}</small>}</span>
                       <Mini valores={k.serie.map((p) => p.impresiones)} tip={k.tip} />
                       <span class="mono kw-num">{n(k.ultimas4)}</span>
                       <Chip v={k.variacion} />
@@ -630,10 +637,10 @@ const generado = web.generado.slice(0, 10);
           }
         </div>
         <div class="panel relacionadas-panel">
-            <h3 class="panel-titulo">Lo que se busca con «スペイン»</h3>
+            <h3 class="panel-titulo">Lo que se busca con «スペイン» (España)</h3>
             <p class="panel-sub">Bing Japón, {rango(t.rango_relacionadas.inicio, t.rango_relacionadas.fin)}.</p>
             <ol class="relacionadas">
-              {t.relacionadas.slice(0, 16).map((k) => <li><span lang="ja">{k.keyword}</span><span class="mono">{n(k.impresiones)}</span></li>)}
+              {t.relacionadas.slice(0, 16).map((k) => <li><span class="texto-trad"><span lang="ja">{k.keyword}</span>{es(k.keyword) && <small class="trad">{es(k.keyword)}</small>}</span><span class="mono">{n(k.impresiones)}</span></li>)}
             </ol>
         </div>
       </section>
@@ -980,7 +987,12 @@ const generado = web.generado.slice(0, 10);
       .paginas, .posts, .alza, .kws, .relacionadas { list-style: none; margin: 0; padding: 0; }
       .paginas li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto 4rem; gap: 12px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--linea); }
       .pos { color: var(--hud); }
-      .pag-titulo { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .texto-trad { display: flex; flex-direction: column; min-width: 0; }
+      .trad { display: block; margin-top: 1px; font: 500 13px/1.35 var(--f-hud); letter-spacing: 0.02em; color: var(--suave); }
+      .externo { margin-left: 6px; font-size: 12px; color: var(--hud); }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .pag-titulo { font-size: 15px; text-decoration: none; }
+      .pag-titulo:hover, .pag-titulo:focus-visible { color: var(--hud); text-decoration: underline; }
       .pag-valor { text-align: right; }
       .etiqueta { font-size: 12px; color: var(--suave); border: 1px solid var(--linea-2); padding: 1px 7px; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
 
@@ -991,7 +1003,8 @@ const generado = web.generado.slice(0, 10);
       th { font: 12px var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--suave); text-align: right; padding: 6px 6px; border-bottom: 1px solid var(--linea-2); }
       td { padding: 6px 6px; border-bottom: 1px solid var(--linea); text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
       th:first-child, td:first-child { text-align: left; }
-      .consultas td:first-child { font-family: var(--f-ja); font-size: 14px; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .consultas td:first-child { font-family: var(--f-ja); font-size: 14px; }
+      .consultas td { vertical-align: top; }
       .tabla { margin-top: 10px; }
       .tabla-caja { overflow-x: auto; }
       .tabla summary { cursor: pointer; font-size: 13px; color: var(--suave); text-transform: uppercase; letter-spacing: 0.12em; }
@@ -999,7 +1012,6 @@ const generado = web.generado.slice(0, 10);
       .tabla table { margin-top: 8px; }
 
       .alza li { display: grid; grid-template-columns: minmax(0, 1fr) auto 6.8rem; gap: 12px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--linea); font-size: 15px; }
-      .alza li > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .alza .mono { font-size: 14px; color: var(--suave); }
       .alza .mono b { color: var(--texto); font-weight: 400; }
       .alza li:hover { background: rgba(62, 232, 255, 0.05); }
@@ -1013,13 +1025,13 @@ const generado = web.generado.slice(0, 10);
 
       .posts li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 9px 4px; border-bottom: 1px solid var(--linea); }
       .post-fecha { color: var(--hud); font-size: 14px; }
-      .post-titulo { font-size: 15px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .post-titulo { font-size: 15px; text-decoration: none; }
       .post-titulo:hover, .post-titulo:focus-visible { color: var(--hud); text-decoration: underline; }
       .post-cifras { display: flex; gap: 16px; font-size: 13px; color: var(--suave); }
       .post-cifras b { color: var(--texto); font-weight: 400; margin-left: 4px; }
 
       .kws li { display: grid; grid-template-columns: minmax(0, 1fr) 132px 3.8rem 6.4rem; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--linea); }
-      .kw { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .kw { font-size: 15px; }
       .kw-num { text-align: right; font-size: 15px; }
       .mini { display: block; overflow: visible; }
       .mini-linea { fill: none; stroke: var(--s1); stroke-width: 1.8; stroke-linejoin: round; }
@@ -1029,7 +1041,6 @@ const generado = web.generado.slice(0, 10);
       .relacionadas { counter-reset: rel; }
       .relacionadas li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
       .relacionadas li::before { counter-increment: rel; content: counter(rel, decimal-leading-zero); font: 13px var(--f-mono); color: var(--hud); padding-top: 2px; }
-      .relacionadas li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
       .pie { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 20px clamp(14px, 3vw, 40px) 40px; border-top: 1px solid var(--linea); color: var(--suave); font-size: 15px; }
       .pie p { margin: 0 0 8px; max-width: 1000px; }
@@ -1077,7 +1088,7 @@ const generado = web.generado.slice(0, 10);
         .kws li { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 2px; }
         .kws .kw { grid-column: 1 / -1; }
         .alza li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
-        .alza li > span:first-child { grid-column: 1 / -1; white-space: normal; }
+        .alza li > .texto-trad { grid-column: 1 / -1; }
         .grafico text { font-size: 16px; }
         .grafico .etq-final { font-size: 17px; }
         .grafico .etq-valor { font-size: 16px; }

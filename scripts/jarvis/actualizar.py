@@ -12,6 +12,10 @@ Variables de entorno (nunca en el repo):
 Escribe src/data/jarvis/web.json. Las redes sociales (src/data/jarvis/redes.json)
 se rellenan desde Metricool con Claude: Metricool no tiene API en este equipo.
 
+Al terminar lista los textos en japonés sin traducción en src/data/jarvis/traducciones.json
+(David no habla japonés: cada keyword, consulta y título lleva su traducción al lado).
+    python -P scripts/jarvis/actualizar.py --traducciones   # solo la comprobación
+
 Ventanas de datos:
 - GA4: semana ISO (lunes a domingo, hora de Tokio).
 - Search Console y Bing: los 7 últimos días con datos (llegan con 2-3 días de retraso).
@@ -460,12 +464,55 @@ def recoger_tendencias() -> dict:
     }
 
 
+# ---------------------------------------------------------------- traducciones
+
+JAPONES = re.compile(r"[぀-ヿ㐀-鿿]")  # kana y kanji, igual que traduccion.ts
+
+
+def normal(s: str) -> str:
+    return re.sub(r"[\s　]+", " ", s).strip().lower()
+
+
+def traducciones_pendientes() -> list[str]:
+    """Textos en japonés que el panel enseña y que no están en traducciones.json."""
+    carpeta = SALIDA.parent
+    web = json.loads((carpeta / "web.json").read_text(encoding="utf-8"))
+    redes_json = carpeta / "redes.json"
+    redes = json.loads(redes_json.read_text(encoding="utf-8")) if redes_json.exists() else {}
+    dic = json.loads((carpeta / "traducciones.json").read_text(encoding="utf-8"))
+    hechas = {normal(k) for k in dic}
+    textos = [p["titulo"] for p in web["ga4"]["paginas"]]
+    textos += [q["consulta"] for q in web["gsc"]["consultas"] + web["gsc"]["consultas_en_alza"] + web["bing"]["consultas"]]
+    textos += [k["keyword"] for t in web["tendencias"]["temas"] for k in t["keywords"]]
+    textos += [k["keyword"] for k in web["tendencias"]["relacionadas"]]
+    textos += [p["titulo"] for p in redes.get("instagram", {}).get("publicaciones_destacadas", [])]
+    faltan = []
+    for x in textos:
+        if JAPONES.search(x) and normal(x) not in hechas and x not in faltan:
+            faltan.append(x)
+    return faltan
+
+
+def avisar_traducciones():
+    faltan = traducciones_pendientes()
+    if faltan:
+        print(f"Faltan {len(faltan)} traducciones en src/data/jarvis/traducciones.json:")
+        for x in faltan:
+            print(f'  "{x}": "",')
+    else:
+        print("Traducciones completas.")
+
+
 # ---------------------------------------------------------------- principal
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--semana", help="Semana ISO de GA4, p. ej. 2026-W49 (por defecto, la última completa)")
+    ap.add_argument("--traducciones", action="store_true", help="Solo lista los textos en japonés sin traducir")
     args = ap.parse_args()
+    if args.traducciones:
+        avisar_traducciones()
+        return
 
     lunes, domingo = semana_iso(args.semana)
     s = sesion_google()
@@ -481,6 +528,7 @@ def main():
     k = datos["ga4"]["kpis"]["japon"]["actual"]
     print(f"OK {SALIDA.relative_to(RAIZ)} · {datos['ga4']['rango']['semana']} · "
           f"{k['usuarios']} usuarios desde Japón · GSC hasta {datos['gsc']['rango']['fin']}")
+    avisar_traducciones()
 
 
 if __name__ == "__main__":

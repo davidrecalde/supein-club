@@ -1538,4 +1538,9 @@ Panel de audiencia semanal (web y redes) para enseñar a clientes de NODA, con e
     - Necesita `GOOGLE_APPLICATION_CREDENTIALS` (clave de la cuenta de servicio, nunca en el repo) y `BING_WEBMASTER_API_KEY`.
   - `src/data/jarvis/redes.json` lo rellena Claude desde Metricool (marca SupeinClub). X y LINE no están en Metricool.
   - El repo es público: estos JSON solo llevan cifras agregadas, nunca claves ni datos personales.
-- **Actualizar:** cada lunes, con las métricas de la semana. Se ejecuta el script, se actualiza `redes.json` y se abre un PR.
+- **Traducciones (2026-12-07):** David no habla japonés, así que cada keyword, consulta y título en japonés lleva debajo, en pequeño, su traducción al español.
+  - Diccionario: `src/data/jarvis/traducciones.json` (texto japonés → español). `src/components/jarvis/traduccion.ts` lo consulta con `es()` y `conTraduccion()`; ignora espacios y mayúsculas.
+  - Las keywords se traducen tal cual se buscan («スペイン 時差» → «España diferencia horaria»), sin convertirlas en frases.
+  - Al final, `actualizar.py` lista los textos japoneses sin traducción. Solo la comprobación: `python -P scripts/jarvis/actualizar.py --traducciones`. En `astro dev`, la consola avisa con `[jarvis] Falta traducir`.
+  - Las páginas más leídas desde Japón enlazan a la página en una ventana nueva (↗).
+- **Actualizar:** cada lunes, con las métricas de la semana. Se ejecuta el script, se traducen los textos japoneses nuevos, se actualiza `redes.json` y se abre un PR.
