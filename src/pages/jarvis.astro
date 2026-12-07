@@ -279,6 +279,11 @@ const generado = web.generado.slice(0, 10);
     </header>
 
     <main>
+      <p class="guia">
+        <span><b>Cómo leer el panel.</b> Pasa el ratón por los gráficos y las barras (en el móvil, tócalos) para ver el detalle.</span>
+        <span><b class="sube">▲</b> verde: sube; <b class="baja">▼</b> rojo: baja, siempre frente al periodo anterior.</span>
+        <span>Las notas con <i class="i-icono" aria-hidden="true">i</i> explican qué significa cada cifra.</span>
+      </p>
       <section class="nucleo" aria-label="Resumen de la semana">
         <div class="kpis kpis-izq">
           <p class="col-titulo mono">Web · desde Japón</p>
@@ -286,21 +291,25 @@ const generado = web.generado.slice(0, 10);
             <span class="kpi-etq">Sesiones</span>
             <span class="kpi-num" data-count={jp.actual.sesiones}>{n(jp.actual.sesiones)}</span>
             <span class="kpi-pie"><Chip v={variacion(jp.actual.sesiones, jp.previo.sesiones)} /> sem. {semPrev}: {n(jp.previo.sesiones)}</span>
+            <span class="kpi-nota">Visitas a la web. Una misma persona puede hacer varias en la semana.</span>
           </div>
           <div class="kpi">
             <span class="kpi-etq">Páginas vistas</span>
             <span class="kpi-num" data-count={jp.actual.vistas}>{n(jp.actual.vistas)}</span>
             <span class="kpi-pie"><Chip v={variacion(jp.actual.vistas, jp.previo.vistas)} /> sem. {semPrev}: {n(jp.previo.vistas)}</span>
+            <span class="kpi-nota">Páginas abiertas en total: en una visita se pueden abrir varias.</span>
           </div>
           <div class="kpi">
             <span class="kpi-etq">Tiempo de lectura por usuario</span>
             <span class="kpi-num">{dur(jp.actual.tiempo_usuario_s)}</span>
             <span class="kpi-pie"><Chip v={variacion(jp.actual.tiempo_usuario_s, jp.previo.tiempo_usuario_s)} /> sem. {semPrev}: {dur(jp.previo.tiempo_usuario_s)}</span>
+            <span class="kpi-nota">Media por persona en la semana, sumando todas sus visitas. Solo cuenta el tiempo con la web en pantalla.</span>
           </div>
           <div class="kpi">
             <span class="kpi-etq">Sesiones con interacción</span>
             <span class="kpi-num">{pct(jp.actual.interaccion)}</span>
             <span class="kpi-pie">{n(jp.actual.sesiones_interaccion)} sesiones de más de 10 s o con 2 páginas o más</span>
+            <span class="kpi-nota">Visitas en las que se lee de verdad, en lugar de entrar y salir. Cuanto más alto, mejor.</span>
           </div>
         </div>
 
@@ -343,6 +352,9 @@ const generado = web.generado.slice(0, 10);
             <span><i class="clave clave-arco" aria-hidden="true"></i>Arco: {pct(g.cuota_japon)} de la audiencia está en Japón</span>
             <span><i class="clave clave-rayo" aria-hidden="true"></i>Rayos: usuarios de las últimas 12 semanas (×{dec(mult12)})</span>
           </p>
+          <p class="explica explica-centro">
+            <b>Usuarios:</b> personas distintas que visitaron la web desde Japón esta semana. Se cuentan por navegador: quien entra con el móvil y con el ordenador cuenta dos veces.
+          </p>
         </div>
 
         <div class="kpis kpis-der">
@@ -351,21 +363,25 @@ const generado = web.generado.slice(0, 10);
             <span class="kpi-etq">Impresiones en Google · Japón</span>
             <span class="kpi-num" data-count={s.kpis.actual.impresiones}>{n(s.kpis.actual.impresiones)}</span>
             <span class="kpi-pie"><Chip v={variacion(s.kpis.actual.impresiones, s.kpis.previo.impresiones)} /> 7 días hasta el {fecha(s.rango.fin)}</span>
+            <span class="kpi-nota">Veces que supein.club salió en los resultados de Google, aunque nadie pinchara. Mide la visibilidad.</span>
           </div>
           <div class="kpi">
             <span class="kpi-etq">Clics desde Google · Japón</span>
             <span class="kpi-num" data-count={s.kpis.actual.clics}>{n(s.kpis.actual.clics)}</span>
             <span class="kpi-pie"><Chip v={variacion(s.kpis.actual.clics, s.kpis.previo.clics)} /> posición media {dec(s.kpis.actual.posicion)}</span>
+            <span class="kpi-nota">Veces que alguien entró desde Google. Posición media: puesto en los resultados (1 es el primero; del 1 al 10, la primera página).</span>
           </div>
           <div class="kpi">
             <span class="kpi-etq">Impresiones en Bing</span>
             <span class="kpi-num" data-count={b.kpis.actual.impresiones}>{n(b.kpis.actual.impresiones)}</span>
             <span class="kpi-pie"><Chip v={variacion(b.kpis.actual.impresiones, b.kpis.previo.impresiones)} /> {n(b.kpis.actual.clics)} clics</span>
+            <span class="kpi-nota">Lo mismo en Bing, el buscador de Microsoft. Incluye todos los países: Bing no los separa.</span>
           </div>
           <div class="kpi">
             <span class="kpi-etq">Seguidores en redes</span>
             <span class="kpi-num" data-count={segRedes}>{n(segRedes)}</span>
             <span class="kpi-pie"><Chip v={variacion(ig.seguidores, ig.seguidores_previo)} /> Instagram: +{n(ig.seguidores - ig.seguidores_previo)}</span>
+            <span class="kpi-nota">Instagram, Facebook, Threads y YouTube juntos. La etiqueta compara Instagram con la semana anterior.</span>
           </div>
         </div>
       </section>
@@ -375,6 +391,7 @@ const generado = web.generado.slice(0, 10);
         <ol>
           {lectura.map((frase) => <li>{frase}</li>)}
         </ol>
+        <p class="explica">Resumen automático: cada lunes, el panel escribe estas frases con los datos de la semana.</p>
       </section>
 
       <section id="audiencia" class="seccion" aria-labelledby="t-audiencia">
@@ -396,6 +413,10 @@ const generado = web.generado.slice(0, 10);
               etiquetas={etiquetasSem}
               tips={tipsSem}
             />
+            <p class="explica">
+              Cada punto es una semana, de lunes a domingo. La línea continua es el público desde Japón; la discontinua, el total de todos
+              los países. La distancia entre las dos es el público de fuera de Japón.
+            </p>
             <details class="tabla">
               <summary class="mono">Ver tabla</summary>
               <div class="tabla-caja"><table>
@@ -416,6 +437,7 @@ const generado = web.generado.slice(0, 10);
             <p class="nota">
               {mes(mesPico.mes)}: {n(mesPico.usuarios_jp)} usuarios desde Japón, ×{dec(mesPico.usuarios_jp / meses[0].usuarios_jp, 0)} desde {mes(meses[0].mes)} de {meses[0].mes.slice(0, 4)}, primer mes medido. * Mes en curso.
             </p>
+            <p class="explica">Cada columna es un mes: en azul, los usuarios desde Japón; en naranja, los del resto del mundo.</p>
           </div>
         </div>
       </section>
@@ -427,11 +449,16 @@ const generado = web.generado.slice(0, 10);
             <h3 class="panel-titulo">Lo que leen · páginas vistas</h3>
             <p class="panel-sub">Usuarios en Japón, semana {sem}, y variación frente a la {semPrev}.</p>
             <Barras filas={filasTemas} />
+            <p class="explica">Páginas abiertas desde Japón en cada sección de la web. Muestra qué temas interesan más a quien ya está leyendo.</p>
           </div>
           <div class="panel">
             <h3 class="panel-titulo">Dónde los encuentra Google · impresiones</h3>
             <p class="panel-sub">Búsquedas desde Japón, {rango(s.rango.inicio, s.rango.fin)}.</p>
             <Barras filas={filasGsc} clase="b-s3" />
+            <p class="explica">
+              Veces que Google enseñó páginas de cada sección en sus resultados. Si un tema sale mucho en Google pero se lee poco, tiene margen
+              para atraer más visitas.
+            </p>
           </div>
         </div>
         <div class="panel">
@@ -451,6 +478,7 @@ const generado = web.generado.slice(0, 10);
               ))
             }
           </ol>
+          <p class="explica">Las 8 páginas más abiertas desde Japón esta semana. A la derecha, su tema y las páginas vistas. Pincha en un título para abrir la página.</p>
         </div>
       </section>
 
@@ -462,11 +490,17 @@ const generado = web.generado.slice(0, 10);
             <h3 class="panel-titulo">Canales · sesiones</h3>
             <p class="panel-sub">Todo el tráfico, semana {sem}.</p>
             <Barras filas={filasCanales} />
+            <p class="explica">
+              Cómo llega la gente a la web. <b>Búsqueda orgánica:</b> desde Google, Bing o Yahoo, sin anuncios. <b>Directo:</b> escribiendo la
+              dirección, desde un favorito o sin origen conocido. <b>Redes sociales:</b> desde Instagram, Facebook… <b>Otras webs:</b> enlaces en
+              otras páginas. <b>Asistentes de IA:</b> ChatGPT, Gemini, Perplexity… <b>Sin asignar:</b> visitas que Google Analytics no sabe clasificar.
+            </p>
           </div>
           <div class="panel">
             <h3 class="panel-titulo">Países · usuarios</h3>
             <p class="panel-sub">{g.paises_total} países; Japón, el {pct(g.cuota_japon)}.</p>
             <Barras filas={filasPaises} />
+            <p class="explica">País desde el que se conecta cada persona, según su conexión a internet. Japón, resaltado; el resto, en gris.</p>
           </div>
           </div>
           <div class="columna">
@@ -474,6 +508,7 @@ const generado = web.generado.slice(0, 10);
             <h3 class="panel-titulo">Regiones de Japón · usuarios</h3>
             <p class="panel-sub">El {pct((tokio / jp.actual.usuarios) * 100, 0)} está en Tokio.</p>
             <Barras filas={filasRegiones} />
+            <p class="explica">Prefectura desde la que se conecta el público de Japón. Es aproximada: se calcula a partir de la conexión a internet.</p>
           </div>
           <div class="panel">
             <h3 class="panel-titulo">Dispositivo · usuarios en Japón</h3>
@@ -484,6 +519,7 @@ const generado = web.generado.slice(0, 10);
             <ul class="leyenda-lista mono">
               {dispositivos.map((x) => <li><i class={`clave ${x.clase}`} aria-hidden="true"></i>{x.nombre}<b>{pct(x.cuota, 0)}</b></li>)}
             </ul>
+            <p class="explica">Aparato desde el que leen. <b>Usuario nuevo:</b> el que visita la web por primera vez.</p>
           </div>
           </div>
         </div>
@@ -501,6 +537,10 @@ const generado = web.generado.slice(0, 10);
               <span>Posición media <b>{dec(s.kpis.actual.posicion)}</b></span>
               <span>Japón = <b>{pct((s.kpis.actual.impresiones / s.kpis.actual_total.impresiones) * 100)}</b> de las impresiones</span>
             </div>
+            <p class="explica">
+              Cada columna suma 7 días. <b>Impresión:</b> la web aparece en los resultados de Google. <b>CTR:</b> de cada 100 impresiones, cuántas
+              acaban en clic. <b>Posición media:</b> puesto en los resultados (1 es el primero; del 1 al 10, la primera página).
+            </p>
           </div>
           <div class="panel">
             <h3 class="panel-titulo">Consultas con más clics · Japón</h3>
@@ -510,6 +550,10 @@ const generado = web.generado.slice(0, 10);
                 {s.consultas.slice(0, 10).map((q) => <tr><td><span lang="ja">{q.consulta}</span>{es(q.consulta) && <small class="trad">{es(q.consulta)}</small>}</td><td>{n(q.clics)}</td><td>{n(q.impresiones)}</td><td>{dec(q.posicion)}</td></tr>)}
               </tbody>
             </table></div>
+            <p class="explica">
+              Lo que la gente escribió en Google antes de entrar en supein.club. <b>Clics:</b> visitas desde esa búsqueda. <b>Impr.:</b> veces que
+              la web salió en los resultados. <b>Pos.:</b> puesto medio.
+            </p>
           </div>
         </div>
         <div class="rejilla r-1-1">
@@ -527,6 +571,10 @@ const generado = web.generado.slice(0, 10);
                 ))
               }
             </ul>
+            <p class="explica">
+              Búsquedas que más crecen: veces que la web salió en Google con cada una, antes → ahora. Señalan temas que empiezan a interesar en
+              Japón.
+            </p>
           </div>
           <div class="panel">
             <h3 class="panel-titulo">Bing · impresiones por semana</h3>
@@ -535,6 +583,10 @@ const generado = web.generado.slice(0, 10);
             <ul class="alza compacta">
               {b.consultas.slice(0, 5).map((q) => <li><span class="texto-trad"><span lang="ja">{q.consulta}</span>{es(q.consulta) && <small class="trad">{es(q.consulta)}</small>}</span><span class="mono"><b>{n(q.impresiones)}</b> impr. · {n(q.clics)} clics</span></li>)}
             </ul>
+            <p class="explica">
+              Bing es el buscador de Microsoft; estar bien en Bing ayuda a salir en las respuestas de esas IA. Sus cifras incluyen todos los
+              países. Debajo, las búsquedas con las que más se vio la web.
+            </p>
           </div>
         </div>
       </section>
@@ -564,6 +616,9 @@ const generado = web.generado.slice(0, 10);
             <span class="kpi-pie">suscriptores</span>
           </div>
         </div>
+        <p class="explica explica-redes">
+          <b>Seguidores:</b> cuentas que siguen el perfil. <b>Visualizaciones:</b> veces que se vio el contenido; una persona puede verlo varias veces.
+        </p>
         <div class="rejilla r-1-1">
           <div class="panel">
             <h3 class="panel-titulo">Instagram · seguidores</h3>
@@ -579,11 +634,13 @@ const generado = web.generado.slice(0, 10);
               desdeCero={false}
               cada={3}
             />
+            <p class="explica">Seguidores al final de cada semana. El eje no empieza en cero para que se vea bien el crecimiento.</p>
           </div>
           <div class="panel">
             <h3 class="panel-titulo">Instagram · visualizaciones por semana</h3>
             <p class="panel-sub">Todas las publicaciones, reels e historias. La última semana tiene 6 días.</p>
             <Columnas id="igv" titulo="Visualizaciones semanales en Instagram" columnas={igVistas} clases={['s3']} w={460} h={220} cada={3} />
+            <p class="explica">Veces que se vio el contenido de Instagram cada semana. La columna rayada es una semana sin terminar.</p>
           </div>
         </div>
         <div class="panel">
@@ -607,6 +664,10 @@ const generado = web.generado.slice(0, 10);
               ))
             }
           </ol>
+          <p class="explica">
+            <b>Alcance:</b> cuentas distintas que vieron la publicación. <b>Vistas:</b> veces que se vio en total. <b>Guardados:</b> personas que la
+            guardaron para volver a ella, señal de contenido útil. Pincha en un título para abrirla en Instagram.
+          </p>
           <p class="nota">Sin medir en Metricool: {r.sin_medir.join(' y ')}.</p>
         </div>
       </section>
@@ -616,6 +677,10 @@ const generado = web.generado.slice(0, 10);
         <p class="seccion-sub">
           Búsquedas semanales en Bing Japón ({fecha(kwIni)} – {fecha(kwFin)} {kwFin.slice(0, 4)}). Bing es una parte del mercado: sirve para ver
           qué sube y qué baja, no el volumen total. Cifra: búsquedas de las últimas 4 semanas y variación frente a las 4 anteriores.
+        </p>
+        <p class="explica explica-ancha">
+          Cada fila es una palabra que se busca en Japón. La línea pequeña dibuja sus búsquedas de las últimas 24 semanas; el número, las de las
+          4 últimas; la etiqueta, si suben o bajan frente a las 4 anteriores. Sirve para decidir de qué escribir y cuándo publicarlo.
         </p>
         <div class="rejilla r-tend">
           {
@@ -642,6 +707,7 @@ const generado = web.generado.slice(0, 10);
             <ol class="relacionadas">
               {t.relacionadas.slice(0, 16).map((k) => <li><span class="texto-trad"><span lang="ja">{k.keyword}</span>{es(k.keyword) && <small class="trad">{es(k.keyword)}</small>}</span><span class="mono">{n(k.impresiones)}</span></li>)}
             </ol>
+            <p class="explica">Búsquedas que incluyen «スペイン» (España) y cuántas veces se hicieron en ese periodo. Dicen qué asocia el público japonés con España.</p>
         </div>
       </section>
     </main>
@@ -831,7 +897,7 @@ const generado = web.generado.slice(0, 10);
       main { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 40px) 40px; }
 
       /* Núcleo */
-      .nucleo { display: grid; grid-template-columns: 1fr minmax(340px, 470px) 1fr; gap: 28px; align-items: center; padding: 30px 0 18px; }
+      .nucleo { display: grid; grid-template-columns: 1fr minmax(340px, 470px) 1fr; gap: 28px; align-items: start; padding: 30px 0 18px; }
       .col-titulo { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--hud); }
       .kpis { display: flex; flex-direction: column; gap: 12px; }
       .kpis-der { text-align: right; }
@@ -846,8 +912,27 @@ const generado = web.generado.slice(0, 10);
       .kpi-num { font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
       .kpi-pie { font-size: 15px; color: var(--suave); }
       .kpis-der .kpi-pie { justify-content: flex-end; }
+      .kpi-nota { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--linea); font: 500 13px/1.35 var(--f-hud); color: var(--suave); }
 
-      .reactor { position: relative; text-align: center; }
+      /* Notas explicativas */
+      .guia { display: flex; flex-wrap: wrap; gap: 6px 30px; margin: 18px 0 0; padding: 10px 16px; border: 1px dashed var(--linea-2); font: 500 15px/1.4 var(--f-hud); color: var(--suave); }
+      .guia b { color: var(--texto); font-weight: 600; }
+      .guia .sube { color: var(--sube); }
+      .guia .baja { color: var(--baja); }
+      .i-icono, .explica::before {
+        display: inline-grid; place-items: center; box-sizing: border-box; width: 15px; height: 15px;
+        border: 1px solid var(--linea-2); border-radius: 50%; font: normal 11px/1 var(--f-mono); color: var(--hud);
+      }
+      .i-icono { vertical-align: -2px; }
+      .explica { position: relative; margin: 12px 0 0; padding: 8px 0 0 24px; border-top: 1px dashed var(--linea); font: 500 14px/1.45 var(--f-hud); color: var(--suave); }
+      .explica::before { content: 'i'; position: absolute; left: 0; top: 10px; }
+      .explica b { color: var(--texto); font-weight: 600; }
+      .explica-centro { max-width: 400px; margin: 10px auto 0; padding: 0; border-top: 0; font-size: 13px; }
+      .explica-centro::before { position: static; margin-right: 6px; vertical-align: -2px; }
+      .explica-redes { margin: -6px 0 18px; }
+      .explica-ancha { max-width: 980px; margin: -8px 0 18px; }
+
+      .reactor { position: relative; align-self: center; text-align: center; }
       .reactor-svg { width: 100%; height: auto; display: block; overflow: visible; }
       .marca-aro { stroke: var(--hud); stroke-width: 1.4; opacity: 0.35; }
       .marca-aro.larga { opacity: 0.8; stroke-width: 2; }

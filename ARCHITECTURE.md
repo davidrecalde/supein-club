@@ -1543,4 +1543,7 @@ Panel de audiencia semanal (web y redes) para enseñar a clientes de NODA, con e
   - Las keywords se traducen tal cual se buscan («スペイン 時差» → «España diferencia horaria»), sin convertirlas en frases.
   - Al final, `actualizar.py` lista los textos japoneses sin traducción. Solo la comprobación: `python -P scripts/jarvis/actualizar.py --traducciones`. En `astro dev`, la consola avisa con `[jarvis] Falta traducir`.
   - Las páginas más leídas desde Japón enlazan a la página en una ventana nueva (↗).
+- **Notas explicativas (2026-12-07):** el panel lo leen clientes sin conocimientos de analítica, así que cada cifra y cada gráfico lleva una nota en pequeño que dice qué significa.
+  - Clases: `.guia` (cómo leer el panel, arriba), `.kpi-nota` (cifras del resumen) y `.explica` (paneles, con el icono «i»).
+  - Lenguaje llano, sin siglas sin explicar. Al añadir un gráfico o una cifra, añadir también su nota.
 - **Actualizar:** cada lunes, con las métricas de la semana. Se ejecuta el script, se traducen los textos japoneses nuevos, se actualiza `redes.json` y se abre un PR.
