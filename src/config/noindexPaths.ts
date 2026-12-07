@@ -36,6 +36,8 @@ export const NOINDEX_PATHS = [
   '/services/spanish-lessons/',
   '/services/study-abroad-support/',
   '/services/travel-consulting/',
+  // Panel interno de audiencia (noindex,nofollow; Disallow en robots.txt; sin enlaces). 2026-12-07.
+  '/jarvis/',
   '/travel/andalusia/',
   '/travel/canarias/',
   '/travel/ibiza/',

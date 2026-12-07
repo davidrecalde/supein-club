@@ -1,0 +1,3421 @@
+{
+ "generado": "2026-12-07T00:29+09:00",
+ "ga4": {
+  "rango": {
+   "inicio": "2026-11-30",
+   "fin": "2026-12-06",
+   "semana": "2026-W49"
+  },
+  "rango_previo": {
+   "inicio": "2026-11-23",
+   "fin": "2026-11-29",
+   "semana": "2026-W48"
+  },
+  "kpis": {
+   "total": {
+    "actual": {
+     "usuarios": 1308,
+     "nuevos": 1268,
+     "sesiones": 1633,
+     "vistas": 2505,
+     "interaccion": 52.1,
+     "tiempo_usuario_s": 143,
+     "sesiones_interaccion": 850
+    },
+    "previo": {
+     "usuarios": 1199,
+     "nuevos": 1170,
+     "sesiones": 1475,
+     "vistas": 2354,
+     "interaccion": 53.4,
+     "tiempo_usuario_s": 155,
+     "sesiones_interaccion": 788
+    }
+   },
+   "japon": {
+    "actual": {
+     "usuarios": 1098,
+     "nuevos": 1061,
+     "sesiones": 1387,
+     "vistas": 2135,
+     "interaccion": 52.8,
+     "tiempo_usuario_s": 136,
+     "sesiones_interaccion": 733
+    },
+    "previo": {
+     "usuarios": 1017,
+     "nuevos": 994,
+     "sesiones": 1262,
+     "vistas": 2037,
+     "interaccion": 55.2,
+     "tiempo_usuario_s": 157,
+     "sesiones_interaccion": 696
+    }
+   }
+  },
+  "serie_semanal": [
+   {
+    "semana": "2026-W38",
+    "usuarios": 530,
+    "sesiones": 674,
+    "vistas": 1144,
+    "usuarios_jp": 463,
+    "sesiones_jp": 598,
+    "vistas_jp": 1036,
+    "inicio": "2026-09-14"
+   },
+   {
+    "semana": "2026-W39",
+    "usuarios": 513,
+    "sesiones": 653,
+    "vistas": 1247,
+    "usuarios_jp": 448,
+    "sesiones_jp": 582,
+    "vistas_jp": 1156,
+    "inicio": "2026-09-21"
+   },
+   {
+    "semana": "2026-W40",
+    "usuarios": 534,
+    "sesiones": 623,
+    "vistas": 947,
+    "usuarios_jp": 474,
+    "sesiones_jp": 558,
+    "vistas_jp": 844,
+    "inicio": "2026-09-28"
+   },
+   {
+    "semana": "2026-W41",
+    "usuarios": 590,
+    "sesiones": 719,
+    "vistas": 1124,
+    "usuarios_jp": 524,
+    "sesiones_jp": 646,
+    "vistas_jp": 1029,
+    "inicio": "2026-10-05"
+   },
+   {
+    "semana": "2026-W42",
+    "usuarios": 743,
+    "sesiones": 879,
+    "vistas": 1230,
+    "usuarios_jp": 656,
+    "sesiones_jp": 775,
+    "vistas_jp": 1097,
+    "inicio": "2026-10-12"
+   },
+   {
+    "semana": "2026-W43",
+    "usuarios": 1177,
+    "sesiones": 1364,
+    "vistas": 1944,
+    "usuarios_jp": 1042,
+    "sesiones_jp": 1217,
+    "vistas_jp": 1746,
+    "inicio": "2026-10-19"
+   },
+   {
+    "semana": "2026-W44",
+    "usuarios": 1153,
+    "sesiones": 1384,
+    "vistas": 1940,
+    "usuarios_jp": 985,
+    "sesiones_jp": 1189,
+    "vistas_jp": 1666,
+    "inicio": "2026-10-26"
+   },
+   {
+    "semana": "2026-W45",
+    "usuarios": 822,
+    "sesiones": 1014,
+    "vistas": 1530,
+    "usuarios_jp": 681,
+    "sesiones_jp": 837,
+    "vistas_jp": 1292,
+    "inicio": "2026-11-02"
+   },
+   {
+    "semana": "2026-W46",
+    "usuarios": 940,
+    "sesiones": 1201,
+    "vistas": 2006,
+    "usuarios_jp": 805,
+    "sesiones_jp": 1032,
+    "vistas_jp": 1724,
+    "inicio": "2026-11-09"
+   },
+   {
+    "semana": "2026-W47",
+    "usuarios": 1037,
+    "sesiones": 1286,
+    "vistas": 1940,
+    "usuarios_jp": 882,
+    "sesiones_jp": 1099,
+    "vistas_jp": 1660,
+    "inicio": "2026-11-16"
+   },
+   {
+    "semana": "2026-W48",
+    "usuarios": 1199,
+    "sesiones": 1475,
+    "vistas": 2354,
+    "usuarios_jp": 1017,
+    "sesiones_jp": 1262,
+    "vistas_jp": 2037,
+    "inicio": "2026-11-23"
+   },
+   {
+    "semana": "2026-W49",
+    "usuarios": 1308,
+    "sesiones": 1633,
+    "vistas": 2505,
+    "usuarios_jp": 1098,
+    "sesiones_jp": 1387,
+    "vistas_jp": 2135,
+    "inicio": "2026-11-30"
+   }
+  ],
+  "serie_mensual": [
+   {
+    "mes": "2026-06",
+    "usuarios": 226,
+    "sesiones": 396,
+    "usuarios_jp": 138,
+    "sesiones_jp": 296
+   },
+   {
+    "mes": "2026-07",
+    "usuarios": 210,
+    "sesiones": 230,
+    "usuarios_jp": 122,
+    "sesiones_jp": 140
+   },
+   {
+    "mes": "2026-08",
+    "usuarios": 444,
+    "sesiones": 692,
+    "usuarios_jp": 364,
+    "sesiones_jp": 599
+   },
+   {
+    "mes": "2026-09",
+    "usuarios": 1825,
+    "sesiones": 2433,
+    "usuarios_jp": 1595,
+    "sesiones_jp": 2170
+   },
+   {
+    "mes": "2026-10",
+    "usuarios": 3786,
+    "sesiones": 4641,
+    "usuarios_jp": 3318,
+    "sesiones_jp": 4075
+   },
+   {
+    "mes": "2026-11",
+    "usuarios": 4274,
+    "sesiones": 5378,
+    "usuarios_jp": 3588,
+    "sesiones_jp": 4522
+   },
+   {
+    "mes": "2026-12",
+    "usuarios": 1077,
+    "sesiones": 1358,
+    "usuarios_jp": 937,
+    "sesiones_jp": 1192,
+    "parcial": true
+   }
+  ],
+  "paises": [
+   {
+    "pais": "Japan",
+    "codigo": "JP",
+    "usuarios": 1098
+   },
+   {
+    "pais": "Spain",
+    "codigo": "ES",
+    "usuarios": 76
+   },
+   {
+    "pais": "United States",
+    "codigo": "US",
+    "usuarios": 30
+   },
+   {
+    "pais": "Germany",
+    "codigo": "DE",
+    "usuarios": 12
+   },
+   {
+    "pais": "Mexico",
+    "codigo": "MX",
+    "usuarios": 9
+   },
+   {
+    "pais": "Italy",
+    "codigo": "IT",
+    "usuarios": 7
+   },
+   {
+    "pais": "United Kingdom",
+    "codigo": "GB",
+    "usuarios": 7
+   },
+   {
+    "pais": "France",
+    "codigo": "FR",
+    "usuarios": 5
+   },
+   {
+    "pais": "India",
+    "codigo": "IN",
+    "usuarios": 5
+   },
+   {
+    "pais": "Singapore",
+    "codigo": "SG",
+    "usuarios": 4
+   }
+  ],
+  "paises_total": 43,
+  "cuota_japon": 83.9,
+  "canales": [
+   {
+    "canal": "Organic Search",
+    "sesiones": 1106,
+    "sesiones_previo": 1086
+   },
+   {
+    "canal": "Direct",
+    "sesiones": 233,
+    "sesiones_previo": 162
+   },
+   {
+    "canal": "Organic Social",
+    "sesiones": 230,
+    "sesiones_previo": 189
+   },
+   {
+    "canal": "Unassigned",
+    "sesiones": 42,
+    "sesiones_previo": 12
+   },
+   {
+    "canal": "Referral",
+    "sesiones": 41,
+    "sesiones_previo": 17
+   },
+   {
+    "canal": "AI Assistant",
+    "sesiones": 1,
+    "sesiones_previo": 5
+   },
+   {
+    "canal": "Organic Video",
+    "sesiones": 0,
+    "sesiones_previo": 1
+   }
+  ],
+  "dispositivos": [
+   {
+    "dispositivo": "mobile",
+    "usuarios": 724
+   },
+   {
+    "dispositivo": "desktop",
+    "usuarios": 351
+   },
+   {
+    "dispositivo": "tablet",
+    "usuarios": 26
+   }
+  ],
+  "regiones_jp": [
+   {
+    "region": "Tokyo",
+    "usuarios": 424
+   },
+   {
+    "region": "Osaka",
+    "usuarios": 98
+   },
+   {
+    "region": "Kanagawa",
+    "usuarios": 86
+   },
+   {
+    "region": "Aichi",
+    "usuarios": 60
+   },
+   {
+    "region": "Hokkaido",
+    "usuarios": 42
+   },
+   {
+    "region": "Saitama",
+    "usuarios": 35
+   },
+   {
+    "region": "Hyogo",
+    "usuarios": 32
+   },
+   {
+    "region": "Chiba",
+    "usuarios": 27
+   },
+   {
+    "region": "Kyoto",
+    "usuarios": 27
+   },
+   {
+    "region": "Fukuoka",
+    "usuarios": 18
+   }
+  ],
+  "temas": [
+   {
+    "tema": "Idioma",
+    "vistas": 1140,
+    "vistas_previo": 1061,
+    "interaccion_s": 111187
+   },
+   {
+    "tema": "Viajes",
+    "vistas": 242,
+    "vistas_previo": 124,
+    "interaccion_s": 14441
+   },
+   {
+    "tema": "Fútbol",
+    "vistas": 222,
+    "vistas_previo": 281,
+    "interaccion_s": 7172
+   },
+   {
+    "tema": "Gastronomía",
+    "vistas": 215,
+    "vistas_previo": 245,
+    "interaccion_s": 7981
+   },
+   {
+    "tema": "Cultura",
+    "vistas": 120,
+    "vistas_previo": 106,
+    "interaccion_s": 5176
+   },
+   {
+    "tema": "Portada",
+    "vistas": 92,
+    "vistas_previo": 114,
+    "interaccion_s": 634
+   },
+   {
+    "tema": "Vivir y estudiar",
+    "vistas": 65,
+    "vistas_previo": 48,
+    "interaccion_s": 2288
+   },
+   {
+    "tema": "Otros",
+    "vistas": 31,
+    "vistas_previo": 47,
+    "interaccion_s": 871
+   },
+   {
+    "tema": "Comunidad",
+    "vistas": 8,
+    "vistas_previo": 11,
+    "interaccion_s": 108
+   }
+  ],
+  "paginas": [
+   {
+    "ruta": "/language/learn-spanish/level-test/",
+    "titulo": "スペイン語レベルチェックテスト（A1〜C2）｜無料ですぐに結果",
+    "tema": "Idioma",
+    "vistas": 224
+   },
+   {
+    "ruta": "/language/",
+    "titulo": "スペイン語学習サイト｜無料・登録不要の入門〜上級コース（A1〜C2）",
+    "tema": "Idioma",
+    "vistas": 105
+   },
+   {
+    "ruta": "/",
+    "titulo": "スペイン倶楽部 | 日本人向けスペイン情報・旅行・文化メディア",
+    "tema": "Portada",
+    "vistas": 92
+   },
+   {
+    "ruta": "/language/learn-spanish/dele/dates-and-fees/",
+    "titulo": "DELE：日程、費用、申込方法（2027年）",
+    "tema": "Idioma",
+    "vistas": 76
+   },
+   {
+    "ruta": "/language/learn-spanish/",
+    "titulo": "スペイン語をA1からC2まで学ぶ完全ロードマップ（日本人向け）",
+    "tema": "Idioma",
+    "vistas": 60
+   },
+   {
+    "ruta": "/food/spanish-desserts/",
+    "titulo": "スペイン伝統菓子ガイド｜地方ごとの歴史あるお菓子10選",
+    "tema": "Gastronomía",
+    "vistas": 56
+   },
+   {
+    "ruta": "/football/lamine-yamal/",
+    "titulo": "ラミン・ヤマル完全ガイド｜バルサの神童",
+    "tema": "Fútbol",
+    "vistas": 48
+   },
+   {
+    "ruta": "/language/learn-spanish/verb-conjugation/",
+    "titulo": "スペイン語 動詞の活用一覧と覚え方｜全時制の早見表と頻出50動詞",
+    "tema": "Idioma",
+    "vistas": 47
+   },
+   {
+    "ruta": "/travel/best-season/december/",
+    "titulo": "12月のスペイン旅行ガイド｜気温・服装・祝日と冬の楽しみ方",
+    "tema": "Viajes",
+    "vistas": 41
+   },
+   {
+    "ruta": "/language/learn-spanish/a1/pronunciation/",
+    "titulo": "スペイン語の発音と読み方｜アルファベット・母音・アクセントの基本",
+    "tema": "Idioma",
+    "vistas": 37
+   }
+  ]
+ },
+ "gsc": {
+  "rango": {
+   "inicio": "2026-11-28",
+   "fin": "2026-12-04"
+  },
+  "rango_previo": {
+   "inicio": "2026-11-21",
+   "fin": "2026-11-27"
+  },
+  "rango_alza": {
+   "inicio": "2026-11-07",
+   "fin": "2026-12-04",
+   "inicio_previo": "2026-10-10",
+   "fin_previo": "2026-11-06"
+  },
+  "kpis": {
+   "actual": {
+    "clics": 561,
+    "impresiones": 66105,
+    "ctr": 0.85,
+    "posicion": 7.5
+   },
+   "previo": {
+    "clics": 528,
+    "impresiones": 56729,
+    "ctr": 0.93,
+    "posicion": 7.6
+   },
+   "actual_total": {
+    "clics": 638,
+    "impresiones": 70265,
+    "ctr": 0.91,
+    "posicion": 7.6
+   }
+  },
+  "serie_semanal": [
+   {
+    "inicio": "2026-09-12",
+    "fin": "2026-09-18",
+    "clics": 363,
+    "impresiones": 26184,
+    "clics_jp": 321,
+    "impresiones_jp": 24379
+   },
+   {
+    "inicio": "2026-09-19",
+    "fin": "2026-09-25",
+    "clics": 312,
+    "impresiones": 29034,
+    "clics_jp": 254,
+    "impresiones_jp": 26601
+   },
+   {
+    "inicio": "2026-09-26",
+    "fin": "2026-10-02",
+    "clics": 280,
+    "impresiones": 35968,
+    "clics_jp": 257,
+    "impresiones_jp": 34770
+   },
+   {
+    "inicio": "2026-10-03",
+    "fin": "2026-10-09",
+    "clics": 375,
+    "impresiones": 37438,
+    "clics_jp": 339,
+    "impresiones_jp": 36031
+   },
+   {
+    "inicio": "2026-10-10",
+    "fin": "2026-10-16",
+    "clics": 396,
+    "impresiones": 49702,
+    "clics_jp": 343,
+    "impresiones_jp": 47543
+   },
+   {
+    "inicio": "2026-10-17",
+    "fin": "2026-10-23",
+    "clics": 569,
+    "impresiones": 78087,
+    "clics_jp": 487,
+    "impresiones_jp": 75076
+   },
+   {
+    "inicio": "2026-10-24",
+    "fin": "2026-10-30",
+    "clics": 712,
+    "impresiones": 118451,
+    "clics_jp": 610,
+    "impresiones_jp": 114322
+   },
+   {
+    "inicio": "2026-10-31",
+    "fin": "2026-11-06",
+    "clics": 598,
+    "impresiones": 51322,
+    "clics_jp": 504,
+    "impresiones_jp": 48122
+   },
+   {
+    "inicio": "2026-11-07",
+    "fin": "2026-11-13",
+    "clics": 524,
+    "impresiones": 50922,
+    "clics_jp": 439,
+    "impresiones_jp": 48173
+   },
+   {
+    "inicio": "2026-11-14",
+    "fin": "2026-11-20",
+    "clics": 658,
+    "impresiones": 63465,
+    "clics_jp": 556,
+    "impresiones_jp": 60011
+   },
+   {
+    "inicio": "2026-11-21",
+    "fin": "2026-11-27",
+    "clics": 647,
+    "impresiones": 60808,
+    "clics_jp": 528,
+    "impresiones_jp": 56729
+   },
+   {
+    "inicio": "2026-11-28",
+    "fin": "2026-12-04",
+    "clics": 638,
+    "impresiones": 70265,
+    "clics_jp": 561,
+    "impresiones_jp": 66105
+   }
+  ],
+  "consultas": [
+   {
+    "consulta": "スペイン スイーツ",
+    "clics": 5,
+    "impresiones": 72,
+    "posicion": 3.8
+   },
+   {
+    "consulta": "クラシコ いつ",
+    "clics": 4,
+    "impresiones": 168,
+    "posicion": 4.9
+   },
+   {
+    "consulta": "dele試験 日 2027",
+    "clics": 4,
+    "impresiones": 21,
+    "posicion": 3.0
+   },
+   {
+    "consulta": "バレンシアcf",
+    "clics": 3,
+    "impresiones": 1738,
+    "posicion": 11.0
+   },
+   {
+    "consulta": "スペインサッカー",
+    "clics": 3,
+    "impresiones": 1050,
+    "posicion": 8.0
+   },
+   {
+    "consulta": "スペイン サッカー",
+    "clics": 3,
+    "impresiones": 632,
+    "posicion": 8.5
+   },
+   {
+    "consulta": "スペイン お菓子 伝統",
+    "clics": 3,
+    "impresiones": 119,
+    "posicion": 4.0
+   },
+   {
+    "consulta": "エル・クラシコ",
+    "clics": 2,
+    "impresiones": 373,
+    "posicion": 6.9
+   },
+   {
+    "consulta": "スペイン サッカーチーム",
+    "clics": 2,
+    "impresiones": 136,
+    "posicion": 4.3
+   },
+   {
+    "consulta": "スペイン文化",
+    "clics": 2,
+    "impresiones": 86,
+    "posicion": 8.9
+   },
+   {
+    "consulta": "スペイン語 活用",
+    "clics": 2,
+    "impresiones": 60,
+    "posicion": 3.2
+   },
+   {
+    "consulta": "接続法 スペイン語",
+    "clics": 2,
+    "impresiones": 33,
+    "posicion": 7.5
+   },
+   {
+    "consulta": "dele 2027 日程",
+    "clics": 2,
+    "impresiones": 27,
+    "posicion": 3.6
+   },
+   {
+    "consulta": "スペイン語と日本語の違い",
+    "clics": 2,
+    "impresiones": 23,
+    "posicion": 1.3
+   },
+   {
+    "consulta": "クラシコ サッカー 日程",
+    "clics": 2,
+    "impresiones": 22,
+    "posicion": 4.7
+   }
+  ],
+  "consultas_en_alza": [
+   {
+    "consulta": "スペインサッカー",
+    "impresiones": 10684,
+    "impresiones_previo": 5574,
+    "clics": 12,
+    "posicion": 9.8,
+    "nueva": false
+   },
+   {
+    "consulta": "スペイン サッカー",
+    "impresiones": 4867,
+    "impresiones_previo": 3268,
+    "clics": 9,
+    "posicion": 9.9,
+    "nueva": false
+   },
+   {
+    "consulta": "パエリアとは",
+    "impresiones": 1655,
+    "impresiones_previo": 426,
+    "clics": 3,
+    "posicion": 6.6,
+    "nueva": false
+   },
+   {
+    "consulta": "fcバルセロナ",
+    "impresiones": 1009,
+    "impresiones_previo": 106,
+    "clics": 0,
+    "posicion": 7.9,
+    "nueva": false
+   },
+   {
+    "consulta": "rcdエスパニョール",
+    "impresiones": 697,
+    "impresiones_previo": 23,
+    "clics": 1,
+    "posicion": 10.3,
+    "nueva": false
+   },
+   {
+    "consulta": "ヤマル",
+    "impresiones": 1031,
+    "impresiones_previo": 414,
+    "clics": 1,
+    "posicion": 10.6,
+    "nueva": false
+   },
+   {
+    "consulta": "コロンブス交換によりトウモロコシは 新世界へ伝えられた",
+    "impresiones": 773,
+    "impresiones_previo": 215,
+    "clics": 0,
+    "posicion": 5.8,
+    "nueva": false
+   },
+   {
+    "consulta": "アスレティック・ビルバオ",
+    "impresiones": 696,
+    "impresiones_previo": 190,
+    "clics": 0,
+    "posicion": 9.2,
+    "nueva": false
+   },
+   {
+    "consulta": "エスパニョール",
+    "impresiones": 516,
+    "impresiones_previo": 56,
+    "clics": 1,
+    "posicion": 10.4,
+    "nueva": false
+   },
+   {
+    "consulta": "スペインリーグ",
+    "impresiones": 761,
+    "impresiones_previo": 308,
+    "clics": 1,
+    "posicion": 15.1,
+    "nueva": false
+   },
+   {
+    "consulta": "ビジャレアル",
+    "impresiones": 490,
+    "impresiones_previo": 51,
+    "clics": 5,
+    "posicion": 10.4,
+    "nueva": false
+   },
+   {
+    "consulta": "スペイン ブランド",
+    "impresiones": 347,
+    "impresiones_previo": 0,
+    "clics": 2,
+    "posicion": 7.0,
+    "nueva": true
+   }
+  ],
+  "temas": [
+   {
+    "tema": "Fútbol",
+    "clics": 54,
+    "impresiones": 37068
+   },
+   {
+    "tema": "Idioma",
+    "clics": 71,
+    "impresiones": 10232
+   },
+   {
+    "tema": "Gastronomía",
+    "clics": 21,
+    "impresiones": 7425
+   },
+   {
+    "tema": "Viajes",
+    "clics": 15,
+    "impresiones": 2980
+   },
+   {
+    "tema": "Cultura",
+    "clics": 11,
+    "impresiones": 1426
+   },
+   {
+    "tema": "Portada",
+    "clics": 3,
+    "impresiones": 215
+   },
+   {
+    "tema": "Vivir y estudiar",
+    "clics": 4,
+    "impresiones": 156
+   },
+   {
+    "tema": "Otros",
+    "clics": 0,
+    "impresiones": 79
+   },
+   {
+    "tema": "Comunidad",
+    "clics": 0,
+    "impresiones": 9
+   }
+  ],
+  "paises": [
+   {
+    "pais": "jpn",
+    "clics": 561,
+    "impresiones": 66105
+   },
+   {
+    "pais": "esp",
+    "clics": 35,
+    "impresiones": 1446
+   },
+   {
+    "pais": "usa",
+    "clics": 1,
+    "impresiones": 453
+   },
+   {
+    "pais": "gbr",
+    "clics": 9,
+    "impresiones": 250
+   },
+   {
+    "pais": "mex",
+    "clics": 1,
+    "impresiones": 239
+   },
+   {
+    "pais": "deu",
+    "clics": 3,
+    "impresiones": 171
+   },
+   {
+    "pais": "fra",
+    "clics": 2,
+    "impresiones": 165
+   },
+   {
+    "pais": "can",
+    "clics": 1,
+    "impresiones": 82
+   },
+   {
+    "pais": "aus",
+    "clics": 0,
+    "impresiones": 74
+   },
+   {
+    "pais": "ita",
+    "clics": 3,
+    "impresiones": 66
+   }
+  ],
+  "serie_mensual": [
+   {
+    "mes": "2026-05",
+    "clics": 1,
+    "impresiones": 7
+   },
+   {
+    "mes": "2026-06",
+    "clics": 29,
+    "impresiones": 852
+   },
+   {
+    "mes": "2026-07",
+    "clics": 61,
+    "impresiones": 3456
+   },
+   {
+    "mes": "2026-08",
+    "clics": 206,
+    "impresiones": 17959
+   },
+   {
+    "mes": "2026-09",
+    "clics": 1022,
+    "impresiones": 101651
+   },
+   {
+    "mes": "2026-10",
+    "clics": 1934,
+    "impresiones": 290927
+   },
+   {
+    "mes": "2026-11",
+    "clics": 2196,
+    "impresiones": 234688
+   },
+   {
+    "mes": "2026-12",
+    "clics": 313,
+    "impresiones": 37891
+   }
+  ]
+ },
+ "bing": {
+  "rango": {
+   "inicio": "2026-11-28",
+   "fin": "2026-12-04"
+  },
+  "serie_semanal": [
+   {
+    "inicio": "2026-09-12",
+    "fin": "2026-09-18",
+    "clics": 19,
+    "impresiones": 542
+   },
+   {
+    "inicio": "2026-09-19",
+    "fin": "2026-09-25",
+    "clics": 19,
+    "impresiones": 1457
+   },
+   {
+    "inicio": "2026-09-26",
+    "fin": "2026-10-02",
+    "clics": 26,
+    "impresiones": 704
+   },
+   {
+    "inicio": "2026-10-03",
+    "fin": "2026-10-09",
+    "clics": 39,
+    "impresiones": 11489
+   },
+   {
+    "inicio": "2026-10-10",
+    "fin": "2026-10-16",
+    "clics": 60,
+    "impresiones": 1847
+   },
+   {
+    "inicio": "2026-10-17",
+    "fin": "2026-10-23",
+    "clics": 111,
+    "impresiones": 2808
+   },
+   {
+    "inicio": "2026-10-24",
+    "fin": "2026-10-30",
+    "clics": 136,
+    "impresiones": 5881
+   },
+   {
+    "inicio": "2026-10-31",
+    "fin": "2026-11-06",
+    "clics": 64,
+    "impresiones": 2387
+   },
+   {
+    "inicio": "2026-11-07",
+    "fin": "2026-11-13",
+    "clics": 75,
+    "impresiones": 6713
+   },
+   {
+    "inicio": "2026-11-14",
+    "fin": "2026-11-20",
+    "clics": 96,
+    "impresiones": 32581
+   },
+   {
+    "inicio": "2026-11-21",
+    "fin": "2026-11-27",
+    "clics": 89,
+    "impresiones": 5574
+   },
+   {
+    "inicio": "2026-11-28",
+    "fin": "2026-12-04",
+    "clics": 85,
+    "impresiones": 4972
+   }
+  ],
+  "kpis": {
+   "actual": {
+    "inicio": "2026-11-28",
+    "fin": "2026-12-04",
+    "clics": 85,
+    "impresiones": 4972
+   },
+   "previo": {
+    "inicio": "2026-11-21",
+    "fin": "2026-11-27",
+    "clics": 89,
+    "impresiones": 5574
+   }
+  },
+  "consultas": [
+   {
+    "consulta": "バルセロナ旅行",
+    "clics": 12,
+    "impresiones": 26467
+   },
+   {
+    "consulta": "マドリード・スペインへの旅",
+    "clics": 0,
+    "impresiones": 10118
+   },
+   {
+    "consulta": "スペイン バルセロナ 旅行 ガイド",
+    "clics": 0,
+    "impresiones": 521
+   },
+   {
+    "consulta": "バルセロナのグエル公園、スペイン",
+    "clics": 1,
+    "impresiones": 343
+   },
+   {
+    "consulta": "サンタ・フスタ礼拝堂 カンタブリア海",
+    "clics": 0,
+    "impresiones": 305
+   },
+   {
+    "consulta": "スペイン語",
+    "clics": 2,
+    "impresiones": 249
+   },
+   {
+    "consulta": "エルクラシコ",
+    "clics": 11,
+    "impresiones": 222
+   },
+   {
+    "consulta": "フラメンコ",
+    "clics": 1,
+    "impresiones": 115
+   },
+   {
+    "consulta": "レアル・ベティス・バロンピエ サッカー チーム",
+    "clics": 0,
+    "impresiones": 109
+   },
+   {
+    "consulta": "パエリアが生まれたのはスペインの何地方",
+    "clics": 0,
+    "impresiones": 108
+   },
+   {
+    "consulta": "カナリア諸島",
+    "clics": 0,
+    "impresiones": 70
+   },
+   {
+    "consulta": "バルセロナ旅",
+    "clics": 0,
+    "impresiones": 68
+   }
+  ],
+  "rango_consultas": {
+   "inicio": "2026-11-13",
+   "fin": "2026-12-04"
+  }
+ },
+ "tendencias": {
+  "fuente": "Bing Webmaster Tools, investigación de keywords (Japón, ja-JP)",
+  "temas": [
+   {
+    "tema": "Viajes",
+    "keywords": [
+     {
+      "keyword": "バルセロナ",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 1074
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 801
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 711
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 901
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 861
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 17457
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 928
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 1118
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 730
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 486
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 1018
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 1844
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 1535
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 1432
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 731
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 905
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 1531
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 1126
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 1375
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 1266
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 1041
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 975
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 1261
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 839
+       }
+      ],
+      "ultimas4": 4116,
+      "anteriores4": 5298,
+      "variacion": -22.3
+     },
+     {
+      "keyword": "アルハンブラ宮殿",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 284
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 270
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 255
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 275
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 317
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 252
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 296
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 245
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 285
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 192
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 230
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 261
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 245
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 225
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 206
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 214
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 261
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 351
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 235
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 322
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 253
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 269
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 281
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 1055
+       }
+      ],
+      "ultimas4": 1858,
+      "anteriores4": 1169,
+      "variacion": 58.9
+     },
+     {
+      "keyword": "サグラダ・ファミリア",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 1287
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 377
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 310
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 327
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 222
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 1075
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 188
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 195
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 167
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 120
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 172
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 226
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 212
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 128
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 103
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 169
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 408
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 161
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 138
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 141
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 146
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 210
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 371
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 223
+       }
+      ],
+      "ultimas4": 950,
+      "anteriores4": 848,
+      "variacion": 12.0
+     },
+     {
+      "keyword": "マドリード",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 35631
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 370
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 265
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 225
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 247
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 196
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 221
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 198
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 126
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 100
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 138
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 169
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 171
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 161
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 578
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 200
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 156
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 185
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 174
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 268
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 168
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 144
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 165
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 127
+       }
+      ],
+      "ultimas4": 604,
+      "anteriores4": 783,
+      "variacion": -22.9
+     },
+     {
+      "keyword": "セビリア",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 50
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 48
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 45
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 63
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 52
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 54
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 41
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 42
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 50
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 38
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 48
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 57
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 41
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 41
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 31
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 49
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 64
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 42
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 47
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 123
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 91
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 174
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 66
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 47
+       }
+      ],
+      "ultimas4": 378,
+      "anteriores4": 276,
+      "variacion": 37.0
+     },
+     {
+      "keyword": "スペイン旅行",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 56
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 49
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 56
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 50
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 77
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 43
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 52
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 42
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 59
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 47
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 64
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 62
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 58
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 64
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 51
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 57
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 59
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 50
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 27
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 61
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 42
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 29
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 45
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 33
+       }
+      ],
+      "ultimas4": 149,
+      "anteriores4": 197,
+      "variacion": -24.4
+     }
+    ]
+   },
+   {
+    "tema": "Gastronomía",
+    "keywords": [
+     {
+      "keyword": "パエリア",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 20152
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 482
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 509
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 393
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 432
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 397
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 378
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 261
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 327
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 219
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 329
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 389
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 340
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 424
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 319
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 378
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 375
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 333
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 401
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 406
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 333
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 437
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 431
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 339
+       }
+      ],
+      "ultimas4": 1540,
+      "anteriores4": 1515,
+      "variacion": 1.7
+     },
+     {
+      "keyword": "スペイン料理",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 302
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 249
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 273
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 272
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 356
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 355
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 362
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 242
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 206
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 141
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 199
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 242
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 263
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 284
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 163
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 245
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 266
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 256
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 260
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 262
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 229
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 357
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 225
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 200
+       }
+      ],
+      "ultimas4": 1011,
+      "anteriores4": 1044,
+      "variacion": -3.2
+     },
+     {
+      "keyword": "チュロス",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 234
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 253
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 202
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 210
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 262
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 204
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 142
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 179
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 156
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 111
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 146
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 201
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 226
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 370
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 165
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 239
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 268
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 221
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 244
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 207
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 140
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 195
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 193
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 142
+       }
+      ],
+      "ultimas4": 670,
+      "anteriores4": 940,
+      "variacion": -28.7
+     },
+     {
+      "keyword": "生ハム",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 129
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 127
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 116
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 126
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 140
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 114
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 87
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 101
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 118
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 141
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 104
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 114
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 110
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 141
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 84
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 113
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 130
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 141
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 109
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 108
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 117
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 125
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 152
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 140
+       }
+      ],
+      "ultimas4": 534,
+      "anteriores4": 488,
+      "variacion": 9.4
+     },
+     {
+      "keyword": "タパス",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 164
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 135
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 124
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 122
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 176
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 135
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 107
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 94
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 121
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 88
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 110
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 122
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 147
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 137
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 90
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 117
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 141
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 117
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 139
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 111
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 104
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 123
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 170
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 120
+       }
+      ],
+      "ultimas4": 517,
+      "anteriores4": 508,
+      "variacion": 1.8
+     },
+     {
+      "keyword": "バスクチーズケーキ",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 145
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 141
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 151
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 104
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 141
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 133
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 96
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 98
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 83
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 65
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 106
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 88
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 119
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 117
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 76
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 118
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 114
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 131
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 114
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 117
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 91
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 150
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 112
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 111
+       }
+      ],
+      "ultimas4": 464,
+      "anteriores4": 476,
+      "variacion": -2.5
+     }
+    ]
+   },
+   {
+    "tema": "Idioma",
+    "keywords": [
+     {
+      "keyword": "スペイン語",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 607
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 636
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 615
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 663
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 741
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 710
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 653
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 491
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 389
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 262
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 415
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 420
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 410
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 461
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 408
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 471
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 499
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 470
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 546
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 540
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 435
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 509
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 475
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 1624
+       }
+      ],
+      "ultimas4": 3043,
+      "anteriores4": 2055,
+      "variacion": 48.1
+     },
+     {
+      "keyword": "DELE",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 98
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 123
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 118
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 107
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 127
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 125
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 103
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 148
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 108
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 81
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 140
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 146
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 152
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 115
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 131
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 155
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 145
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 117
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 121
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 127
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 126
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 126
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 153
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 144
+       }
+      ],
+      "ultimas4": 549,
+      "anteriores4": 510,
+      "variacion": 7.6
+     }
+    ]
+   },
+   {
+    "tema": "Fútbol",
+    "keywords": [
+     {
+      "keyword": "久保建英",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 1517
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 17366
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 5677
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 7409
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 2288
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 1438
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 1610
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 894
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 853
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 544
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 744
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 663
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 679
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 728
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 755
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 15733
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 8515
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 1653
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 1917
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 1036
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 1242
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 1698
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 2159
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 1230
+       }
+      ],
+      "ultimas4": 6329,
+      "anteriores4": 13121,
+      "variacion": -51.8
+     },
+     {
+      "keyword": "レアルマドリード",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 727
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 953
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 958
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 1245
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 1187
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 1355
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 1066
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 997
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 762
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 585
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 1079
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 1150
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 986
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 928
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 685
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 578
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 593
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 752
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 1098
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 1245
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 1046
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 754
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 753
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 889
+       }
+      ],
+      "ultimas4": 3442,
+      "anteriores4": 3688,
+      "variacion": -6.7
+     },
+     {
+      "keyword": "FCバルセロナ",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 94
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 253
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 416
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 280
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 163
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 224
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 221
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 150
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 97
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 107
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 206
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 253
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 280
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 231
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 114
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 118
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 150
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 170
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 228
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 173
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 175
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 163
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 147
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 169
+       }
+      ],
+      "ultimas4": 654,
+      "anteriores4": 721,
+      "variacion": -9.3
+     },
+     {
+      "keyword": "ラ・リーガ",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 31
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 61
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 56
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 68
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 111
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 82
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 122
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 38
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 35
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 31
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 59
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 92
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 65
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 85
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 53
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 65
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 107
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 59
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 82
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 77
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 62
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 68
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 138
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 95
+       }
+      ],
+      "ultimas4": 363,
+      "anteriores4": 325,
+      "variacion": 11.7
+     }
+    ]
+   },
+   {
+    "tema": "Cultura",
+    "keywords": [
+     {
+      "keyword": "ピカソ",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 674
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 641
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 532
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 602
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 484
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 505
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 441
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 458
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 347
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 288
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 405
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 505
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 489
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 499
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 325
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 485
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 505
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 517
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 627
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 545
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 419
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 476
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 515
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 420
+       }
+      ],
+      "ultimas4": 1830,
+      "anteriores4": 2194,
+      "variacion": -16.6
+     },
+     {
+      "keyword": "ガウディ",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 1200
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 458
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 342
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 298
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 173
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 190
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 163
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 158
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 128
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 94
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 147
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 177
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 136
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 140
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 100
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 168
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 228
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 172
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 241
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 243
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 180
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 217
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 369
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 223
+       }
+      ],
+      "ultimas4": 989,
+      "anteriores4": 884,
+      "variacion": 11.9
+     },
+     {
+      "keyword": "フラメンコ",
+      "serie": [
+       {
+        "semana": "2026-06-13",
+        "impresiones": 108
+       },
+       {
+        "semana": "2026-06-20",
+        "impresiones": 320
+       },
+       {
+        "semana": "2026-06-27",
+        "impresiones": 170
+       },
+       {
+        "semana": "2026-07-04",
+        "impresiones": 176
+       },
+       {
+        "semana": "2026-07-11",
+        "impresiones": 166
+       },
+       {
+        "semana": "2026-07-18",
+        "impresiones": 171
+       },
+       {
+        "semana": "2026-07-25",
+        "impresiones": 150
+       },
+       {
+        "semana": "2026-08-01",
+        "impresiones": 121
+       },
+       {
+        "semana": "2026-08-08",
+        "impresiones": 156
+       },
+       {
+        "semana": "2026-08-15",
+        "impresiones": 126
+       },
+       {
+        "semana": "2026-08-29",
+        "impresiones": 159
+       },
+       {
+        "semana": "2026-09-05",
+        "impresiones": 165
+       },
+       {
+        "semana": "2026-09-12",
+        "impresiones": 119
+       },
+       {
+        "semana": "2026-09-19",
+        "impresiones": 131
+       },
+       {
+        "semana": "2026-09-26",
+        "impresiones": 131
+       },
+       {
+        "semana": "2026-10-03",
+        "impresiones": 149
+       },
+       {
+        "semana": "2026-10-10",
+        "impresiones": 170
+       },
+       {
+        "semana": "2026-10-17",
+        "impresiones": 144
+       },
+       {
+        "semana": "2026-10-24",
+        "impresiones": 132
+       },
+       {
+        "semana": "2026-10-31",
+        "impresiones": 135
+       },
+       {
+        "semana": "2026-11-07",
+        "impresiones": 146
+       },
+       {
+        "semana": "2026-11-14",
+        "impresiones": 172
+       },
+       {
+        "semana": "2026-11-21",
+        "impresiones": 158
+       },
+       {
+        "semana": "2026-11-28",
+        "impresiones": 165
+       }
+      ],
+      "ultimas4": 641,
+      "anteriores4": 581,
+      "variacion": 10.3
+     }
+    ]
+   }
+  ],
+  "relacionadas": [
+   {
+    "keyword": "セビリア スペイン",
+    "impresiones": 230177
+   },
+   {
+    "keyword": "スペイン 列車事故",
+    "impresiones": 15171
+   },
+   {
+    "keyword": "グラン・ビア マドリード スペイン",
+    "impresiones": 5340
+   },
+   {
+    "keyword": "スペイン広場 セビリア スペイン",
+    "impresiones": 4864
+   },
+   {
+    "keyword": "スペイン語 翻訳",
+    "impresiones": 3787
+   },
+   {
+    "keyword": "スペイン語翻訳",
+    "impresiones": 699
+   },
+   {
+    "keyword": "スペイン サッカー",
+    "impresiones": 561
+   },
+   {
+    "keyword": "スペイン 観光",
+    "impresiones": 514
+   },
+   {
+    "keyword": "スペイン バルセロナ 旅行 ガイド",
+    "impresiones": 481
+   },
+   {
+    "keyword": "スペイン語　翻訳",
+    "impresiones": 427
+   },
+   {
+    "keyword": "スペイン 時差",
+    "impresiones": 340
+   },
+   {
+    "keyword": "スペイン 国旗",
+    "impresiones": 278
+   },
+   {
+    "keyword": "スペイン 地図",
+    "impresiones": 210
+   },
+   {
+    "keyword": "スペイン 時間",
+    "impresiones": 203
+   },
+   {
+    "keyword": "スペイン語 ありがとう",
+    "impresiones": 201
+   },
+   {
+    "keyword": "プラヤ デ ソタベント フエルテベントゥラ島 スペイン",
+    "impresiones": 197
+   },
+   {
+    "keyword": "スペイン 漢字",
+    "impresiones": 179
+   },
+   {
+    "keyword": "スペイン 列車衝突 最新情報",
+    "impresiones": 171
+   },
+   {
+    "keyword": "翻訳 スペイン語",
+    "impresiones": 163
+   },
+   {
+    "keyword": "スペイン語 辞書",
+    "impresiones": 157
+   }
+  ],
+  "rango_relacionadas": {
+   "inicio": "2026-11-01",
+   "fin": "2026-11-30"
+  }
+ }
+}

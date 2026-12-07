@@ -19,3 +19,9 @@
   Cache-Control: public, max-age=3600
 /site.webmanifest
   Cache-Control: public, max-age=3600
+
+# Panel interno /jarvis/: fuera de buscadores aunque alguien enlace la URL.
+/jarvis
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+/jarvis/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet

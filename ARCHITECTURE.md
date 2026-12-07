@@ -1510,3 +1510,32 @@ En el informe «Funciones de IA generativa» de Search Console (del 31/08 al 30/
   - La estructura de categorías vive en La Liga; la portada `/football/` solo la resume y enlaza.
 - **Corregido:** la fecha de fundación del Barça era el 29 de noviembre de 1899, en el Gimnàs Solé, no el 29 de octubre. En La Liga se quitó un `## よくある質問` vacío que duplicaba el FAQ del layout.
 - **Un solo h1:** 23 MDX repetían el título con `# …` además del `<h1>` del layout; Bing Webmaster Tools lo marcó como error grave. El título lo pinta siempre el layout y en el MDX los encabezados empiezan en `##`. `src/integrations/h1-check.mjs` hace fallar el build si alguna página tiene más de un `<h1>`.
+
+## Panel interno `/jarvis/` (2026-12-07)
+
+Panel de audiencia semanal (web y redes) para enseñar a clientes de NODA, con estética HUD en cian sobre negro. Decisión de David: sin contraseña, pero oculto.
+
+- **Oculto:**
+  - no se enlaza desde ningún menú ni página;
+  - `noindex, nofollow` en la meta y en `X-Robots-Tag` (`public/_headers`, `/jarvis` y `/jarvis/*`);
+  - `Disallow: /jarvis/` en `public/robots.txt`;
+  - en `NOINDEX_PATHS`, así que queda fuera del sitemap;
+  - sin `data-pagefind-body`, así que queda fuera del buscador;
+  - no usa `BaseLayout`, así que no carga GA4 y las visitas de clientes no ensucian las métricas.
+- **Página:** `src/pages/jarvis.astro`. Componentes en `src/components/jarvis/`:
+  - `Linea` y `Columnas`: gráficos SVG con capa de hover y rótulos selectivos;
+  - `Barras`: barras HTML;
+  - `Mini`: minigráfico de 24 semanas;
+  - `Chip`: variación con flecha y signo;
+  - `formato.ts`: números a la española y ejes.
+  - La «Lectura de la semana» se genera con los datos.
+  - Paleta de series validada para fondo oscuro: `#0DAFCF`, `#D2892A`, `#9575F0`.
+- **Datos:** inline en el build, sin llamadas desde el navegador.
+  - `src/data/jarvis/web.json` lo genera `python -P scripts/jarvis/actualizar.py [--semana 2026-W49]`:
+    - GA4: semana ISO;
+    - Search Console y Bing: los 7 últimos días con datos;
+    - tendencias: `GetKeywordStats` y `GetRelatedKeywords` de Bing para Japón.
+    - Necesita `GOOGLE_APPLICATION_CREDENTIALS` (clave de la cuenta de servicio, nunca en el repo) y `BING_WEBMASTER_API_KEY`.
+  - `src/data/jarvis/redes.json` lo rellena Claude desde Metricool (marca SupeinClub). X y LINE no están en Metricool.
+  - El repo es público: estos JSON solo llevan cifras agregadas, nunca claves ni datos personales.
+- **Actualizar:** cada lunes, con las métricas de la semana. Se ejecuta el script, se actualiza `redes.json` y se abre un PR.

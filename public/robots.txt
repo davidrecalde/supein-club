@@ -10,6 +10,8 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Disallow: /api/
 Disallow: /cdn-cgi/
+# Panel interno de audiencia (no enlazado; ademas lleva noindex).
+Disallow: /jarvis/
 
 Sitemap: https://supein.club/sitemap-index.xml
 Sitemap: https://supein.club/rss.xml
