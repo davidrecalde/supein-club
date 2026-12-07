@@ -1,0 +1,1105 @@
+---
+/**
+ * /jarvis/ — Panel de audiencia de supein.club para enseñar a clientes (NODA).
+ *
+ * Oculto a propósito (decisión de David, 7 dic 2026): sin contraseña, pero fuera de todo menú y enlace,
+ * con noindex/nofollow (meta + X-Robots-Tag en public/_headers), Disallow en robots.txt, fuera del
+ * sitemap (NOINDEX_PATHS), fuera de Pagefind (no lleva data-pagefind-body) y sin GA4 (no usa BaseLayout).
+ *
+ * Datos: src/data/jarvis/web.json (scripts/jarvis/actualizar.py: GA4, Search Console y Bing)
+ * y src/data/jarvis/redes.json (Metricool, lo rellena Claude cada semana).
+ */
+import web from '../data/jarvis/web.json';
+import redes from '../data/jarvis/redes.json';
+import Barras from '../components/jarvis/Barras.astro';
+import Chip from '../components/jarvis/Chip.astro';
+import Columnas from '../components/jarvis/Columnas.astro';
+import Linea from '../components/jarvis/Linea.astro';
+import Mini from '../components/jarvis/Mini.astro';
+import { conTraduccion, es } from '../components/jarvis/traduccion';
+import { dec, dur, fecha, mes, n, pct, rango, semana, variacion } from '../components/jarvis/formato';
+
+const g = web.ga4;
+const s = web.gsc;
+const b = web.bing;
+const t = web.tendencias;
+const r = redes;
+const jp = g.kpis.japon;
+const sem = semana(g.rango.semana);
+const semPrev = semana(g.rango_previo.semana);
+const conSigno = (v: number | null) => (v === null ? 'nuevo' : `${v > 0 ? '+' : v < 0 ? '−' : '±'}${dec(Math.abs(v))} %`);
+
+// ---------- Núcleo
+const serie = g.serie_semanal;
+const mult12 = serie[serie.length - 1].usuarios_jp / serie[0].usuarios_jp;
+const vUsuarios = variacion(jp.actual.usuarios, jp.previo.usuarios);
+const tokio = g.regiones_jp.find((x) => x.region === 'Tokyo')?.usuarios ?? 0;
+const ig = r.instagram;
+const segRedes = ig.seguidores + r.facebook.seguidores + r.threads.seguidores + r.youtube.suscriptores;
+
+// Reactor: arco = cuota de Japón; rayos = usuarios desde Japón de las 12 semanas.
+const C = 220;
+const polar = (radio: number, grados: number) => {
+  const a = ((grados - 90) * Math.PI) / 180;
+  return [C + radio * Math.cos(a), C + radio * Math.sin(a)];
+};
+const arco = (radio: number, fraccion: number) => {
+  const [x1, y1] = polar(radio, 0);
+  const [x2, y2] = polar(radio, 359.99 * fraccion);
+  return `M${x1.toFixed(1)},${y1.toFixed(1)}A${radio},${radio} 0 ${fraccion > 0.5 ? 1 : 0} 1 ${x2.toFixed(1)},${y2.toFixed(1)}`;
+};
+const maxSemana = Math.max(...serie.map((x) => x.usuarios_jp));
+const rayos = serie.map((x, i) => {
+  const ang = (i * 360) / serie.length + 15;
+  const [x1, y1] = polar(106, ang);
+  const [x2, y2] = polar(106 + (36 * x.usuarios_jp) / maxSemana, ang);
+  return { x1, y1, x2, y2, tip: `Semana ${semana(x.semana)} · ${fecha(x.inicio)}\nUsuarios desde Japón: ${n(x.usuarios_jp)}` };
+});
+const marcas = Array.from({ length: 72 }, (_, i) => {
+  const largo = i % 6 === 0;
+  const [x1, y1] = polar(largo ? 194 : 199, i * 5);
+  const [x2, y2] = polar(207, i * 5);
+  return { x1, y1, x2, y2, largo };
+});
+
+// ---------- Lectura de la semana (frases generadas con los datos)
+const TEMAS_FUERA = new Set(['Portada', 'Otros', 'Comunidad']);
+const temasJp = g.temas.filter((x) => !TEMAS_FUERA.has(x.tema));
+const vistasJp = g.temas.reduce((a, x) => a + x.vistas, 0);
+const temaLider = temasJp[0];
+const temaSube = [...temasJp]
+  .filter((x) => x.vistas >= 50)
+  .map((x) => ({ ...x, v: variacion(x.vistas, x.vistas_previo) ?? 0 }))
+  .sort((a, c) => c.v - a.v)[0];
+const kwSuben = t.temas
+  .flatMap((x) => x.keywords)
+  .filter((k) => k.ultimas4 >= 300 && (k.variacion ?? 0) > 0)
+  .sort((a, c) => (c.variacion ?? 0) - (a.variacion ?? 0))
+  .slice(0, 2);
+const lectura = [
+  `${n(jp.actual.usuarios)} usuarios desde Japón en la semana ${sem} (${conSigno(vUsuarios)} frente a la semana ${semPrev}): ×${dec(mult12)} en 12 semanas.`,
+  `Japón es el ${pct(g.cuota_japon)} de la audiencia; el ${pct((tokio / jp.actual.usuarios) * 100, 0)} de los usuarios japoneses está en Tokio.`,
+  `Google mostró supein.club ${n(s.kpis.actual.impresiones)} veces en Japón del ${fecha(s.rango.inicio)} al ${fecha(s.rango.fin)} (${conSigno(variacion(s.kpis.actual.impresiones, s.kpis.previo.impresiones))}), en la posición media ${dec(s.kpis.actual.posicion)}.`,
+  `${temaLider.tema} reúne el ${pct((temaLider.vistas / vistasJp) * 100, 0)} de las páginas vistas desde Japón; ${temaSube.tema.toLowerCase()} es el tema que más crece (${conSigno(temaSube.v)}).`,
+  `Instagram suma ${n(ig.seguidores - ig.seguidores_previo)} seguidores en la semana y llega a ${n(ig.seguidores)}; ${n(segRedes)} seguidores entre todas las redes.`,
+  kwSuben.length === 2
+    ? `En Bing Japón suben las búsquedas de ${conTraduccion(kwSuben[0].keyword)}, ${conSigno(kwSuben[0].variacion)}, y ${conTraduccion(kwSuben[1].keyword)}, ${conSigno(kwSuben[1].variacion)}, en las últimas 4 semanas.`
+    : '',
+].filter(Boolean);
+
+// ---------- 01 Audiencia
+const etiquetasSem = serie.map((x) => fecha(x.inicio));
+const tipsSem = serie.map(
+  (x) =>
+    `Semana ${semana(x.semana)} · ${fecha(x.inicio)}\nJapón: ${n(x.usuarios_jp)} usuarios\nTotal: ${n(x.usuarios)} usuarios\nPáginas vistas desde Japón: ${n(x.vistas_jp)}`,
+);
+const meses = g.serie_mensual;
+const mesesCols = meses.map((m) => ({
+  etiqueta: m.parcial ? `${mes(m.mes)}*` : mes(m.mes),
+  valores: [m.usuarios_jp, Math.max(0, m.usuarios - m.usuarios_jp)],
+  parcial: Boolean(m.parcial),
+  tip: `${mes(m.mes)} ${m.mes.slice(0, 4)}${m.parcial ? ' (en curso)' : ''}\nJapón: ${n(m.usuarios_jp)} usuarios\nResto del mundo: ${n(m.usuarios - m.usuarios_jp)}\nTotal: ${n(m.usuarios)}`,
+}));
+const mesesCompletos = meses.filter((m) => !m.parcial);
+const mesPico = mesesCompletos.reduce((a, m) => (m.usuarios_jp > a.usuarios_jp ? m : a), mesesCompletos[0]);
+
+// ---------- 02 Temas
+const filasTemas = g.temas.map((x) => ({
+  etiqueta: x.tema,
+  valor: x.vistas,
+  delta: variacion(x.vistas, x.vistas_previo),
+  apagada: TEMAS_FUERA.has(x.tema),
+  tip: `${x.tema}\n${n(x.vistas)} páginas vistas desde Japón (${pct((x.vistas / vistasJp) * 100)})\nSemana ${semPrev}: ${n(x.vistas_previo)}\nTiempo de lectura total: ${n(x.interaccion_s / 3600)} h`,
+}));
+const impTemas = s.temas.reduce((a, x) => a + x.impresiones, 0);
+const filasGsc = s.temas.map((x) => ({
+  etiqueta: x.tema,
+  valor: x.impresiones,
+  apagada: TEMAS_FUERA.has(x.tema),
+  tip: `${x.tema}\n${n(x.impresiones)} impresiones en Google, Japón (${pct((x.impresiones / impTemas) * 100)})\n${n(x.clics)} clics`,
+}));
+
+// ---------- 03 Origen
+const CANALES: Record<string, string> = {
+  'Organic Search': 'Búsqueda orgánica',
+  Direct: 'Directo',
+  'Organic Social': 'Redes sociales',
+  Referral: 'Otras webs',
+  'AI Assistant': 'Asistentes de IA',
+  Unassigned: 'Sin asignar',
+  'Organic Video': 'Vídeo',
+  'Organic Shopping': 'Shopping',
+  Email: 'Correo',
+  'Paid Social': 'Redes (pago)',
+  'Paid Search': 'Búsqueda (pago)',
+};
+const sesionesTot = g.canales.reduce((a, x) => a + x.sesiones, 0);
+const filasCanales = g.canales
+  .filter((x) => x.sesiones > 0)
+  .map((x) => ({
+    etiqueta: CANALES[x.canal] ?? x.canal,
+    valor: x.sesiones,
+    delta: variacion(x.sesiones, x.sesiones_previo),
+    tip: `${CANALES[x.canal] ?? x.canal}\n${n(x.sesiones)} sesiones (${pct((x.sesiones / sesionesTot) * 100)})\nSemana ${semPrev}: ${n(x.sesiones_previo)}`,
+  }));
+const DISPOSITIVOS: Record<string, [string, string]> = {
+  mobile: ['Móvil', 's1'],
+  desktop: ['Ordenador', 's2'],
+  tablet: ['Tableta', 's3'],
+};
+const dispTot = g.dispositivos.reduce((a, x) => a + x.usuarios, 0);
+const dispositivos = g.dispositivos.map((x) => ({
+  nombre: DISPOSITIVOS[x.dispositivo]?.[0] ?? x.dispositivo,
+  clase: DISPOSITIVOS[x.dispositivo]?.[1] ?? 's3',
+  usuarios: x.usuarios,
+  cuota: (x.usuarios / dispTot) * 100,
+}));
+const REGIONES: Record<string, [string, string]> = {
+  Tokyo: ['Tokio', '東京都'], Osaka: ['Osaka', '大阪府'], Kanagawa: ['Kanagawa', '神奈川県'], Aichi: ['Aichi', '愛知県'],
+  Hokkaido: ['Hokkaidō', '北海道'], Saitama: ['Saitama', '埼玉県'], Hyogo: ['Hyōgo', '兵庫県'], Chiba: ['Chiba', '千葉県'],
+  Kyoto: ['Kioto', '京都府'], Fukuoka: ['Fukuoka', '福岡県'], Shizuoka: ['Shizuoka', '静岡県'], Hiroshima: ['Hiroshima', '広島県'],
+  Miyagi: ['Miyagi', '宮城県'], Ibaraki: ['Ibaraki', '茨城県'], Nara: ['Nara', '奈良県'], Okinawa: ['Okinawa', '沖縄県'],
+  Gifu: ['Gifu', '岐阜県'], Nagano: ['Nagano', '長野県'], Niigata: ['Niigata', '新潟県'], Tochigi: ['Tochigi', '栃木県'],
+  Gunma: ['Gunma', '群馬県'], Mie: ['Mie', '三重県'], Okayama: ['Okayama', '岡山県'], Kumamoto: ['Kumamoto', '熊本県'],
+  Kagoshima: ['Kagoshima', '鹿児島県'], Shiga: ['Shiga', '滋賀県'],
+};
+const filasRegiones = g.regiones_jp.map((x) => ({
+  etiqueta: REGIONES[x.region]?.[0] ?? x.region,
+  sub: REGIONES[x.region]?.[1],
+  valor: x.usuarios,
+  tip: `${REGIONES[x.region]?.[0] ?? x.region}\n${n(x.usuarios)} usuarios (${pct((x.usuarios / jp.actual.usuarios) * 100)} de Japón)`,
+}));
+const paisEs = new Intl.DisplayNames(['es'], { type: 'region' });
+const usuariosTot = g.kpis.total.actual.usuarios;
+const filasPaises = g.paises.slice(0, 8).map((x) => ({
+  etiqueta: paisEs.of(x.codigo) ?? x.pais,
+  sub: x.codigo,
+  valor: x.usuarios,
+  apagada: x.codigo !== 'JP',
+  tip: `${paisEs.of(x.codigo) ?? x.pais}\n${n(x.usuarios)} usuarios (${pct((x.usuarios / usuariosTot) * 100)})`,
+}));
+
+// ---------- 04 Búsqueda
+const gscCols = s.serie_semanal.map((x, i) => ({
+  etiqueta: fecha(x.fin),
+  valores: [x.impresiones_jp],
+  tip: `${fecha(x.inicio)} – ${fecha(x.fin)}\n${n(x.impresiones_jp)} impresiones en Japón\n${n(x.clics_jp)} clics${i === s.serie_semanal.length - 1 ? '\n(últimos 7 días con datos)' : ''}`,
+}));
+const bingCols = b.serie_semanal.map((x) => ({
+  etiqueta: fecha(x.fin),
+  valores: [x.impresiones],
+  tip: `${fecha(x.inicio)} – ${fecha(x.fin)}\n${n(x.impresiones)} impresiones en Bing\n${n(x.clics)} clics`,
+}));
+
+// ---------- 05 Redes
+const igSerie = ig.serie_semanal;
+const igVistas = igSerie.map((x) => ({
+  etiqueta: fecha(x.inicio),
+  valores: [x.visualizaciones],
+  parcial: Boolean((x as { parcial?: boolean }).parcial),
+  tip: `Semana ${semana(x.semana)} · ${fecha(x.inicio)}${(x as { parcial?: boolean }).parcial ? ' (6 días)' : ''}\n${n(x.visualizaciones)} visualizaciones\n${x.publicaciones} publicaciones`,
+}));
+const igSegTips = igSerie.map((x) => `Semana ${semana(x.semana)} · ${fecha(x.inicio)}\n${n(x.seguidores)} seguidores`);
+
+// ---------- 06 Tendencias
+const kwFin = t.temas[0]?.keywords[0]?.serie.at(-1)?.semana ?? '';
+const kwIni = t.temas[0]?.keywords[0]?.serie[0]?.semana ?? '';
+const temasKw = t.temas
+  .filter((x) => x.keywords.length)
+  .map((x) => ({
+    ...x,
+    total: x.keywords.reduce((a, k) => a + k.ultimas4, 0),
+    keywords: x.keywords.map((k) => {
+      const pico = k.serie.reduce((a, p) => (p.impresiones > a.impresiones ? p : a), k.serie[0]);
+      return {
+        ...k,
+        tip: `${k.keyword}${es(k.keyword) ? `\n${es(k.keyword)}` : ''}\nÚltimas 4 semanas: ${n(k.ultimas4)} búsquedas\n4 semanas anteriores: ${n(k.anteriores4)}\nPico: ${n(pico.impresiones)} (semana del ${fecha(pico.semana)})`,
+      };
+    }),
+  }));
+
+const secciones = [
+  ['audiencia', 'Audiencia'],
+  ['temas', 'Temas'],
+  ['origen', 'Origen'],
+  ['busqueda', 'Búsqueda'],
+  ['redes', 'Redes'],
+  ['tendencias', 'Tendencias'],
+];
+const generado = web.generado.slice(0, 10);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#03070a" />
+    <title>JARVIS · supein.club</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    />
+  </head>
+  <body>
+    <div class="fx-rejilla" aria-hidden="true"></div>
+    <div class="fx-barrido" aria-hidden="true"></div>
+    <div class="fx-lineas" aria-hidden="true"></div>
+
+    <header class="cabecera">
+      <div class="marca">
+        <span class="marca-sello" aria-hidden="true"></span>
+        <div>
+          <h1>JARVIS <span>· supein.club</span></h1>
+          <p class="marca-sub">Sistema de audiencia · Japón × España</p>
+        </div>
+      </div>
+      <div class="cab-semana">
+        <span class="mono etq">Semana {sem}</span>
+        <strong>{rango(g.rango.inicio, g.rango.fin)}</strong>
+      </div>
+      <div class="relojes mono" aria-label="Hora en Tokio y en Madrid">
+        <span>TOKIO <b data-reloj="Asia/Tokyo">--:--</b></span>
+        <span>MADRID <b data-reloj="Europe/Madrid">--:--</b></span>
+      </div>
+      <ul class="fuentes mono">
+        <li><span class="led" aria-hidden="true"></span>GA4 · sem. {sem}</li>
+        <li><span class="led" aria-hidden="true"></span>Search Console · {fecha(s.rango.fin)}</li>
+        <li><span class="led" aria-hidden="true"></span>Bing · {fecha(b.rango.fin)}</li>
+        <li><span class="led" aria-hidden="true"></span>Metricool · {fecha(r.rango.fin)}</li>
+      </ul>
+      <nav class="indice mono" aria-label="Secciones">
+        {secciones.map(([id, nombre], i) => <a href={`#${id}`}><span>{String(i + 1).padStart(2, '0')}</span>{nombre}</a>)}
+      </nav>
+    </header>
+
+    <main>
+      <section class="nucleo" aria-label="Resumen de la semana">
+        <div class="kpis kpis-izq">
+          <p class="col-titulo mono">Web · desde Japón</p>
+          <div class="kpi">
+            <span class="kpi-etq">Sesiones</span>
+            <span class="kpi-num" data-count={jp.actual.sesiones}>{n(jp.actual.sesiones)}</span>
+            <span class="kpi-pie"><Chip v={variacion(jp.actual.sesiones, jp.previo.sesiones)} /> sem. {semPrev}: {n(jp.previo.sesiones)}</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-etq">Páginas vistas</span>
+            <span class="kpi-num" data-count={jp.actual.vistas}>{n(jp.actual.vistas)}</span>
+            <span class="kpi-pie"><Chip v={variacion(jp.actual.vistas, jp.previo.vistas)} /> sem. {semPrev}: {n(jp.previo.vistas)}</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-etq">Tiempo de lectura por usuario</span>
+            <span class="kpi-num">{dur(jp.actual.tiempo_usuario_s)}</span>
+            <span class="kpi-pie"><Chip v={variacion(jp.actual.tiempo_usuario_s, jp.previo.tiempo_usuario_s)} /> sem. {semPrev}: {dur(jp.previo.tiempo_usuario_s)}</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-etq">Sesiones con interacción</span>
+            <span class="kpi-num">{pct(jp.actual.interaccion)}</span>
+            <span class="kpi-pie">{n(jp.actual.sesiones_interaccion)} sesiones de más de 10 s o con 2 páginas o más</span>
+          </div>
+        </div>
+
+        <div class="reactor">
+          <svg viewBox="0 0 440 440" class="reactor-svg" role="img" aria-label={`${n(jp.actual.usuarios)} usuarios desde Japón; cuota de Japón ${pct(g.cuota_japon)}`}>
+            <defs>
+              <radialGradient id="nucleo-brillo">
+                <stop offset="0" stop-color="#3ee8ff" stop-opacity=".22" />
+                <stop offset=".7" stop-color="#0dafcf" stop-opacity=".05" />
+                <stop offset="1" stop-color="#0dafcf" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx={C} cy={C} r="210" fill="url(#nucleo-brillo)" />
+            <g class="giro giro-lento">
+              {marcas.map((m) => <line x1={m.x1.toFixed(1)} y1={m.y1.toFixed(1)} x2={m.x2.toFixed(1)} y2={m.y2.toFixed(1)} class:list={['marca-aro', { larga: m.largo }]} />)}
+            </g>
+            <circle cx={C} cy={C} r="186" class="aro-fino" />
+            <g class="giro giro-inverso">
+              <circle cx={C} cy={C} r="177" class="aro-trazos" />
+            </g>
+            <circle cx={C} cy={C} r="160" class="indicador-pista" />
+            <path d={arco(160, g.cuota_japon / 100)} class="indicador" />
+            <g class="giro giro-medio">
+              <circle cx={C} cy={C} r="148" class="aro-puntos" />
+            </g>
+            {rayos.map((x) => (
+              <g class="hit rayo-g" data-tip={x.tip}>
+                <line x1={x.x1.toFixed(1)} y1={x.y1.toFixed(1)} x2={x.x2.toFixed(1)} y2={x.y2.toFixed(1)} class="rayo-hit" />
+                <line x1={x.x1.toFixed(1)} y1={x.y1.toFixed(1)} x2={x.x2.toFixed(1)} y2={x.y2.toFixed(1)} class="rayo" />
+              </g>
+            ))}
+            <circle cx={C} cy={C} r="96" class="aro-nucleo" />
+          </svg>
+          <div class="reactor-centro">
+            <span class="mono etq">Usuarios desde Japón</span>
+            <span class="reactor-num" data-count={jp.actual.usuarios}>{n(jp.actual.usuarios)}</span>
+            <span class="reactor-pie"><Chip v={vUsuarios} /> vs sem. {semPrev}</span>
+          </div>
+          <p class="reactor-leyenda mono">
+            <span><i class="clave clave-arco" aria-hidden="true"></i>Arco: {pct(g.cuota_japon)} de la audiencia está en Japón</span>
+            <span><i class="clave clave-rayo" aria-hidden="true"></i>Rayos: usuarios de las últimas 12 semanas (×{dec(mult12)})</span>
+          </p>
+        </div>
+
+        <div class="kpis kpis-der">
+          <p class="col-titulo mono">Búsqueda y redes</p>
+          <div class="kpi">
+            <span class="kpi-etq">Impresiones en Google · Japón</span>
+            <span class="kpi-num" data-count={s.kpis.actual.impresiones}>{n(s.kpis.actual.impresiones)}</span>
+            <span class="kpi-pie"><Chip v={variacion(s.kpis.actual.impresiones, s.kpis.previo.impresiones)} /> 7 días hasta el {fecha(s.rango.fin)}</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-etq">Clics desde Google · Japón</span>
+            <span class="kpi-num" data-count={s.kpis.actual.clics}>{n(s.kpis.actual.clics)}</span>
+            <span class="kpi-pie"><Chip v={variacion(s.kpis.actual.clics, s.kpis.previo.clics)} /> posición media {dec(s.kpis.actual.posicion)}</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-etq">Impresiones en Bing</span>
+            <span class="kpi-num" data-count={b.kpis.actual.impresiones}>{n(b.kpis.actual.impresiones)}</span>
+            <span class="kpi-pie"><Chip v={variacion(b.kpis.actual.impresiones, b.kpis.previo.impresiones)} /> {n(b.kpis.actual.clics)} clics</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-etq">Seguidores en redes</span>
+            <span class="kpi-num" data-count={segRedes}>{n(segRedes)}</span>
+            <span class="kpi-pie"><Chip v={variacion(ig.seguidores, ig.seguidores_previo)} /> Instagram: +{n(ig.seguidores - ig.seguidores_previo)}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="lectura panel" aria-labelledby="t-lectura">
+        <h2 id="t-lectura" class="panel-titulo">Lectura de la semana</h2>
+        <ol>
+          {lectura.map((frase) => <li>{frase}</li>)}
+        </ol>
+      </section>
+
+      <section id="audiencia" class="seccion" aria-labelledby="t-audiencia">
+        <h2 id="t-audiencia" class="seccion-titulo"><span class="mono">01</span>Audiencia</h2>
+        <div class="rejilla r-2-1">
+          <div class="panel">
+            <h3 class="panel-titulo">Usuarios por semana · 12 semanas</h3>
+            <p class="leyenda mono">
+              <span><i class="clave s1" aria-hidden="true"></i>Japón</span>
+              <span><i class="clave s2 discontinua" aria-hidden="true"></i>Total</span>
+            </p>
+            <Linea
+              id="sem"
+              titulo="Usuarios por semana, Japón y total, últimas 12 semanas"
+              series={[
+                { nombre: 'Total', valores: serie.map((x) => x.usuarios), clase: 's2', discontinua: true },
+                { nombre: 'Japón', valores: serie.map((x) => x.usuarios_jp), clase: 's1', area: true },
+              ]}
+              etiquetas={etiquetasSem}
+              tips={tipsSem}
+            />
+            <details class="tabla">
+              <summary class="mono">Ver tabla</summary>
+              <div class="tabla-caja"><table>
+                <thead><tr><th>Semana</th><th>Desde</th><th>Usuarios Japón</th><th>Usuarios total</th><th>Sesiones Japón</th><th>Vistas Japón</th></tr></thead>
+                <tbody>
+                  {serie.map((x) => <tr><td>{semana(x.semana)}</td><td>{fecha(x.inicio)}</td><td>{n(x.usuarios_jp)}</td><td>{n(x.usuarios)}</td><td>{n(x.sesiones_jp)}</td><td>{n(x.vistas_jp)}</td></tr>)}
+                </tbody>
+              </table></div>
+            </details>
+          </div>
+          <div class="panel">
+            <h3 class="panel-titulo">Usuarios por mes</h3>
+            <p class="leyenda mono">
+              <span><i class="clave s1" aria-hidden="true"></i>Japón</span>
+              <span><i class="clave s2" aria-hidden="true"></i>Resto del mundo</span>
+            </p>
+            <Columnas id="mes" titulo="Usuarios por mes, Japón y resto del mundo" columnas={mesesCols} clases={['s1', 's2']} w={420} h={260} />
+            <p class="nota">
+              {mes(mesPico.mes)}: {n(mesPico.usuarios_jp)} usuarios desde Japón, ×{dec(mesPico.usuarios_jp / meses[0].usuarios_jp, 0)} desde {mes(meses[0].mes)} de {meses[0].mes.slice(0, 4)}, primer mes medido. * Mes en curso.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="temas" class="seccion" aria-labelledby="t-temas">
+        <h2 id="t-temas" class="seccion-titulo"><span class="mono">02</span>Temas que funcionan en Japón</h2>
+        <div class="rejilla r-1-1">
+          <div class="panel">
+            <h3 class="panel-titulo">Lo que leen · páginas vistas</h3>
+            <p class="panel-sub">Usuarios en Japón, semana {sem}, y variación frente a la {semPrev}.</p>
+            <Barras filas={filasTemas} />
+          </div>
+          <div class="panel">
+            <h3 class="panel-titulo">Dónde los encuentra Google · impresiones</h3>
+            <p class="panel-sub">Búsquedas desde Japón, {rango(s.rango.inicio, s.rango.fin)}.</p>
+            <Barras filas={filasGsc} clase="b-s3" />
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-titulo">Páginas más leídas desde Japón</h3>
+          <ol class="paginas">
+            {
+              g.paginas.slice(0, 8).map((p, i) => (
+                <li>
+                  <span class="mono pos">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="texto-trad">
+                    <a class="pag-titulo" href={`https://supein.club${p.ruta}`} target="_blank" rel="noopener" lang="ja">{p.titulo}<span class="externo" aria-hidden="true">↗</span><span class="sr"> (se abre en una ventana nueva)</span></a>
+                    {es(p.titulo) && <small class="trad">{es(p.titulo)}</small>}
+                  </span>
+                  <span class="etiqueta mono">{p.tema}</span>
+                  <span class="mono pag-valor">{n(p.vistas)}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <section id="origen" class="seccion" aria-labelledby="t-origen">
+        <h2 id="t-origen" class="seccion-titulo"><span class="mono">03</span>Quiénes son y cómo llegan</h2>
+        <div class="rejilla r-1-1">
+          <div class="columna">
+          <div class="panel">
+            <h3 class="panel-titulo">Canales · sesiones</h3>
+            <p class="panel-sub">Todo el tráfico, semana {sem}.</p>
+            <Barras filas={filasCanales} />
+          </div>
+          <div class="panel">
+            <h3 class="panel-titulo">Países · usuarios</h3>
+            <p class="panel-sub">{g.paises_total} países; Japón, el {pct(g.cuota_japon)}.</p>
+            <Barras filas={filasPaises} />
+          </div>
+          </div>
+          <div class="columna">
+          <div class="panel">
+            <h3 class="panel-titulo">Regiones de Japón · usuarios</h3>
+            <p class="panel-sub">El {pct((tokio / jp.actual.usuarios) * 100, 0)} está en Tokio.</p>
+            <Barras filas={filasRegiones} />
+          </div>
+          <div class="panel">
+            <h3 class="panel-titulo">Dispositivo · usuarios en Japón</h3>
+            <p class="panel-sub">El {pct((jp.actual.nuevos / jp.actual.usuarios) * 100, 0)} son usuarios nuevos esta semana.</p>
+            <div class="apilada" role="img" aria-label={dispositivos.map((x) => `${x.nombre} ${pct(x.cuota, 0)}`).join(', ')}>
+              {dispositivos.map((x) => <span class={`apilada-seg ${x.clase}`} style={`width:${x.cuota.toFixed(2)}%`} data-tip={`${x.nombre}\n${n(x.usuarios)} usuarios (${pct(x.cuota)})`} />)}
+            </div>
+            <ul class="leyenda-lista mono">
+              {dispositivos.map((x) => <li><i class={`clave ${x.clase}`} aria-hidden="true"></i>{x.nombre}<b>{pct(x.cuota, 0)}</b></li>)}
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="busqueda" class="seccion" aria-labelledby="t-busqueda">
+        <h2 id="t-busqueda" class="seccion-titulo"><span class="mono">04</span>Búsqueda</h2>
+        <div class="rejilla r-2-1">
+          <div class="panel">
+            <h3 class="panel-titulo">Google · impresiones en Japón por semana</h3>
+            <p class="panel-sub">Bloques de 7 días hasta el {fecha(s.rango.fin)} (Search Console llega con 2-3 días de retraso).</p>
+            <Columnas id="gsc" titulo="Impresiones semanales en Google desde Japón" columnas={gscCols} clases={['s1']} cada={2} />
+            <div class="cifras mono">
+              <span>CTR <b>{pct(s.kpis.actual.ctr, 2)}</b></span>
+              <span>Posición media <b>{dec(s.kpis.actual.posicion)}</b></span>
+              <span>Japón = <b>{pct((s.kpis.actual.impresiones / s.kpis.actual_total.impresiones) * 100)}</b> de las impresiones</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 class="panel-titulo">Consultas con más clics · Japón</h3>
+            <div class="tabla-caja"><table class="consultas">
+              <thead><tr><th>Consulta</th><th>Clics</th><th>Impr.</th><th>Pos.</th></tr></thead>
+              <tbody>
+                {s.consultas.slice(0, 10).map((q) => <tr><td><span lang="ja">{q.consulta}</span>{es(q.consulta) && <small class="trad">{es(q.consulta)}</small>}</td><td>{n(q.clics)}</td><td>{n(q.impresiones)}</td><td>{dec(q.posicion)}</td></tr>)}
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+        <div class="rejilla r-1-1">
+          <div class="panel">
+            <h3 class="panel-titulo">Consultas en alza · Japón</h3>
+            <p class="panel-sub">Impresiones de {rango(s.rango_alza.inicio, s.rango_alza.fin)} frente a los 28 días anteriores.</p>
+            <ul class="alza">
+              {
+                s.consultas_en_alza.slice(0, 10).map((q) => (
+                  <li data-tip={`${q.consulta}${es(q.consulta) ? `\n${es(q.consulta)}` : ''}\n${n(q.impresiones_previo)} → ${n(q.impresiones)} impresiones\nPosición media ${dec(q.posicion)} · ${n(q.clics)} clics`}>
+                    <span class="texto-trad"><span lang="ja">{q.consulta}</span>{es(q.consulta) && <small class="trad">{es(q.consulta)}</small>}</span>
+                    <span class="mono">{n(q.impresiones_previo)} → <b>{n(q.impresiones)}</b></span>
+                    <Chip v={q.nueva ? null : variacion(q.impresiones, q.impresiones_previo)} nuevo="nueva" />
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="panel">
+            <h3 class="panel-titulo">Bing · impresiones por semana</h3>
+            <p class="panel-sub">Bing alimenta Copilot y parte de la búsqueda de ChatGPT.</p>
+            <Columnas id="bing" titulo="Impresiones semanales en Bing" columnas={bingCols} clases={['s3']} w={460} h={200} cada={3} />
+            <ul class="alza compacta">
+              {b.consultas.slice(0, 5).map((q) => <li><span class="texto-trad"><span lang="ja">{q.consulta}</span>{es(q.consulta) && <small class="trad">{es(q.consulta)}</small>}</span><span class="mono"><b>{n(q.impresiones)}</b> impr. · {n(q.clics)} clics</span></li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="redes" class="seccion" aria-labelledby="t-redes">
+        <h2 id="t-redes" class="seccion-titulo"><span class="mono">05</span>Redes sociales</h2>
+        <div class="redes-fichas">
+          <div class="ficha ficha-grande">
+            <span class="mono etq">Instagram · {ig.cuenta}</span>
+            <span class="kpi-num" data-count={ig.seguidores}>{n(ig.seguidores)}</span>
+            <span class="kpi-pie">seguidores · <Chip v={variacion(ig.seguidores, ig.seguidores_previo)} /> +{n(ig.seguidores - ig.seguidores_previo)} en la semana</span>
+            <span class="kpi-pie">{n(ig.visualizaciones)} visualizaciones del {fecha(r.rango.inicio)} al {fecha(r.rango.fin)} · {ig.publicaciones} publicaciones</span>
+          </div>
+          <div class="ficha">
+            <span class="mono etq">Facebook</span>
+            <span class="kpi-num">{n(r.facebook.seguidores)}</span>
+            <span class="kpi-pie">seguidores · {n(r.facebook.visualizaciones)} visualizaciones</span>
+          </div>
+          <div class="ficha">
+            <span class="mono etq">Threads · {r.threads.cuenta}</span>
+            <span class="kpi-num">{n(r.threads.seguidores)}</span>
+            <span class="kpi-pie">seguidores</span>
+          </div>
+          <div class="ficha">
+            <span class="mono etq">YouTube</span>
+            <span class="kpi-num">{n(r.youtube.suscriptores)}</span>
+            <span class="kpi-pie">suscriptores</span>
+          </div>
+        </div>
+        <div class="rejilla r-1-1">
+          <div class="panel">
+            <h3 class="panel-titulo">Instagram · seguidores</h3>
+            <p class="panel-sub">+{n(ig.seguidores - igSerie[0].seguidores)} ({conSigno(variacion(ig.seguidores, igSerie[0].seguidores))}) desde el {fecha(igSerie[0].inicio)}.</p>
+            <Linea
+              id="igs"
+              titulo="Seguidores de Instagram al final de cada semana"
+              series={[{ nombre: 'Seguidores', valores: igSerie.map((x) => x.seguidores), clase: 's1', area: true }]}
+              etiquetas={igSerie.map((x) => fecha(x.inicio))}
+              tips={igSegTips}
+              w={460}
+              h={220}
+              desdeCero={false}
+              cada={3}
+            />
+          </div>
+          <div class="panel">
+            <h3 class="panel-titulo">Instagram · visualizaciones por semana</h3>
+            <p class="panel-sub">Todas las publicaciones, reels e historias. La última semana tiene 6 días.</p>
+            <Columnas id="igv" titulo="Visualizaciones semanales en Instagram" columnas={igVistas} clases={['s3']} w={460} h={220} cada={3} />
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-titulo">Publicaciones con más alcance · últimas 5 semanas</h3>
+          <ol class="posts">
+            {
+              ig.publicaciones_destacadas.map((p) => (
+                <li>
+                  <span class="mono post-fecha">{fecha(p.fecha)}</span>
+                  <span class="texto-trad">
+                    <a class="post-titulo" href={p.url} target="_blank" rel="noopener noreferrer" lang="ja">{p.titulo}<span class="externo" aria-hidden="true">↗</span><span class="sr"> (Instagram, se abre en una ventana nueva)</span></a>
+                    {es(p.titulo) && <small class="trad">{es(p.titulo)}</small>}
+                  </span>
+                  <span class="etiqueta mono">{p.tema}</span>
+                  <span class="mono post-cifras">
+                    <span>Alcance <b>{n(p.alcance)}</b></span>
+                    <span>Vistas <b>{n(p.visualizaciones)}</b></span>
+                    <span>Guardados <b>{n(p.guardados)}</b></span>
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="nota">Sin medir en Metricool: {r.sin_medir.join(' y ')}.</p>
+        </div>
+      </section>
+
+      <section id="tendencias" class="seccion" aria-labelledby="t-tendencias">
+        <h2 id="t-tendencias" class="seccion-titulo"><span class="mono">06</span>Tendencias en Japón</h2>
+        <p class="seccion-sub">
+          Búsquedas semanales en Bing Japón ({fecha(kwIni)} – {fecha(kwFin)} {kwFin.slice(0, 4)}). Bing es una parte del mercado: sirve para ver
+          qué sube y qué baja, no el volumen total. Cifra: búsquedas de las últimas 4 semanas y variación frente a las 4 anteriores.
+        </p>
+        <div class="rejilla r-tend">
+          {
+            temasKw.map((x) => (
+              <div class="panel">
+                <h3 class="panel-titulo">{x.tema}<span class="mono">{n(x.total)}</span></h3>
+                <ul class="kws">
+                  {x.keywords.map((k) => (
+                    <li>
+                      <span class="kw texto-trad"><span lang="ja">{k.keyword}</span>{es(k.keyword) && <small class="trad">{es(k.keyword)}</small>}</span>
+                      <Mini valores={k.serie.map((p) => p.impresiones)} tip={k.tip} />
+                      <span class="mono kw-num">{n(k.ultimas4)}</span>
+                      <Chip v={k.variacion} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <div class="panel relacionadas-panel">
+            <h3 class="panel-titulo">Lo que se busca con «スペイン» (España)</h3>
+            <p class="panel-sub">Bing Japón, {rango(t.rango_relacionadas.inicio, t.rango_relacionadas.fin)}.</p>
+            <ol class="relacionadas">
+              {t.relacionadas.slice(0, 16).map((k) => <li><span class="texto-trad"><span lang="ja">{k.keyword}</span>{es(k.keyword) && <small class="trad">{es(k.keyword)}</small>}</span><span class="mono">{n(k.impresiones)}</span></li>)}
+            </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>
+        <b>Fuentes:</b> Google Analytics 4 (usuarios activos; sin el tráfico interno del equipo), Google Search Console, Bing Webmaster Tools
+        e investigación de keywords de Bing, y Metricool. Los «usuarios desde Japón» son los que GA4 sitúa en Japón.
+      </p>
+      <p class="mono">Datos generados el {fecha(generado)} {generado.slice(0, 4)} · Panel interno de supein.club · No indexado</p>
+    </footer>
+
+    <div id="tip" class="tip" role="tooltip" hidden></div>
+
+    <script is:inline>
+      (() => {
+        const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fmt = (v) => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+        // Relojes de Tokio y Madrid.
+        const relojes = document.querySelectorAll('[data-reloj]');
+        const hora = () =>
+          relojes.forEach((el) => {
+            el.textContent = new Intl.DateTimeFormat('es-ES', { timeZone: el.dataset.reloj, hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
+          });
+        hora();
+        setInterval(hora, 1000);
+
+        // Ayuda emergente (hover y foco).
+        const tip = document.getElementById('tip');
+        const mostrar = (el) => {
+          tip.replaceChildren(
+            ...el.dataset.tip.split('\n').map((linea, i) => {
+              const d = document.createElement('div');
+              if (i === 0) d.className = 'tip-cab';
+              d.textContent = linea;
+              return d;
+            }),
+          );
+          tip.hidden = false;
+        };
+        const mover = (x, y) => {
+          const w = tip.offsetWidth, h = tip.offsetHeight;
+          tip.style.left = Math.min(innerWidth - w - 12, x + 16) + 'px';
+          tip.style.top = (y + h + 24 > innerHeight ? y - h - 12 : y + 18) + 'px';
+        };
+        document.addEventListener('pointerover', (e) => {
+          const el = e.target.closest('[data-tip]');
+          if (el && el.dataset.tip) mostrar(el);
+        });
+        document.addEventListener('pointermove', (e) => { if (!tip.hidden) mover(e.clientX, e.clientY); });
+        document.addEventListener('pointerout', (e) => {
+          const el = e.target.closest('[data-tip]');
+          if (el && !el.contains(e.relatedTarget)) tip.hidden = true;
+        });
+        addEventListener('scroll', () => (tip.hidden = true), { passive: true });
+
+        if (quieto) return;
+
+        // Arranque: solo la primera vez en la sesión; un clic lo salta.
+        if (!sessionStorage.getItem('jarvis-arranque')) {
+          sessionStorage.setItem('jarvis-arranque', '1');
+          const capa = document.createElement('div');
+          capa.className = 'arranque';
+          capa.setAttribute('aria-hidden', 'true');
+          const lineas = ['SUPEIN.CLUB // SISTEMA DE AUDIENCIA', 'Cargando Google Analytics 4 ......... OK', 'Cargando Search Console ............. OK', 'Cargando Bing Webmaster Tools ....... OK', 'Cargando Metricool .................. OK', 'Audiencia Japón × España en línea'];
+          lineas.forEach((l, i) => {
+            const p = document.createElement('p');
+            p.textContent = l;
+            p.style.animationDelay = i * 0.16 + 's';
+            capa.appendChild(p);
+          });
+          document.body.appendChild(capa);
+          const fuera = () => { capa.classList.add('fuera'); setTimeout(() => capa.remove(), 500); };
+          capa.addEventListener('click', fuera);
+          setTimeout(fuera, 1500);
+        }
+
+        // Contadores.
+        const cuentas = document.querySelectorAll('[data-count]');
+        const obs = new IntersectionObserver((entradas) => {
+          entradas.forEach((en) => {
+            if (!en.isIntersecting) return;
+            obs.unobserve(en.target);
+            const el = en.target, fin = Number(el.dataset.count), t0 = performance.now(), ms = 1100;
+            const paso = (t) => {
+              const k = Math.min(1, (t - t0) / ms);
+              el.textContent = fmt(fin * (1 - Math.pow(1 - k, 3)));
+              if (k < 1) requestAnimationFrame(paso);
+            };
+            requestAnimationFrame(paso);
+          });
+        });
+        cuentas.forEach((el) => obs.observe(el));
+      })();
+    </script>
+
+    <style is:global>
+      :root {
+        --fondo: #03070a;
+        --panel-1: rgba(10, 30, 40, 0.78);
+        --panel-2: rgba(4, 13, 18, 0.82);
+        --linea: rgba(62, 232, 255, 0.15);
+        --linea-2: rgba(62, 232, 255, 0.34);
+        --hud: #3ee8ff;
+        --texto: #dcf7ff;
+        --suave: #8fb3bf;
+        --tenue: #4d6c77;
+        --s1: #0dafcf;
+        --s2: #d2892a;
+        --s3: #9575f0;
+        --sube: #3ddc97;
+        --baja: #ff7272;
+        --f-hud: 'Rajdhani', 'Noto Sans JP', system-ui, sans-serif;
+        --f-mono: 'Share Tech Mono', ui-monospace, 'Noto Sans JP', monospace;
+        --f-ja: 'Noto Sans JP', 'Rajdhani', sans-serif;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--texto);
+        font: 500 17px/1.5 var(--f-hud);
+        background:
+          radial-gradient(1100px 680px at 50% -8%, rgba(13, 175, 207, 0.17), transparent 62%),
+          radial-gradient(800px 560px at 100% 100%, rgba(149, 117, 240, 0.07), transparent 60%),
+          radial-gradient(700px 500px at 0% 70%, rgba(210, 137, 42, 0.05), transparent 60%),
+          var(--fondo);
+        overflow-x: hidden;
+      }
+      [lang='ja'] { font-family: var(--f-ja); letter-spacing: 0; }
+      .mono { font-family: var(--f-mono); letter-spacing: 0.06em; }
+      a { color: inherit; }
+      b, strong { font-weight: 700; }
+
+      /* Efectos de fondo */
+      .fx-rejilla {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background-image: linear-gradient(rgba(62, 232, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(62, 232, 255, 0.05) 1px, transparent 1px);
+        background-size: 46px 46px;
+        mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 78%);
+      }
+      .fx-lineas {
+        position: fixed; inset: 0; z-index: 40; pointer-events: none;
+        background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px);
+      }
+      .fx-barrido {
+        position: fixed; left: 0; right: 0; top: -20vh; height: 20vh; z-index: 39; pointer-events: none;
+        background: linear-gradient(180deg, transparent, rgba(62, 232, 255, 0.045), transparent);
+        animation: barrido 9s linear infinite;
+      }
+      @keyframes barrido { to { transform: translateY(140vh); } }
+
+      /* Cabecera */
+      .cabecera {
+        position: relative; z-index: 2;
+        display: grid; grid-template-columns: auto 1fr auto; gap: 14px 32px; align-items: center;
+        padding: 22px clamp(16px, 3vw, 40px) 14px;
+        border-bottom: 1px solid var(--linea);
+        background: linear-gradient(180deg, rgba(3, 7, 10, 0.9), rgba(3, 7, 10, 0.4));
+      }
+      .marca { display: flex; gap: 14px; align-items: center; }
+      .marca-sello {
+        width: 38px; height: 38px; border-radius: 50%;
+        border: 2px solid var(--hud); box-shadow: 0 0 18px rgba(62, 232, 255, 0.5), inset 0 0 12px rgba(62, 232, 255, 0.4);
+        background: radial-gradient(circle, var(--hud) 0 4px, transparent 5px);
+      }
+      h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: 0.18em; line-height: 1; color: var(--hud); text-shadow: 0 0 16px rgba(62, 232, 255, 0.55); }
+      h1 span { color: var(--texto); letter-spacing: 0.04em; font-weight: 600; text-shadow: none; }
+      .marca-sub { margin: 4px 0 0; font: 13px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--suave); }
+      .cab-semana { justify-self: center; text-align: center; display: flex; flex-direction: column; }
+      .cab-semana strong { font-size: 22px; font-weight: 600; letter-spacing: 0.04em; }
+      .etq { font-size: 13px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--suave); }
+      .relojes { display: flex; gap: 18px; font-size: 13px; color: var(--suave); letter-spacing: 0.12em; }
+      .relojes b { color: var(--hud); font-weight: 400; font-size: 18px; margin-left: 6px; }
+      .fuentes { grid-column: 1 / 3; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--suave); }
+      .fuentes li { display: flex; align-items: center; gap: 7px; }
+      .led { width: 7px; height: 7px; border-radius: 50%; background: var(--sube); box-shadow: 0 0 8px var(--sube); animation: latido 2.4s ease-in-out infinite; }
+      @keyframes latido { 50% { opacity: 0.35; } }
+      .indice { display: flex; gap: 4px; flex-wrap: wrap; justify-self: end; font-size: 13px; }
+      .indice a { text-decoration: none; color: var(--suave); padding: 4px 9px; border: 1px solid transparent; text-transform: uppercase; letter-spacing: 0.1em; }
+      .indice a span { color: var(--hud); margin-right: 5px; }
+      .indice a:hover, .indice a:focus-visible { color: var(--texto); border-color: var(--linea-2); outline: none; }
+
+      main { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 40px) 40px; }
+
+      /* Núcleo */
+      .nucleo { display: grid; grid-template-columns: 1fr minmax(340px, 470px) 1fr; gap: 28px; align-items: center; padding: 30px 0 18px; }
+      .col-titulo { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--hud); }
+      .kpis { display: flex; flex-direction: column; gap: 12px; }
+      .kpis-der { text-align: right; }
+      .kpi {
+        position: relative; display: flex; flex-direction: column; gap: 2px;
+        padding: 12px 16px; border: 1px solid var(--linea);
+        background: linear-gradient(90deg, var(--panel-1), var(--panel-2));
+      }
+      .kpis-izq .kpi { border-left: 2px solid var(--s1); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+      .kpis-der .kpi { border-right: 2px solid var(--s1); background: linear-gradient(270deg, var(--panel-1), var(--panel-2)); clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+      .kpi-etq { font-size: 15px; color: var(--suave); letter-spacing: 0.04em; }
+      .kpi-num { font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+      .kpi-pie { font-size: 15px; color: var(--suave); }
+      .kpis-der .kpi-pie { justify-content: flex-end; }
+
+      .reactor { position: relative; text-align: center; }
+      .reactor-svg { width: 100%; height: auto; display: block; overflow: visible; }
+      .marca-aro { stroke: var(--hud); stroke-width: 1.4; opacity: 0.35; }
+      .marca-aro.larga { opacity: 0.8; stroke-width: 2; }
+      .aro-fino { fill: none; stroke: var(--linea-2); stroke-width: 1; }
+      .aro-trazos { fill: none; stroke: var(--hud); stroke-width: 2; stroke-dasharray: 70 22 8 22; opacity: 0.55; }
+      .aro-puntos { fill: none; stroke: var(--hud); stroke-width: 3; stroke-dasharray: 1 9; stroke-linecap: round; opacity: 0.5; }
+      .indicador-pista { fill: none; stroke: rgba(62, 232, 255, 0.12); stroke-width: 10; }
+      .indicador { fill: none; stroke: var(--hud); stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 7px rgba(62, 232, 255, 0.8)); }
+      .aro-nucleo { fill: rgba(3, 12, 16, 0.85); stroke: var(--linea-2); stroke-width: 1.5; }
+      .rayo { stroke: var(--s1); stroke-width: 7; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(13, 175, 207, 0.7)); }
+      .rayo-hit { stroke: transparent; stroke-width: 22; }
+      .rayo-g:hover .rayo { stroke: var(--hud); }
+      .giro { transform-box: view-box; transform-origin: 220px 220px; }
+      .giro-lento { animation: giro 80s linear infinite; }
+      .giro-medio { animation: giro 40s linear infinite; }
+      .giro-inverso { animation: giro 55s linear infinite reverse; }
+      @keyframes giro { to { transform: rotate(360deg); } }
+      .reactor-centro { position: absolute; left: 50%; top: 0; width: 46%; aspect-ratio: 1; transform: translate(-50%, 0); margin-top: 27%; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+      .reactor-centro .etq { font-size: 11px; color: var(--hud); }
+      .reactor-num { font-size: clamp(44px, 5vw, 68px); font-weight: 700; line-height: 1; color: #fff; text-shadow: 0 0 22px rgba(62, 232, 255, 0.7); font-variant-numeric: tabular-nums; }
+      .reactor-pie { font-size: 14px; color: var(--suave); margin-top: 6px; }
+      .reactor-leyenda { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 0; font-size: 12px; color: var(--suave); letter-spacing: 0.04em; }
+      .reactor-leyenda span { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+      .clave { display: inline-block; width: 16px; height: 4px; border-radius: 2px; background: var(--s1); vertical-align: middle; }
+      .clave.s2 { background: var(--s2); }
+      .clave.s3 { background: var(--s3); }
+      .clave.discontinua { background: repeating-linear-gradient(90deg, var(--s2) 0 5px, transparent 5px 8px); }
+      .clave-arco { background: var(--hud); box-shadow: 0 0 6px var(--hud); }
+      .clave-rayo { width: 4px; height: 12px; }
+
+      /* Variación */
+      .chip { display: inline-flex; align-items: center; gap: 4px; font: 13px var(--f-mono); letter-spacing: 0.02em; padding: 1px 7px; border: 1px solid; white-space: nowrap; vertical-align: 1px; }
+      .chip span { font-size: 9px; }
+      .chip.up { color: var(--sube); border-color: rgba(61, 220, 151, 0.4); background: rgba(61, 220, 151, 0.08); }
+      .chip.down { color: var(--baja); border-color: rgba(255, 114, 114, 0.4); background: rgba(255, 114, 114, 0.08); }
+      .chip.flat, .chip.new { color: var(--suave); border-color: var(--linea-2); }
+      .chip.new { color: var(--hud); }
+
+      /* Paneles */
+      .panel {
+        position: relative; padding: 18px 20px 20px; min-width: 0;
+        border: 1px solid var(--linea);
+        background: linear-gradient(180deg, var(--panel-1), var(--panel-2));
+        box-shadow: inset 0 0 40px rgba(13, 175, 207, 0.04);
+      }
+      .panel::before, .panel::after { content: ''; position: absolute; width: 16px; height: 16px; border: 2px solid var(--hud); opacity: 0.75; pointer-events: none; }
+      .panel::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+      .panel::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+      .panel-titulo { display: flex; justify-content: flex-start; gap: 10px; margin: 0 0 6px; font: 14px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--hud); }
+      .panel-titulo::before { content: '▸'; }
+      .panel-titulo span { margin-left: auto; color: var(--texto); }
+      .panel-sub, .nota { margin: 0 0 12px; font-size: 15px; color: var(--suave); }
+      .nota { margin: 10px 0 0; font-size: 14px; }
+
+      .lectura { margin: 6px 0 10px; border-color: var(--linea-2); }
+      .lectura ol { margin: 6px 0 0; padding: 0; list-style: none; columns: 2 420px; column-gap: 36px; }
+      .lectura li { position: relative; padding: 4px 0 8px 30px; break-inside: avoid; font-size: 17px; line-height: 1.45; }
+      .lectura li::before { counter-increment: lec; content: counter(lec, decimal-leading-zero); position: absolute; left: 0; top: 6px; font: 13px var(--f-mono); color: var(--hud); }
+      .lectura ol { counter-reset: lec; }
+
+      .seccion { margin-top: 46px; }
+      .seccion-titulo { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; font-size: 26px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+      .seccion-titulo span { font-size: 15px; color: var(--fondo); background: var(--hud); padding: 2px 8px; letter-spacing: 0.04em; }
+      .seccion-titulo::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--linea-2), transparent); }
+      .seccion-sub { margin: -6px 0 16px; max-width: 980px; color: var(--suave); font-size: 16px; }
+      .rejilla { display: grid; gap: 18px; margin-bottom: 18px; }
+      .r-2-1 { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+      .r-1-1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .r-tend { display: block; columns: 2; column-gap: 18px; margin-bottom: 0; }
+      .r-tend > .panel { break-inside: avoid; margin-bottom: 18px; }
+      .relacionadas-panel ol { columns: 2 320px; column-gap: 36px; }
+      .relacionadas-panel li { break-inside: avoid; }
+      .columna { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+      .columna > .panel:last-child { flex: 1; }
+
+      .leyenda { display: flex; gap: 18px; margin: 0 0 6px; font-size: 13px; color: var(--suave); }
+      .leyenda span { display: inline-flex; align-items: center; gap: 7px; }
+
+      /* Gráficos SVG */
+      .grafico-caja { overflow-x: auto; }
+      .grafico { width: 100%; height: auto; display: block; overflow: visible; }
+      .grafico text { font-family: var(--f-mono); font-size: 13px; fill: var(--suave); }
+      .eje-y line { stroke: rgba(62, 232, 255, 0.09); stroke-width: 1; }
+      .eje-y text { text-anchor: end; }
+      .eje-x { text-anchor: middle; }
+      .linea { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+      .linea.s1 { stroke: var(--s1); filter: drop-shadow(0 0 5px rgba(13, 175, 207, 0.6)); }
+      .linea.s2 { stroke: var(--s2); }
+      .linea.discontinua { stroke-dasharray: 7 5; }
+      .punto, .hit-punto { stroke: var(--fondo); stroke-width: 2; }
+      .punto.s1, .hit-punto.s1 { fill: var(--s1); }
+      .punto.s2, .hit-punto.s2 { fill: var(--s2); }
+      .hit-punto { opacity: 0; }
+      .hit rect { fill: transparent; }
+      .hit .cruz { stroke: var(--hud); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; }
+      .hit:hover .cruz, .hit:hover .hit-punto { opacity: 1; }
+      .grafico .etq-final { font-family: var(--f-hud); font-size: 15px; font-weight: 700; }
+      .grafico .t-s1 { fill: var(--hud); }
+      .grafico .t-s2 { fill: var(--s2); }
+      .grafico .etq-valor { fill: var(--texto); font-family: var(--f-mono); font-weight: 400; font-size: 14px; }
+      .seg.s1 { fill: var(--s1); }
+      .seg.s2 { fill: var(--s2); }
+      .seg.s3 { fill: var(--s3); }
+      .col-fondo { fill: transparent; }
+      .col:hover .col-fondo { fill: rgba(62, 232, 255, 0.06); }
+      .col:hover .seg { filter: brightness(1.2); }
+      .col.parcial .seg { opacity: 0.55; }
+      .trama { stroke: rgba(3, 7, 10, 0.75); stroke-width: 2.5; }
+      .grafico .col-valor { text-anchor: middle; fill: var(--texto); font-size: 13px; }
+
+      /* Barras HTML */
+      .barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+      .barra { display: grid; grid-template-columns: minmax(7.5rem, 10.5rem) minmax(0, 1fr) 4.6rem; gap: 12px; align-items: center; font-size: 16px; padding: 2px 4px; }
+      .con-delta .barra { grid-template-columns: minmax(7.5rem, 10.5rem) minmax(0, 1fr) 4.6rem 6.6rem; }
+      .barra:hover { background: rgba(62, 232, 255, 0.05); }
+      .barra-etq { display: flex; align-items: baseline; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .barra-etq small { font-size: 13px; color: var(--suave); font-family: var(--f-ja); }
+      .barra-pista { height: 10px; background: rgba(62, 232, 255, 0.06); position: relative; }
+      .barra-relleno { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, rgba(13, 175, 207, 0.55), var(--s1)); border-radius: 0 4px 4px 0; box-shadow: 0 0 10px rgba(13, 175, 207, 0.45); }
+      .b-s3 .barra-relleno { background: linear-gradient(90deg, rgba(149, 117, 240, 0.5), var(--s3)); box-shadow: 0 0 10px rgba(149, 117, 240, 0.35); }
+      .barra-valor { font-family: var(--f-mono); text-align: right; font-variant-numeric: tabular-nums; }
+      .barra .chip { justify-self: start; }
+      .barra.apagada { color: var(--suave); }
+      .barra.apagada .barra-relleno { background: rgba(143, 179, 191, 0.35); box-shadow: none; }
+
+      .apilada { display: flex; gap: 2px; height: 26px; margin: 12px 0 14px; }
+      .apilada-seg { height: 100%; }
+      .apilada-seg:first-child { border-radius: 4px 0 0 4px; }
+      .apilada-seg:last-child { border-radius: 0 4px 4px 0; }
+      .apilada-seg.s1 { background: var(--s1); }
+      .apilada-seg.s2 { background: var(--s2); }
+      .apilada-seg.s3 { background: var(--s3); }
+      .leyenda-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--suave); }
+      .leyenda-lista li { display: flex; align-items: center; gap: 8px; }
+      .leyenda-lista b { color: var(--texto); font-weight: 400; }
+
+      .paginas, .posts, .alza, .kws, .relacionadas { list-style: none; margin: 0; padding: 0; }
+      .paginas li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto 4rem; gap: 12px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--linea); }
+      .pos { color: var(--hud); }
+      .texto-trad { display: flex; flex-direction: column; min-width: 0; }
+      .trad { display: block; margin-top: 1px; font: 500 13px/1.35 var(--f-hud); letter-spacing: 0.02em; color: var(--suave); }
+      .externo { margin-left: 6px; font-size: 12px; color: var(--hud); }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .pag-titulo { font-size: 15px; text-decoration: none; }
+      .pag-titulo:hover, .pag-titulo:focus-visible { color: var(--hud); text-decoration: underline; }
+      .pag-valor { text-align: right; }
+      .etiqueta { font-size: 12px; color: var(--suave); border: 1px solid var(--linea-2); padding: 1px 7px; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+
+      .cifras { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 12px; font-size: 14px; color: var(--suave); }
+      .cifras b { color: var(--texto); font-weight: 400; }
+
+      table { width: 100%; border-collapse: collapse; font-size: 15px; }
+      th { font: 12px var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--suave); text-align: right; padding: 6px 6px; border-bottom: 1px solid var(--linea-2); }
+      td { padding: 6px 6px; border-bottom: 1px solid var(--linea); text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+      th:first-child, td:first-child { text-align: left; }
+      .consultas td:first-child { font-family: var(--f-ja); font-size: 14px; }
+      .consultas td { vertical-align: top; }
+      .tabla { margin-top: 10px; }
+      .tabla-caja { overflow-x: auto; }
+      .tabla summary { cursor: pointer; font-size: 13px; color: var(--suave); text-transform: uppercase; letter-spacing: 0.12em; }
+      .tabla summary:hover { color: var(--hud); }
+      .tabla table { margin-top: 8px; }
+
+      .alza li { display: grid; grid-template-columns: minmax(0, 1fr) auto 6.8rem; gap: 12px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--linea); font-size: 15px; }
+      .alza .mono { font-size: 14px; color: var(--suave); }
+      .alza .mono b { color: var(--texto); font-weight: 400; }
+      .alza li:hover { background: rgba(62, 232, 255, 0.05); }
+      .alza.compacta { margin-top: 10px; }
+      .alza.compacta li { grid-template-columns: minmax(0, 1fr) auto; }
+
+      .redes-fichas { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+      .ficha { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 16px 18px; border: 1px solid var(--linea); border-top: 2px solid var(--s3); background: linear-gradient(180deg, var(--panel-1), var(--panel-2)); }
+      .ficha-grande { border-top-color: var(--hud); }
+      .ficha-grande .kpi-num { font-size: 52px; color: #fff; text-shadow: 0 0 18px rgba(62, 232, 255, 0.5); }
+
+      .posts li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 9px 4px; border-bottom: 1px solid var(--linea); }
+      .post-fecha { color: var(--hud); font-size: 14px; }
+      .post-titulo { font-size: 15px; text-decoration: none; }
+      .post-titulo:hover, .post-titulo:focus-visible { color: var(--hud); text-decoration: underline; }
+      .post-cifras { display: flex; gap: 16px; font-size: 13px; color: var(--suave); }
+      .post-cifras b { color: var(--texto); font-weight: 400; margin-left: 4px; }
+
+      .kws li { display: grid; grid-template-columns: minmax(0, 1fr) 132px 3.8rem 6.4rem; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--linea); }
+      .kw { font-size: 15px; }
+      .kw-num { text-align: right; font-size: 15px; }
+      .mini { display: block; overflow: visible; }
+      .mini-linea { fill: none; stroke: var(--s1); stroke-width: 1.8; stroke-linejoin: round; }
+      .mini-area { fill: rgba(13, 175, 207, 0.14); }
+      .mini-punto { fill: var(--hud); stroke: var(--fondo); stroke-width: 1.5; }
+      .mini:hover .mini-linea { stroke: var(--hud); }
+      .relacionadas { counter-reset: rel; }
+      .relacionadas li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
+      .relacionadas li::before { counter-increment: rel; content: counter(rel, decimal-leading-zero); font: 13px var(--f-mono); color: var(--hud); padding-top: 2px; }
+
+      .pie { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 20px clamp(14px, 3vw, 40px) 40px; border-top: 1px solid var(--linea); color: var(--suave); font-size: 15px; }
+      .pie p { margin: 0 0 8px; max-width: 1000px; }
+      .pie .mono { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+      .tip { position: fixed; z-index: 60; pointer-events: none; max-width: 320px; padding: 9px 12px; font: 13px/1.5 var(--f-mono); color: var(--texto); background: rgba(3, 12, 16, 0.96); border: 1px solid var(--hud); box-shadow: 0 0 18px rgba(62, 232, 255, 0.25); }
+      .tip-cab { color: var(--hud); margin-bottom: 3px; font-family: var(--f-ja), var(--f-mono); }
+
+      .arranque { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; justify-content: center; padding: 0 12vw; background: var(--fondo); font: 15px/2 var(--f-mono); letter-spacing: 0.1em; color: var(--hud); transition: opacity 0.45s; cursor: pointer; }
+      .arranque p { margin: 0; opacity: 0; animation: aparece 0.25s forwards; }
+      .arranque p:first-child { font-size: 20px; color: #fff; text-shadow: 0 0 14px var(--hud); }
+      .arranque p:last-child { color: var(--sube); }
+      .arranque.fuera { opacity: 0; }
+      @keyframes aparece { to { opacity: 1; } }
+
+      :focus-visible { outline: 2px solid var(--hud); outline-offset: 2px; }
+
+      @media (max-width: 1180px) {
+        .nucleo { grid-template-columns: 1fr 1fr; }
+        .reactor { grid-column: 1 / -1; grid-row: 1; max-width: 470px; margin: 0 auto; width: 100%; }
+        .kpis-der { text-align: left; }
+        .kpis-der .kpi { border-right: 1px solid var(--linea); border-left: 2px solid var(--s1); background: linear-gradient(90deg, var(--panel-1), var(--panel-2)); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+        .cabecera { grid-template-columns: 1fr auto; }
+        .cab-semana { justify-self: start; text-align: left; grid-row: 2; }
+        .relojes { grid-row: 1; grid-column: 2; }
+        .fuentes { grid-column: 1 / -1; }
+        .indice { grid-column: 1 / -1; justify-self: start; }
+      }
+      @media (max-width: 860px) {
+        body { font-size: 16px; }
+        h1 { font-size: 24px; }
+        .cabecera { grid-template-columns: minmax(0, 1fr); }
+        .cab-semana, .relojes, .fuentes, .indice { grid-column: 1; grid-row: auto; }
+        .relojes { flex-wrap: wrap; gap: 4px 16px; }
+        .indice a { padding: 4px 6px; }
+        .nucleo, .r-2-1, .r-1-1, .redes-fichas { grid-template-columns: minmax(0, 1fr); }
+        .r-tend { columns: 1; }
+        .kpi-num { font-size: 34px; }
+        .grafico { min-width: 520px; }
+        .posts li { grid-template-columns: 3.6rem minmax(0, 1fr); }
+        .posts .etiqueta { display: none; }
+        .post-cifras { grid-column: 2; flex-wrap: wrap; gap: 4px 14px; }
+        .paginas li { grid-template-columns: 2rem minmax(0, 1fr) 3.4rem; }
+        .paginas .etiqueta { display: none; }
+        .kws li { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 2px; }
+        .kws .kw { grid-column: 1 / -1; }
+        .alza li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+        .alza li > .texto-trad { grid-column: 1 / -1; }
+        .grafico text { font-size: 16px; }
+        .grafico .etq-final { font-size: 17px; }
+        .grafico .etq-valor { font-size: 16px; }
+        .lectura ol { columns: 1; }
+        .barra, .con-delta .barra { grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr) 4rem; }
+        .con-delta .barra .chip { grid-column: 3; justify-self: end; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .giro-lento, .giro-medio, .giro-inverso, .fx-barrido, .led { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+---
+// Minigráfico de línea (24 semanas de una keyword) con el último punto marcado.
+interface Props {
+  valores: number[];
+  tip?: string;
+  w?: number;
+  h?: number;
+}
+const { valores, tip, w = 132, h = 30 } = Astro.props;
+const max = Math.max(1, ...valores);
+const min = Math.min(...valores);
+const pad = 3;
+const x = (i: number) => pad + (i * (w - 2 * pad)) / Math.max(1, valores.length - 1);
+const y = (v: number) => pad + (1 - (v - min) / Math.max(1, max - min)) * (h - 2 * pad);
+const linea = valores.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+const area = `${linea}L${x(valores.length - 1).toFixed(1)},${h}L${x(0).toFixed(1)},${h}Z`;
+const ult = valores.length - 1;
+---
+
+<svg class="mini" viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={tip} data-tip={tip}>
+  <path d={area} class="mini-area" />
+  <path d={linea} class="mini-linea" />
+  <circle cx={x(ult)} cy={y(valores[ult])} r="3" class="mini-punto" />
+</svg>

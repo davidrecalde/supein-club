@@ -1,0 +1,83 @@
+---
+// Gráfico de líneas en SVG: rejilla discreta, etiquetas directas al final y capa de hover por columna.
+import { corto, escala, n } from './formato';
+
+interface Serie {
+  nombre: string;
+  valores: number[];
+  clase: string;
+  area?: boolean;
+  discontinua?: boolean;
+}
+interface Props {
+  id: string;
+  titulo: string;
+  series: Serie[];
+  etiquetas: string[];
+  tips: string[];
+  w?: number;
+  h?: number;
+  desdeCero?: boolean;
+  cada?: number;
+}
+const { id, titulo, series, etiquetas, tips, w = 760, h = 280, desdeCero = true, cada = 2 } = Astro.props;
+const M = { l: 86, r: 108, t: 16, b: 34 };
+const todos = series.flatMap((s) => s.valores);
+const { lo, hi, marcas } = escala(desdeCero ? 0 : Math.min(...todos), Math.max(...todos));
+const N = etiquetas.length;
+const paso = (w - M.l - M.r) / Math.max(1, N - 1);
+const x = (i: number) => M.l + i * paso;
+const y = (v: number) => M.t + (1 - (v - lo) / (hi - lo || 1)) * (h - M.t - M.b);
+const base = y(lo);
+const f = (v: number) => v.toFixed(1);
+const trazos = series.map((s) => {
+  const d = s.valores.map((v, i) => `${i ? 'L' : 'M'}${f(x(i))},${f(y(v))}`).join('');
+  return { ...s, d, relleno: s.area ? `${d}L${f(x(N - 1))},${f(base)}L${f(x(0))},${f(base)}Z` : '' };
+});
+const finales = trazos
+  .map((s) => ({ nombre: s.nombre, clase: s.clase, valor: s.valores[N - 1], y: y(s.valores[N - 1]) }))
+  .sort((a, b) => a.y - b.y);
+for (let i = 1; i < finales.length; i++) {
+  if (finales[i].y - finales[i - 1].y < 34) finales[i].y = finales[i - 1].y + 34;
+}
+---
+
+<div class="grafico-caja">
+  <svg viewBox={`0 0 ${w} ${h}`} class="grafico" role="img" aria-label={titulo}>
+    <defs>
+      <linearGradient id={`${id}-g`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:var(--s1);stop-opacity:.32" />
+        <stop offset="1" style="stop-color:var(--s1);stop-opacity:0" />
+      </linearGradient>
+    </defs>
+    {
+      marcas.map((m) => (
+        <g class="eje-y">
+          <line x1={M.l} x2={w - M.r + 10} y1={f(y(m))} y2={f(y(m))} />
+          <text x={M.l - 10} y={f(y(m) + 4)}>{corto(m)}</text>
+        </g>
+      ))
+    }
+    {etiquetas.map((e, i) => (N - 1 - i) % cada === 0 && <text class="eje-x" x={f(x(i))} y={h - 10}>{e}</text>)}
+    {trazos.map((s) => s.relleno && <path d={s.relleno} fill={`url(#${id}-g)`} />)}
+    {trazos.map((s) => <path d={s.d} class:list={['linea', s.clase, { discontinua: s.discontinua }]} />)}
+    {trazos.map((s) => <circle cx={f(x(N - 1))} cy={f(y(s.valores[N - 1]))} r="5" class:list={['punto', s.clase]} />)}
+    {
+      finales.map((e) => (
+        <text class="etq-final" x={f(x(N - 1) + 14)} y={f(e.y - 2)}>
+          <tspan class={`t-${e.clase}`}>{e.nombre}</tspan>
+          <tspan x={f(x(N - 1) + 14)} dy="16" class="etq-valor">{n(e.valor)}</tspan>
+        </text>
+      ))
+    }
+    {
+      tips.map((t, i) => (
+        <g class="hit" data-tip={t}>
+          <rect x={f(x(i) - paso / 2)} y={M.t} width={f(paso)} height={f(base - M.t)} />
+          <line class="cruz" x1={f(x(i))} x2={f(x(i))} y1={M.t} y2={f(base)} />
+          {trazos.map((s) => <circle class={`hit-punto ${s.clase}`} cx={f(x(i))} cy={f(y(s.valores[i]))} r="5" />)}
+        </g>
+      ))
+    }
+  </svg>
+</div>

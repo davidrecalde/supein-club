@@ -1,0 +1,17 @@
+---
+// Variación porcentual con flecha y signo (nunca solo color).
+import { dec } from './formato';
+
+interface Props {
+  v: number | null;
+  /** Texto para cuando no hay valor anterior. */
+  nuevo?: string;
+}
+const { v, nuevo = 'nuevo' } = Astro.props;
+const cls = v === null ? 'new' : v > 0.5 ? 'up' : v < -0.5 ? 'down' : 'flat';
+const signo = v === null ? '' : v > 0 ? '+' : v < 0 ? '−' : '±';
+const texto = v === null ? nuevo : `${signo}${dec(Math.abs(v))} %`;
+const icono = cls === 'up' ? '▲' : cls === 'down' ? '▼' : '●';
+---
+
+<span class={`chip ${cls}`}><span aria-hidden="true">{icono}</span>{texto}</span>

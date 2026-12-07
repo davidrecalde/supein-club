@@ -1,0 +1,41 @@
+{
+ "generado": "2026-12-07",
+ "fuente": "Metricool, marca SupeinClub (datos diarios; el 6 de diciembre aún no estaba disponible)",
+ "rango": { "inicio": "2026-11-30", "fin": "2026-12-05", "semana": "2026-W49" },
+ "rango_previo": { "inicio": "2026-11-23", "fin": "2026-11-29", "semana": "2026-W48" },
+ "instagram": {
+  "cuenta": "@supeinclub",
+  "seguidores": 9403,
+  "seguidores_previo": 9218,
+  "visualizaciones": 22113,
+  "visualizaciones_previo": 25244,
+  "publicaciones": 5,
+  "publicaciones_previo": 2,
+  "serie_semanal": [
+   { "semana": "2026-W38", "inicio": "2026-09-14", "seguidores": 7856, "visualizaciones": 10625, "publicaciones": 12 },
+   { "semana": "2026-W39", "inicio": "2026-09-21", "seguidores": 7842, "visualizaciones": 3386, "publicaciones": 2 },
+   { "semana": "2026-W40", "inicio": "2026-09-28", "seguidores": 7840, "visualizaciones": 4217, "publicaciones": 3 },
+   { "semana": "2026-W41", "inicio": "2026-10-05", "seguidores": 7837, "visualizaciones": 5824, "publicaciones": 7 },
+   { "semana": "2026-W42", "inicio": "2026-10-12", "seguidores": 8097, "visualizaciones": 24833, "publicaciones": 12 },
+   { "semana": "2026-W43", "inicio": "2026-10-19", "seguidores": 8427, "visualizaciones": 34278, "publicaciones": 5 },
+   { "semana": "2026-W44", "inicio": "2026-10-26", "seguidores": 8521, "visualizaciones": 13796, "publicaciones": 4 },
+   { "semana": "2026-W45", "inicio": "2026-11-02", "seguidores": 8630, "visualizaciones": 40446, "publicaciones": 6 },
+   { "semana": "2026-W46", "inicio": "2026-11-09", "seguidores": 8736, "visualizaciones": 22606, "publicaciones": 8 },
+   { "semana": "2026-W47", "inicio": "2026-11-16", "seguidores": 8943, "visualizaciones": 20696, "publicaciones": 2 },
+   { "semana": "2026-W48", "inicio": "2026-11-23", "seguidores": 9218, "visualizaciones": 25244, "publicaciones": 2 },
+   { "semana": "2026-W49", "inicio": "2026-11-30", "seguidores": 9403, "visualizaciones": 22113, "publicaciones": 5, "parcial": true }
+  ],
+  "publicaciones_destacadas": [
+   { "fecha": "2026-11-05", "titulo": "フィエスタ・デ・エスパーニャ 2026 に協力ブランドとして参加", "tema": "Comunidad", "url": "https://www.instagram.com/p/DfWhSKylQ4N/", "alcance": 14610, "visualizaciones": 28528, "interacciones": 1105, "guardados": 229, "compartidos": 240 },
+   { "fecha": "2026-11-02", "titulo": "マドリードの知られざる20の真実", "tema": "Viajes", "url": "https://www.instagram.com/p/DfPr4-lH1nc/", "alcance": 2474, "visualizaciones": 5671, "interacciones": 127, "guardados": 31, "compartidos": 12 },
+   { "fecha": "2026-11-30", "titulo": "12月のスペインでしたい9のこと", "tema": "Viajes", "url": "https://www.instagram.com/p/DgYU-0opUdE/", "alcance": 2124, "visualizaciones": 4802, "interacciones": 94, "guardados": 22, "compartidos": 4 },
+   { "fecha": "2026-11-28", "titulo": "スペイン語のレベル診断テスト（無料・登録不要）", "tema": "Idioma", "url": "https://www.instagram.com/p/DgSmNaJlXZR/", "alcance": 1533, "visualizaciones": 4222, "interacciones": 88, "guardados": 51, "compartidos": 1 },
+   { "fecha": "2026-11-15", "titulo": "11月16日は「フラメンコの日」", "tema": "Cultura", "url": "https://www.instagram.com/p/Dfxto6KEqzK/", "alcance": 1436, "visualizaciones": 3394, "interacciones": 42, "guardados": 5, "compartidos": 0 },
+   { "fecha": "2026-11-18", "titulo": "プラド美術館、207歳の誕生日", "tema": "Cultura", "url": "https://www.instagram.com/p/Df4yBQSn-TU/", "alcance": 1386, "visualizaciones": 2997, "interacciones": 30, "guardados": 6, "compartidos": 1 }
+  ]
+ },
+ "facebook": { "seguidores": 3297, "visualizaciones": 1372, "publicaciones": 3, "interacciones": 48 },
+ "threads": { "cuenta": "@supeinclub", "seguidores": 456, "publicaciones": 1, "visualizaciones": 69 },
+ "youtube": { "suscriptores": 50 },
+ "sin_medir": ["X (@supeinclub)", "LINE (@spainclub)"]
+}

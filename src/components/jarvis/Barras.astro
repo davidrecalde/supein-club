@@ -1,0 +1,42 @@
+---
+// Lista de barras horizontales (HTML): etiqueta, barra, valor y variación opcional.
+import Chip from './Chip.astro';
+import { n } from './formato';
+
+export interface Fila {
+  etiqueta: string;
+  sub?: string;
+  valor: number;
+  texto?: string;
+  delta?: number | null;
+  tip?: string;
+  apagada?: boolean;
+  lang?: string;
+}
+interface Props {
+  filas: Fila[];
+  max?: number;
+  clase?: string;
+}
+const { filas, clase = '' } = Astro.props;
+const max = Astro.props.max ?? Math.max(1, ...filas.map((f) => f.valor));
+const conDelta = filas.some((f) => f.delta !== undefined);
+---
+
+<ul class:list={['barras', clase, { 'con-delta': conDelta }]}>
+  {
+    filas.map((f) => (
+      <li class:list={['barra', { apagada: f.apagada }]} data-tip={f.tip}>
+        <span class="barra-etq" lang={f.lang}>
+          {f.etiqueta}
+          {f.sub && <small>{f.sub}</small>}
+        </span>
+        <span class="barra-pista" aria-hidden="true">
+          <span class="barra-relleno" style={`width:${Math.max(0.6, (f.valor / max) * 100).toFixed(1)}%`} />
+        </span>
+        <span class="barra-valor">{f.texto ?? n(f.valor)}</span>
+        {conDelta && (f.delta !== undefined ? <Chip v={f.delta} /> : <span />)}
+      </li>
+    ))
+  }
+</ul>
