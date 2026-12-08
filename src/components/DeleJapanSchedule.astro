@@ -1,23 +1,30 @@
 ---
 // DELE en Japón: datos públicos de la tienda online del Instituto Cervantes (tienda.cervantes.org),
-// extraídos con `npm run dele:tienda` en src/data/dele-japan.json. Solo se usa en
-// /language/learn-spanish/dele/dates-and-fees/ (una intención, una página: 日程・受験料・申込).
+// extraídos con `npm run dele:tienda` en src/data/dele-japan.json. Las fechas, tasas y sedes solo se
+// publican en /language/learn-spanish/dele/dates-and-fees/ (una intención, una página: 日程・受験料・申込).
 //
 // Uso en el .mdx (los H2 van en el .mdx para que salgan en el índice):
 //   <DeleJapanSchedule part="notice" />    aviso: no somos una institución oficial + contacto del Cervantes de Tokio
 //   <DeleJapanSchedule part="summary" />   tabla resumen:回・筆記試験・申込締切・会場
 //   <DeleJapanSchedule part="sessions" />  una tarjeta por convocatoria con botones a cada ficha de compra
-//   <DeleJapanSchedule part="fees" />      受験料 por examen
+//   <DeleJapanSchedule part="fees" />      受験料 por examen (cada nivel general enlaza a su guía /dele/<nivel>/)
 //   <DeleJapanSchedule part="venues" />    sedes, convocatorias y dirección tal como la da la tienda
 //
-// Todo el contenido va en el HTML inicial (sin JavaScript). Los enlaces a la tienda abren en otra pestaña
-// con nofollow, como el resto de enlaces externos de los artículos.
+// Fuera de dates-and-fees solo se usa `part="next"` (hub DELE, 8-12-2026): un recuadro con el próximo cierre
+// de inscripción y un botón a dates-and-fees (`href`). Una sola fecha, sin tabla ni precios, para no
+// canibalizar 「DELE 2027 日程・受験料」.
+//
+// Todo el contenido va en el HTML inicial. Los enlaces a la tienda abren en otra pestaña con nofollow, como
+// el resto de enlaces externos de los artículos. Única mejora con JavaScript: si pasa el cierre de `next`
+// sin que se vuelva a generar la web, el script muestra el siguiente (o quita la línea si no queda ninguno).
 import data from '../data/dele-japan.json';
 
 interface Props {
-  part: 'notice' | 'summary' | 'sessions' | 'fees' | 'venues';
+  part: 'notice' | 'summary' | 'sessions' | 'fees' | 'venues' | 'next';
+  /** Solo para `next`: URL de dates-and-fees. */
+  href?: string;
 }
-const { part } = Astro.props;
+const { part, href } = Astro.props;
 
 type Product = (typeof data.products)[number];
 const products: Product[] = data.products;
@@ -98,6 +105,23 @@ const fees = [...group([...products].sort((a, b) => Number(a.schools) - Number(b
     price: prices.length === 1 ? yen(prices[0]) : `${yen(prices[0])}〜${yen(prices[prices.length - 1])}`,
   };
 });
+
+// Guías por nivel (solo exámenes generales; los de escolares no tienen guía propia).
+const GUIDE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const guideUrl = (lv: string) => (GUIDE_LEVELS.includes(lv) ? `/language/learn-spanish/dele/${lv.toLowerCase()}/` : null);
+
+// Próximos cierres de inscripción de las convocatorias generales (para `next`), en hora de Japón.
+const todayJst = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+const deadlines = sessions
+  .filter((s) => s.general)
+  .map((s) => ({
+    to: s.ref.registrationTo,
+    // 「2027年2月10日（水）／4月2日の回」 (año del examen solo si no es el del cierre)
+    text: `${jaDate(s.ref.registrationTo)}／${jaDate(s.general!.written, parse(s.general!.written)[0] === parse(s.ref.registrationTo)[0]).replace(/（.）$/, '')}の回`,
+  }))
+  .sort((a, b) => a.to.localeCompare(b.to));
+const upcoming = deadlines.filter((d) => d.to >= todayJst);
+const nextYear = sessions.find((s) => s.general)?.general!.written.slice(0, 4);
 
 const checked = jaDate(data.checkedAt);
 // Tabla resumen: sin el año en las fechas si escrita y cierre caen todos en el mismo año.
@@ -211,7 +235,9 @@ const ext = { target: '_blank', rel: 'nofollow noopener noreferrer' };
       <tbody>
         {fees.map((f) => (
           <tr>
-            <th scope="row">{f.schools ? `中高生向け ${f.level}` : `DELE ${f.level}`}</th>
+            <th scope="row">
+              {f.schools ? `中高生向け ${f.level}` : guideUrl(f.level) ? <a href={guideUrl(f.level)}>DELE {f.level}</a> : `DELE ${f.level}`}
+            </th>
             <td>{f.price}</td>
           </tr>
         ))}
@@ -235,6 +261,32 @@ const ext = { target: '_blank', rel: 'nofollow noopener noreferrer' };
     </tbody>
   </table>
 )}
+
+{part === 'next' && (
+  <aside class="dele-next" aria-label="日本でのDELEの受験">
+    <p class="dele-next__eyebrow">日本で受験する</p>
+    {upcoming.length > 0 && (
+      <p class="dele-next__deadline" data-dele-next={JSON.stringify(upcoming)}>
+        <strong>次の申込締切</strong><span data-dele-next-text>{upcoming[0].text}</span>
+      </p>
+    )}
+    <p class="dele-next__desc">試験日・申込締切・受験料・会場と、レベル別の申込ページをまとめています。</p>
+    <a class="dele-next__cta" href={href}>DELE {nextYear}年日程・受験料を見る →</a>
+  </aside>
+)}
+
+<script>
+  // `part="next"`: si el cierre que se generó ya pasó (la web no se ha vuelto a generar), muestra el siguiente.
+  const el = document.querySelector<HTMLElement>('[data-dele-next]');
+  if (el) {
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+    const list: { to: string; text: string }[] = JSON.parse(el.dataset.deleNext ?? '[]');
+    const next = list.find((d) => d.to >= today);
+    const text = el.querySelector<HTMLElement>('[data-dele-next-text]');
+    if (!next) el.hidden = true;
+    else if (text && text.textContent !== next.text) text.textContent = next.text;
+  }
+</script>
 
 <style>
   .dele-notice {
@@ -268,6 +320,53 @@ const ext = { target: '_blank', rel: 'nofollow noopener noreferrer' };
     white-space: nowrap;
   }
   .dele-venues td[lang='en'] { font-size: 0.8rem; color: #5A6B80; word-break: break-word; }
+  .dele-fees th[scope='row'] a { color: #002147; text-decoration: underline; text-underline-offset: 2px; }
+
+  .dele-next {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 24px;
+    max-width: 780px;
+    margin: 0 0 3rem;
+    padding: 20px 22px;
+    border-radius: 12px;
+    background: #002147;
+    color: #fff;
+  }
+  .dele-next p { margin: 0; }
+  .dele-next__eyebrow {
+    grid-column: 1 / -1;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #F5C400;
+  }
+  .dele-next__deadline { font-size: 1.05rem; font-weight: 700; line-height: 1.6; }
+  .dele-next__deadline strong { margin-right: 0.6em; }
+  .dele-next__deadline span { display: inline-block; }
+  .dele-next__desc { font-size: 0.9rem; line-height: 1.7; color: rgba(255, 255, 255, 0.8); }
+  .dele-next__cta {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 8px;
+    background: #C8102E;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .dele-next__cta:hover, .dele-next__cta:focus-visible { background: #A00D24; }
+  @media (max-width: 640px) {
+    .dele-next { grid-template-columns: 1fr; }
+    .dele-next__cta { grid-column: auto; grid-row: auto; margin-top: 10px; white-space: normal; text-align: center; }
+  }
 
   .dele-sessions { display: grid; gap: 16px; margin: 0 0 2rem; }
   .dele-session {

@@ -32,6 +32,8 @@ const firstUnit = (await getAllUnits())[0];
 const LEVEL_TEST_URL = '/language/learn-spanish/level-test/';
 const CONJUGATION_URL = '/language/learn-spanish/verb-conjugation/';
 const DELE_URL = '/language/learn-spanish/dele/';
+// Enlace secundario del bloque 05 (8-12-2026): fechas y tasas DELE en Japón, con su palabra clave como texto.
+const DELE_DATES_URL = '/language/learn-spanish/dele/dates-and-fees/';
 
 const otherPillars = [
   { href: '/travel/', title: 'スペイン旅行', description: 'バルセロナ・マドリードから南部アンダルシア、離島まで、観光スポットとツアー情報を完全網羅' },
@@ -348,6 +350,7 @@ const languageFaq = [
       <div class="hub-block-head">
         <p class="hub-block-eyebrow"><span class="hub-block-num">05</span>DELE対策</p>
         <h2 id="dele-title">DELE（スペイン語検定）の準備</h2>
+        <p class="hub-block-lead">セルバンテス学院のスペイン語検定DELEについて、レベル別の対策と日本での受験情報をまとめています。</p>
       </div>
       <a href={DELE_URL} class="hub-feature">
         {deleImg && (
@@ -360,6 +363,7 @@ const languageFaq = [
           <span class="hub-feature-cta">DELEのページを見る →</span>
         </span>
       </a>
+      <p class="mt-4 text-sm text-navy">日本で受験するなら：<a href={DELE_DATES_URL} class="text-primary underline font-semibold">DELE 2027年日程・受験料</a></p>
     </div>
   </section>
 
