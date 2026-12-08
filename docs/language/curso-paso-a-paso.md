@@ -154,6 +154,8 @@ Search Console (del 3 de agosto al 1 de noviembre de 2026, por consulta y págin
 | dele b2 勉強時間, スペイン語 b2 勉強時間 | /b2/ (posición 7,2), /learn-spanish/, /b2/study-plan/, la guía de dificultad, /dele/b2/ | /b2/ (sección 到達までの時間) | La hoja de ruta enlaza con 「B2レベル（DELE B2）までの勉強時間」 (8 de diciembre de 2026) |
 | スペイン語 習得時間, 習得期間, 勉強時間, 話せるようになるまで | /learn-spanish/ (única en Search Console); las FAQ de las escuelas de Tokio y Osaka repetían la pregunta | /learn-spanish/ | Las FAQ de escuelas pasan a 「〇〇の教室に週2回通うと…」 y enlazan con 「スペイン語の習得時間」; 勉強法 enlaza con 「スペイン語の習得時間の目安」 (8 de diciembre de 2026) |
 | スペイン語 a1 | /a1/, /a1/study-plan/, /a1/vocabulary/ | /a1/ | Título del hub de nivel con 「A1 とは」 |
+| スペイン語 検定 レベルチェック (89 impr., 1 % de clics), dele レベルチェック, スペイン語 レベル, スペイン語 テスト, スペイン語 問題 | Solo el test de nivel | /level-test/ | 8 de diciembre de 2026: título 「スペイン語レベルチェック無料テスト（A1〜C2）｜DELE・検定の前に実力診断」 y sección 「DELEなどの検定を受ける前のレベルチェック」 |
+| スペイン語検定 レベル (69 impr. en el test, posición 10,5), スペイン語検定 過去問 無料 | El test, el hub DELE (posición 8) y dele-vs-seiken | Hub DELE y dele-vs-seiken; 過去問 → /dele-self-study/ | El test no lo pone en título ni H2: enlaza con 「DELEはどのレベルから受けるべきか」, 「DELEと西検のレベル対応表」 y 「DELEの過去問の入手先」 |
 | スペイン語 接続法 (88 impr.), subjuntivo スペイン語 | /b1/subjunctive/ en posición 11,8 | Unidad 25, misma URL | Reescribir como unidad |
 | ジップの法則 (140 impr., 0 clics) | /zipf-law-methodology/ | Es una búsqueda sobre la ley en general, no sobre español | Retitular hacia 「スペイン語 単語 頻度順」 y dejar de perseguir esa consulta |
 | 東京 スペイン語 学校, セルバンテス東京 レビュー | /tokyo-spanish-schools/ y /lessons-tokyo/tokyo-spanish-schools/ | /tokyo-spanish-schools/ | 301, ya en el prompt de la semana 1 |
