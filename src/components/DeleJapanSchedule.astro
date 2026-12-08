@@ -1,0 +1,327 @@
+---
+// DELE en Japón: datos públicos de la tienda online del Instituto Cervantes (tienda.cervantes.org),
+// extraídos con `npm run dele:tienda` en src/data/dele-japan.json. Solo se usa en
+// /language/learn-spanish/dele/dates-and-fees/ (una intención, una página: 日程・受験料・申込).
+//
+// Uso en el .mdx (los H2 van en el .mdx para que salgan en el índice):
+//   <DeleJapanSchedule part="notice" />    aviso: no somos una institución oficial + contacto del Cervantes de Tokio
+//   <DeleJapanSchedule part="summary" />   tabla resumen:回・筆記試験・申込締切・会場
+//   <DeleJapanSchedule part="sessions" />  una tarjeta por convocatoria con botones a cada ficha de compra
+//   <DeleJapanSchedule part="fees" />      受験料 por examen
+//   <DeleJapanSchedule part="venues" />    sedes, convocatorias y dirección tal como la da la tienda
+//
+// Todo el contenido va en el HTML inicial (sin JavaScript). Los enlaces a la tienda abren en otra pestaña
+// con nofollow, como el resto de enlaces externos de los artículos.
+import data from '../data/dele-japan.json';
+
+interface Props {
+  part: 'notice' | 'summary' | 'sessions' | 'fees' | 'venues';
+}
+const { part } = Astro.props;
+
+type Product = (typeof data.products)[number];
+const products: Product[] = data.products;
+
+const WEEK = ['日', '月', '火', '水', '木', '金', '土'];
+const parse = (iso: string) => iso.split('-').map(Number) as [number, number, number];
+/** 2027-05-22 → 2027年5月22日（土）; con `short`, sin el año. */
+const jaDate = (iso: string, short = false) => {
+  const [y, m, d] = parse(iso);
+  const wd = WEEK[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${short ? '' : `${y}年`}${m}月${d}日（${wd}）`;
+};
+/** Rango con el año solo cuando cambia: 2026年11月18日（水）〜2027年4月7日（水）. */
+const jaRange = (from: string, to: string) =>
+  `${jaDate(from)}〜${jaDate(to, parse(from)[0] === parse(to)[0])}`;
+const month = (iso: string) => `${parse(iso)[1]}月`;
+const yen = (n: number) => `${n.toLocaleString('ja-JP')}円`;
+
+// 「Tokio 東京」 → 「東京」. Orden fijo de sedes; una sede nueva va al final.
+const city = (p: Product) => p.region.split(' ').pop() ?? p.region;
+const CITY_ORDER = ['東京', '大阪', '京都', '名古屋', '別府', '仙台'];
+const cityRank = (c: string) => (CITY_ORDER.includes(c) ? CITY_ORDER.indexOf(c) : CITY_ORDER.length);
+const byCity = (a: string, b: string) => cityRank(a) - cityRank(b) || a.localeCompare(b);
+
+const level = (p: Product) => p.exam.replace('DELE ', '').replace(' para escolares', '');
+const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'A2/B1', 'B2/C1'];
+const byLevel = (a: Product, b: Product) => LEVEL_ORDER.indexOf(level(a)) - LEVEL_ORDER.indexOf(level(b));
+
+/** Agrupa por clave conservando el orden de aparición. */
+function group<T>(items: T[], key: (x: T) => string) {
+  const m = new Map<string, T[]>();
+  for (const x of items) m.set(key(x), [...(m.get(key(x)) ?? []), x]);
+  return m;
+}
+
+// Convocatorias: la general y, si la hay, la de escolares de la misma convocatoria (un día antes).
+const sessions = [...group(products, (p) => p.session).values()]
+  .map((items) => {
+    const general = items.filter((p) => !p.schools);
+    const schools = items.filter((p) => p.schools);
+    const ref = general[0] ?? schools[0];
+    const cities = (list: Product[]) =>
+      [...group(list, city).entries()].sort(([a], [b]) => byCity(a, b)).map(([c, ps]) => ({ city: c, items: ps.sort(byLevel) }));
+    return {
+      id: `dele-${ref.written.slice(0, 7)}`,
+      month: month(ref.written),
+      ref,
+      general: general.length ? { written: general[0].written, cities: cities(general) } : null,
+      schools: schools.length ? { ref: schools[0], cities: cities(schools) } : null,
+    };
+  })
+  .sort((a, b) => a.ref.written.localeCompare(b.ref.written));
+
+const sameSchedule = (a: Product, b: Product) =>
+  a.oralFrom === b.oralFrom && a.oralTo === b.oralTo && a.registrationFrom === b.registrationFrom && a.registrationTo === b.registrationTo;
+
+// Sedes: convocatorias generales en las que aparece cada una y dirección de la ficha.
+const venues = [...group(products, city).entries()]
+  .sort(([a], [b]) => byCity(a, b))
+  .map(([c, ps]) => ({
+    city: c,
+    months: [...new Set(ps.filter((p) => !p.schools).map((p) => month(p.written)))],
+    schools: ps.some((p) => p.schools),
+    levels: [...new Set(ps.filter((p) => !p.schools).sort(byLevel).map(level))],
+    // ¿Cambian los niveles de una convocatoria a otra en esta sede? (en Tokio, sí)
+    levelsVary: new Set([...group(ps.filter((p) => !p.schools), (p) => p.session).values()]
+      .map((x) => x.sort(byLevel).map(level).join())).size > 1,
+    address: (ps[0].venueAddress ?? '').normalize('NFC').replace(/,\s*Japan$/, '').replace(/\s+/g, ' '),
+  }));
+
+// Tasas: un precio por examen (si una sede tuviera otro, se muestra como rango).
+const fees = [...group([...products].sort((a, b) => Number(a.schools) - Number(b.schools) || byLevel(a, b)), (p) => p.exam).entries()].map(([exam, ps]) => {
+  const prices = [...new Set(ps.map((p) => p.price))].sort((a, b) => a - b);
+  return {
+    exam,
+    level: level(ps[0]),
+    schools: ps[0].schools,
+    price: prices.length === 1 ? yen(prices[0]) : `${yen(prices[0])}〜${yen(prices[prices.length - 1])}`,
+  };
+});
+
+const checked = jaDate(data.checkedAt);
+// Tabla resumen: sin el año en las fechas si escrita y cierre caen todos en el mismo año.
+const summaryYears = new Set(sessions.filter((s) => s.general).flatMap((s) => [s.general!.written, s.ref.registrationTo]).map((d) => d.slice(0, 4)));
+const oneYear = summaryYears.size === 1 ? [...summaryYears][0] : null;
+const ext = { target: '_blank', rel: 'nofollow noopener noreferrer' };
+---
+
+{part === 'notice' && (
+  <aside class="dele-notice" aria-label="このページについてのご注意">
+    <p class="dele-notice__title">このページについて（非公式の情報整理です）</p>
+    <p>
+      スペイン倶楽部（supein.club）は<strong>公的機関ではなく、セルバンテス学院（Instituto Cervantes）とも関係のない民間のウェブサイト</strong>です。
+      このページでは、スペイン語を学ぶ方が情報を見つけやすいように、セルバンテス学院の<a href={data.source} {...ext}>公式オンラインストア</a>で公開されているDELEの情報（{checked}時点）を整理して紹介しています。
+    </p>
+    <p>
+      申込と支払いは公式オンラインストアで行われます。内容が異なる場合は、公式オンラインストアの情報が優先されます。
+      DELEについてのお問い合わせは、<strong>東京セルバンテス文化センター</strong>（<a href={`mailto:${data.contact.email}`}>{data.contact.email}</a>）にご連絡ください。
+    </p>
+  </aside>
+)}
+
+{part === 'summary' && (
+  <>
+    <table class="dele-summary">
+      {oneYear && <caption>{oneYear}年の日程</caption>}
+      <thead>
+        <tr><th scope="col">回</th><th scope="col">筆記試験</th><th scope="col">申込締切</th><th scope="col">会場</th></tr>
+      </thead>
+      <tbody>
+        {sessions.filter((s) => s.general).map((s) => (
+          <tr>
+            <th scope="row"><a href={`#${s.id}`}>{s.month}</a></th>
+            <td>{jaDate(s.general!.written, !!oneYear)}</td>
+            <td>{jaDate(s.ref.registrationTo, !!oneYear)}</td>
+            <td>{s.general!.cities.map((c, i, all) => <span class="dele-nw">{c.city}{i < all.length - 1 && '・'}</span>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="dele-small">公式オンラインストアで確認：{checked}。申込の受付はすべての回で{jaDate(products.map((p) => p.registrationFrom).sort()[0])}から始まっています。</p>
+  </>
+)}
+
+{part === 'sessions' && (
+  <div class="dele-sessions">
+    {sessions.map((s) => (
+      <section class="dele-session" id={s.id} aria-labelledby={`${s.id}-h`}>
+        <h3 id={`${s.id}-h`} class="dele-session__title">
+          {s.month}の回<span>筆記試験 {jaDate(s.general?.written ?? s.ref.written)}</span>
+        </h3>
+        <dl class="dele-session__facts">
+          <div><dt>口頭試験（予定期間）</dt><dd>{jaRange(s.ref.oralFrom, s.ref.oralTo)}</dd></div>
+          <div><dt>申込期間</dt><dd>{jaRange(s.ref.registrationFrom, s.ref.registrationTo)}</dd></div>
+        </dl>
+        {s.general && (
+          <div class="dele-cities">
+            {s.general.cities.map((c) => (
+              <div class="dele-city">
+                <span class="dele-city__name">{c.city}</span>
+                <ul class="dele-levels">
+                  {c.items.map((p) => (
+                    <li>
+                      <a class="dele-level" href={p.url} {...ext}
+                        aria-label={`DELE ${level(p)}（${c.city}・${jaDate(p.written)}）の申込ページ（公式オンラインストア、新しいタブで開きます）`}>
+                        {level(p)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+        {s.schools && (
+          <>
+            <p class="dele-schools-title">
+              中高生向け（DELE para escolares）・筆記試験 {jaDate(s.schools.ref.written)}
+              {!sameSchedule(s.schools.ref, s.ref) && (
+                <span>（口頭試験 {jaRange(s.schools.ref.oralFrom, s.schools.ref.oralTo)}、申込締切 {jaDate(s.schools.ref.registrationTo)}）</span>
+              )}
+            </p>
+            <div class="dele-cities">
+              {s.schools.cities.map((c) => (
+                <div class="dele-city">
+                  <span class="dele-city__name">{c.city}</span>
+                  <ul class="dele-levels">
+                    {c.items.map((p) => (
+                      <li>
+                        <a class="dele-level" href={p.url} {...ext}
+                          aria-label={`中高生向けDELE ${level(p)}（${c.city}・${jaDate(p.written)}）の申込ページ（公式オンラインストア、新しいタブで開きます）`}>
+                          {level(p)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+    ))}
+  </div>
+)}
+
+{part === 'fees' && (
+  <>
+    <table class="dele-fees">
+      <thead><tr><th scope="col">試験</th><th scope="col">受験料</th></tr></thead>
+      <tbody>
+        {fees.map((f) => (
+          <tr>
+            <th scope="row">{f.schools ? `中高生向け ${f.level}` : `DELE ${f.level}`}</th>
+            <td>{f.price}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="dele-small">公式オンラインストアに表示されている金額（日本円）です（{checked}時点）。</p>
+  </>
+)}
+
+{part === 'venues' && (
+  <table class="dele-venues">
+    <thead><tr><th scope="col">会場</th><th scope="col">実施回とレベル</th><th scope="col">ストアに記載の所在地</th></tr></thead>
+    <tbody>
+      {venues.map((v) => (
+        <tr>
+          <th scope="row">{v.city}</th>
+          <td>{v.months.join('・')}（{v.levels.join('・')}{v.levelsVary && '、回によって異なります'}）{v.schools && <><br />中高生向けも実施</>}</td>
+          <td lang="en">{v.address}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}
+
+<style>
+  .dele-notice {
+    margin: 0 0 2rem;
+    padding: 18px 20px;
+    border: 1px solid #F3C9D0;
+    border-left: 4px solid #C8102E;
+    border-radius: 12px;
+    background: #FFF7F8;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  .dele-notice p { margin: 0 0 0.6rem; }
+  .dele-notice p:last-child { margin-bottom: 0; }
+  .dele-notice__title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    color: #C8102E;
+    font-size: 1rem;
+  }
+  .dele-notice a { color: #C8102E; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+
+  .dele-small { font-size: 0.85rem; color: #5A6B80; margin-top: -0.75rem; }
+  .dele-summary caption { caption-side: top; text-align: left; font-size: 0.85rem; color: #5A6B80; padding-bottom: 6px; }
+  .dele-summary td:nth-child(2), .dele-summary td:nth-child(3), .dele-nw { white-space: nowrap; }
+  .dele-nw { display: inline-block; }
+  .dele-summary th[scope='row'] a { color: #C8102E; font-weight: 700; text-decoration: none; }
+  .dele-summary th[scope='row'], .dele-fees th[scope='row'], .dele-venues th[scope='row'] {
+    background: transparent;
+    color: #002147;
+    white-space: nowrap;
+  }
+  .dele-venues td[lang='en'] { font-size: 0.8rem; color: #5A6B80; word-break: break-word; }
+
+  .dele-sessions { display: grid; gap: 16px; margin: 0 0 2rem; }
+  .dele-session {
+    padding: 16px 18px;
+    border: 1px solid #E3E6EA;
+    border-radius: 12px;
+    background: #fff;
+    scroll-margin-top: 80px;
+  }
+  .dele-session__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin: 0 0 10px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #002147;
+  }
+  .dele-session__title span { font-size: 0.9rem; font-weight: 500; color: #1A1A1A; }
+  .dele-session__facts { margin: 0 0 12px; }
+  .dele-session__facts div { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; padding: 4px 0; }
+  .dele-session__facts dt { font-size: 0.85rem; font-weight: 700; color: #5A6B80; }
+  .dele-session__facts dd { margin: 0; font-size: 0.9rem; }
+  .dele-cities { display: grid; gap: 8px; }
+  .dele-city { display: grid; grid-template-columns: 4em 1fr; align-items: center; gap: 8px; }
+  .dele-city__name { font-family: 'Noto Sans JP', sans-serif; font-weight: 700; color: #002147; font-size: 0.95rem; }
+  .dele-levels { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .dele-levels li { margin: 0; padding: 0; }
+  .dele-levels li::before { content: none; }
+  .dele-level {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.2em;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid #C8102E;
+    border-radius: 8px;
+    color: #C8102E;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    background: #fff;
+  }
+  .dele-level:hover, .dele-level:focus-visible { background: #C8102E; color: #fff; }
+  .dele-schools-title { margin: 14px 0 8px; font-size: 0.9rem; font-weight: 700; color: #002147; }
+  .dele-schools-title span { font-weight: 400; color: #1A1A1A; }
+  @media (max-width: 480px) {
+    .dele-summary { font-size: 0.8rem; }
+    .dele-summary th, .dele-summary td { padding: 0.45rem 0.4rem; }
+    .dele-session__facts div { grid-template-columns: 1fr; gap: 0; }
+    .dele-city { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
