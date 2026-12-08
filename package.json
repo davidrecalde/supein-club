@@ -20,7 +20,8 @@
     "redirects:check": "node scripts/check-redirects.mjs",
     "csp:check": "node src/integrations/csp-check.mjs",
     "review:due": "node scripts/check-review-dates.mjs",
-    "press-kit": "node scripts/press-kit/build.mjs"
+    "press-kit": "node scripts/press-kit/build.mjs",
+    "dele:tienda": "node scripts/dele/tienda.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
