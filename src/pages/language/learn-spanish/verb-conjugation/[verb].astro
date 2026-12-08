@@ -70,7 +70,7 @@ const learningResource = {
   learningResourceType: '活用表',
   isAccessibleForFree: true,
 };
-const extraGraph = [learningResource, buildQuizNode(canonical, title, data.quiz)];
+const extraGraph = [learningResource, buildQuizNode(canonical, title, data.quiz, { name: `${verb} の活用クイズ` })];
 const sources = [
   { label: 'Real Academia Española『Diccionario de la lengua española』（活用表）', url: `https://dle.rae.es/${verb}` },
   { label: 'Real Academia Española『Diccionario del estudiante』動詞の活用モデル', url: 'https://www.rae.es/diccionario-estudiante/docs/conjugaciones-verbales.pdf' },

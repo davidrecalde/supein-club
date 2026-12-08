@@ -1152,6 +1152,7 @@ Verificado tras el cambio: cada página del sitio ahora emite un único
   igualando los datos que antes solo tenía la versión duplicada de
   AuthorBox — y un `@id` estable (`{authorUrl}#person`), referenciado
   desde `Article.author` en vez de duplicar el objeto completo cada vez.
+- **Nodo Quiz («Ejercicios para practicar», 2026-12-09):** `buildQuizNode()` en `src/utils/schema.ts` (artículos con `quiz`, unidades y páginas de verbo) lleva solo lo que se ve: `name` (título visible del cuestionario: 「理解度チェック」, 「ミニテスト」 o 「<verbo> の活用クイズ」), `position` y `name` de cada pregunta, `learningResourceType: 'Practice problem'`, `encodingFormat`, las opciones incorrectas en `suggestedAnswer` y la correcta en `acceptedAnswer` (con `position` = orden en pantalla) y la explicación que QuizCard muestra al responder como `answerExplanation`. Las unidades añaden `educationalLevel` y `educationalAlignment` (MCER) con su nivel visible. Sin `typicalAgeRange`, `assesses` ni `comment` (la página no los muestra): Search Console seguirá avisando de esos campos opcionales, sin efecto en la indexación.
 - **Nodo Person del autor único (2026-11-10):** `buildAuthorPerson()` en
   `src/utils/schema.ts` construye el mismo Person (nombre, `alternateName`,
   imagen, `jobTitle`, bio como `description`, `knowsAbout`, `sameAs`,

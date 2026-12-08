@@ -51,21 +51,58 @@ interface QuizItem {
   question: string;
   options: string[];
   correctIndex: number;
+  explanation?: string;
 }
 
-/** Nodo schema.org Quiz para el @graph de SEO.astro (artículos y unidades del curso). */
-export function buildQuizNode(canonical: string, title: string, items: QuizItem[]): Record<string, unknown> {
+interface QuizOptions {
+  /** Título visible del cuestionario (el de QuizCard: 「理解度チェック」, 「ミニテスト」…). */
+  name: string;
+  /** Nivel MCER visible en la página (solo unidades del curso: "A1"…"C2"). */
+  level?: string;
+}
+
+/**
+ * Nodo schema.org Quiz (datos estructurados «Ejercicios para practicar» de Google) para artículos, unidades
+ * y páginas de verbo. Solo lleva lo que se ve en la página (9-12-2026): título del cuestionario, preguntas,
+ * opciones en su orden, respuesta correcta y la explicación que QuizCard muestra al responder. No lleva
+ * edad del público (typicalAgeRange), competencias (assesses) ni pistas (comment), porque la página no las
+ * muestra: Search Console seguirá avisando de esos campos opcionales, sin efecto en la indexación.
+ * El nivel (educationalLevel/educationalAlignment) solo en las unidades, que muestran su nivel.
+ */
+export function buildQuizNode(canonical: string, title: string, items: QuizItem[], opts: QuizOptions): Record<string, unknown> {
+  const answer = (text: string, position: number) => ({ '@type': 'Answer', position, encodingFormat: 'text/html', text });
   return {
     '@type': 'Quiz',
     '@id': `${canonical}#quiz`,
+    name: opts.name,
     about: { '@type': 'Thing', name: title },
+    inLanguage: 'ja',
+    ...(opts.level && {
+      educationalLevel: opts.level,
+      educationalAlignment: {
+        '@type': 'AlignmentObject',
+        alignmentType: 'educationalLevel',
+        educationalFramework: 'Common European Framework of Reference for Languages (CEFR)',
+        targetName: opts.level,
+      },
+    }),
     hasPart: items.map((q, i) => ({
       '@type': 'Question',
       '@id': `${canonical}#quiz-${i + 1}`,
+      position: i + 1,
+      name: q.question,
       eduQuestionType: 'Multiple choice',
+      learningResourceType: 'Practice problem',
+      encodingFormat: 'text/html',
       text: q.question,
-      suggestedAnswer: q.options.map((opt) => ({ '@type': 'Answer', text: opt })),
-      acceptedAnswer: { '@type': 'Answer', text: q.options[q.correctIndex] },
+      // Opciones incorrectas en suggestedAnswer y la correcta en acceptedAnswer; `position` = orden en pantalla.
+      suggestedAnswer: q.options.flatMap((opt, j) => (j === q.correctIndex ? [] : [answer(opt, j)])),
+      acceptedAnswer: {
+        ...answer(q.options[q.correctIndex], q.correctIndex),
+        ...(q.explanation && {
+          answerExplanation: { '@type': 'Comment', encodingFormat: 'text/html', text: q.explanation },
+        }),
+      },
     })),
   };
 }
