@@ -156,7 +156,7 @@ Search Console (del 3 de agosto al 1 de noviembre de 2026, por consulta y págin
 | スペイン語 a1 | /a1/, /a1/study-plan/, /a1/vocabulary/ | /a1/ | Título del hub de nivel con 「A1 とは」 |
 | スペイン語 検定 レベルチェック (89 impr., 1 % de clics), dele レベルチェック, スペイン語 レベル, スペイン語 テスト, スペイン語 問題 | Solo el test de nivel | /level-test/ | 8 de diciembre de 2026: título 「スペイン語レベルチェック無料テスト（A1〜C2）｜DELE・検定の前に実力診断」 y sección 「DELEなどの検定を受ける前のレベルチェック」 |
 | スペイン語検定 レベル (69 impr. en el test, posición 10,5), スペイン語検定 過去問 無料 | El test, el hub DELE (posición 8) y dele-vs-seiken | Hub DELE y dele-vs-seiken; 過去問 → /dele-self-study/ | El test no lo pone en título ni H2: enlaza con 「DELEはどのレベルから受けるべきか」, 「DELEと西検のレベル対応表」 y 「DELEの過去問の入手先」 |
-| dele 2027 (97 impr.), dele 2027 日程 (82), dele 試験 日 2027 (63), dele 日程 (55, 0 clics), dele 受験料, dele 申し込み, dele 結果 いつ, 東京会場 | Solo dates-and-fees; el hub DELE, dele-vs-seiken y las guías /dele/\<nivel>/ enlazan con ella | /dele/dates-and-fees/ | 8 de diciembre de 2026: fechas, tasas, sedes y botones a cada ficha de compra, solo con datos de la tienda online del Instituto Cervantes (`npm run dele:tienda`); título 「DELE 2027年日程・受験料｜日本の試験日、申込締切と申込ページ」. Las guías por nivel solo enlazan, sin fechas ni precios |
+| dele 2027 (97 impr.), dele 2027 日程 (82), dele 試験 日 2027 (63), dele 日程 (55, 0 clics), dele 受験料, dele 申し込み, dele 結果 いつ, 東京会場 | Solo dates-and-fees; /language/, el hub DELE (recuadro con el próximo cierre, 8-12-2026), dele-vs-seiken, las guías de dificultad, estudio por libre y oral, y las guías /dele/\<nivel>/ enlazan con ella, siempre con 「DELE 2027年日程・受験料」 y sin repetir fechas ni precios (el hub DELE muestra solo el próximo cierre) | /dele/dates-and-fees/ | 8 de diciembre de 2026: fechas, tasas, sedes y botones a cada ficha de compra, solo con datos de la tienda online del Instituto Cervantes (`npm run dele:tienda`); título 「DELE 2027年日程・受験料｜日本の試験日、申込締切と申込ページ」. Las guías por nivel solo enlazan, sin fechas ni precios |
 | スペイン語 接続法 (88 impr.), subjuntivo スペイン語 | /b1/subjunctive/ en posición 11,8 | Unidad 25, misma URL | Reescribir como unidad |
 | ジップの法則 (140 impr., 0 clics) | /zipf-law-methodology/ | Es una búsqueda sobre la ley en general, no sobre español | Retitular hacia 「スペイン語 単語 頻度順」 y dejar de perseguir esa consulta |
 | 東京 スペイン語 学校, セルバンテス東京 レビュー | /tokyo-spanish-schools/ y /lessons-tokyo/tokyo-spanish-schools/ | /tokyo-spanish-schools/ | 301, ya en el prompt de la semana 1 |
@@ -201,7 +201,7 @@ El curso tiene cuatro capas y cada enlace sube, baja o cruza entre ellas con una
 
 | Desde | Hacia | Regla |
 | --- | --- | --- |
-| Hub /language/ | Los seis niveles, la página central de conjugación, el hub DELE, el test de nivel | Solo esas diez salidas en la parte alta; el resto va al pie |
+| Hub /language/ | Los seis niveles, la página central de conjugación, el hub DELE, el test de nivel | Solo esas diez salidas en la parte alta; el resto va al pie. El bloque 05 (DELE, al final) lleva además un enlace secundario a dates-and-fees (8-12-2026) |
 | Página de nivel /\<nivel>/ | Sus unidades en orden, el resumen de gramática, vocabulario, pronunciación, plan y /dele/\<nivel>/ | Lista completa con estado 完了 |
 | Resumen de gramática del nivel | Cada unidad del nivel | Un párrafo por unidad y el enlace; sin explicar |
 | Unidad | Anterior y siguiente, su nivel, 1-2 páginas de verbo, la lista de vocabulario del nivel, 3 関連ユニット, una sección cultural | El texto del enlace es la palabra clave japonesa de la página destino |

@@ -19,6 +19,7 @@ import ArticleDisclaimer from '../../../../components/ArticleDisclaimer.astro';
 import AuthorBox from '../../../../components/AuthorBox.astro';
 import FAQSection from '../../../../components/FAQSection.astro';
 import Sources from '../../../../components/Sources.astro';
+import DeleJapanSchedule from '../../../../components/DeleJapanSchedule.astro';
 import { getArticleUrl } from '../../../../utils/articles';
 import { discoverImage, schemaImages } from '../../../../utils/images';
 
@@ -180,7 +181,10 @@ const ext = { target: '_blank', rel: 'nofollow noopener noreferrer' };
     <p class="text-muted text-base leading-relaxed mb-3 border-l-2 border-primary pl-5 max-w-[780px]">
       DELE（デレ）は、セルバンテス学院が発行するスペイン語の公式検定です。A1〜C2の6つのレベルがあり、一度合格すれば無期限に有効です。このページでは、レベル別の試験対策、難易度と試験の選び方、勉強法と面接対策、日本での日程と費用をまとめています。
     </p>
-    <p class="text-xs text-muted pl-5 mb-12">更新日：<time datetime={UPDATED.toISOString().slice(0, 10)}>{updatedLabel}</time></p>
+    <p class="text-xs text-muted pl-5 mb-8">更新日：<time datetime={UPDATED.toISOString().slice(0, 10)}>{updatedLabel}</time></p>
+
+    {/* Recuadro a dates-and-fees (8-12-2026): solo el próximo cierre, sin tabla ni precios (anticanibalización). */}
+    <DeleJapanSchedule part="next" href={url('dele/dates-and-fees')} />
 
     <h2 id="categories" class="font-sans font-bold text-xl text-navy mb-5">カテゴリ</h2>
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-12">
