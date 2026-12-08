@@ -149,6 +149,8 @@ Search Console (del 3 de agosto al 1 de noviembre de 2026, por consulta y págin
 | dele 難易度, 合格率 | La guía de dificultad (posición 2,8) y /dele/c1/ | /dele-difficulty-guide/ | Las páginas /dele/\<nivel>/ dejan de tratar la dificultad y enlazan a la guía |
 | dele 過去問 | /dele-self-study/, /dele/a1/, /dele/a2/ | /dele-self-study/ para el acceso a modelos; la unidad de cierre de cada nivel para 「模擬試験」 | Títulos distintos: 過去問の入手先 frente a 模擬試験 |
 | dele a1 勉強時間 | /a1/study-plan/ (29 impr.), /a1/, /dele/a1/, /learn-spanish/ | /a1/study-plan/ | Enlaces internos con ese texto |
+| dele b2 勉強時間, スペイン語 b2 勉強時間 | /b2/ (posición 7,2), /learn-spanish/, /b2/study-plan/, la guía de dificultad, /dele/b2/ | /b2/ (sección 到達までの時間) | La hoja de ruta enlaza con 「B2レベル（DELE B2）までの勉強時間」 (8 de diciembre de 2026) |
+| スペイン語 習得時間, 習得期間, 勉強時間, 話せるようになるまで | /learn-spanish/ (única en Search Console); las FAQ de las escuelas de Tokio y Osaka repetían la pregunta | /learn-spanish/ | Las FAQ de escuelas pasan a 「〇〇の教室に週2回通うと…」 y enlazan con 「スペイン語の習得時間」; 勉強法 enlaza con 「スペイン語の習得時間の目安」 (8 de diciembre de 2026) |
 | スペイン語 a1 | /a1/, /a1/study-plan/, /a1/vocabulary/ | /a1/ | Título del hub de nivel con 「A1 とは」 |
 | スペイン語 接続法 (88 impr.), subjuntivo スペイン語 | /b1/subjunctive/ en posición 11,8 | Unidad 25, misma URL | Reescribir como unidad |
 | ジップの法則 (140 impr., 0 clics) | /zipf-law-methodology/ | Es una búsqueda sobre la ley en general, no sobre español | Retitular hacia 「スペイン語 単語 頻度順」 y dejar de perseguir esa consulta |
@@ -172,8 +174,8 @@ Search Console (del 3 de agosto al 1 de noviembre de 2026, por consulta y págin
 | Hub | URL | Búsquedas objetivo | No debe atacar (de quién es) |
 | --- | --- | --- | --- |
 | スペイン語を学ぶ | /language/ | スペイン語 学習サイト, スペイン語 無料, スペイン語 入門 サイト | 勉強法・独学 (hub 勉強法), ロードマップ・習得時間 (hoja de ruta), DELE (hub DELE), 教室 (hub de escuelas), 活用 (conjugador) |
-| Hoja de ruta | /language/learn-spanish/ | スペイン語学習 ロードマップ, 習得時間, A1〜C2 | 勉強法, DELEと西検 (hub DELE y dele-vs-seiken) |
-| 勉強法 | /language/learn-spanish/study-methods/ | スペイン語 勉強法, スペイン語 独学, 独学 始め方, 勉強時間 | 難しい？ (spanish-vs-japanese), 教室の探し方 (hub de escuelas) |
+| Hoja de ruta | /language/learn-spanish/ | スペイン語学習 ロードマップ, 習得時間・習得期間・勉強時間 (horas totales hasta un nivel), 話せるようになるまで, CEFR, A1〜C2, スペイン語検定 cefr, 何から始める, 全くわからない | 勉強法・独学の始め方 (hub 勉強法), DELEと西検 (dele-vs-seiken), 難易度 (spanish-vs-japanese), スペイン語 レベル・レベルチェック (level-test), スペイン語コース・学習サイト (/language/) |
+| 勉強法 | /language/learn-spanish/study-methods/ | スペイン語 勉強法, スペイン語 独学, 独学 始め方 | 難しい？ (spanish-vs-japanese), 教室の探し方 (hub de escuelas), 習得時間・勉強時間・何から始める (hoja de ruta, decisión de David del 8 de diciembre de 2026: 勉強法 no hablaba de horas y no recibía impresiones por ellas) |
 | DELE | /language/learn-spanish/dele/ | DELE, DELEとは, DELE スペイン語, DELE 対策, 合格基準 | 難易度 (dele-difficulty-guide), 日程・費用 (dates-and-fees), 過去問 (dele-self-study), DELE Xレベル (guías por nivel) |
 | スペイン語学校 | /language/spanish-schools/ | スペイン語学校, スペイン語 教室 選び方, 日本とスペイン どちらで習う | ランキング・都市 (spanish-schools-in-japan y ciudades), スペインの語学学校 (/living/language-school/) |
 | 動詞の活用 | /language/learn-spanish/verb-conjugation/ | 動詞の活用, 活用 一覧, 覚え方 | Cada tiempo verbal (unidades), «<verbo> 活用» (páginas de verbo) |

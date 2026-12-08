@@ -61,7 +61,8 @@ const methods = [
 ];
 
 // FAQ (16-11-2026): solo intenciones de 勉強法・独学. 「難しい？」 es de spanish-vs-japanese y la hoja de ruta;
-// 「教室の探し方」, del hub de escuelas; 「何から（コースで）」, de /language/.
+// 「教室の探し方」, del hub de escuelas; 「何から始める」 y las horas totales (習得時間・勉強時間), de la hoja de ruta
+// (/language/learn-spanish/, decisión de David del 8 de diciembre de 2026).
 const studyFaq = [
   {
     question: 'スペイン語は独学でも身につきますか？',
@@ -229,7 +230,7 @@ const updatedLabel = new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 
         </li>
         <li>
           <strong>続けられるペースを決める。</strong>
-          毎日20分ほどを目安に、週に何ユニット進めるかを<a href={WELCOME_URL}>学習設定</a>で選べます。スペインと中南米の言い方の違いを表示するかどうかも、ここで決められます。
+          毎日20分ほどを目安に、週に何ユニット進めるかを<a href={WELCOME_URL}>学習設定</a>で選べます。目標のレベルまでにかかる時間は<a href={COURSE_URL}>スペイン語の習得時間の目安</a>で確認できます。スペインと中南米の言い方の違いを表示するかどうかも、ここで決められます。
         </li>
         <li>
           <strong>ミニテストで確かめて、復習する。</strong>
