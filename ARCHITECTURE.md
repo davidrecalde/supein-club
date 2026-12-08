@@ -180,7 +180,7 @@ Desde el 2026-09-15, toda creación de artículo de food pregunta explícitament
 | URL real | Estado | Keyword principal | Volumen (bucket) | Fuente del volumen |
 |---|---|---|---|---|
 | `/language/` | publicado (hub) | スペイン語 | 5k | xlsx (HOME) |
-| `/language/learn-spanish/` | publicado (artículo, insignia) | スペイン語 勉強 | 5k (nodo Nivel2 `/learn-spanish/`: 25k) | xlsx + docx (única coincidencia exacta de ruta plan↔real entre las 3 fuentes) |
+| `/language/learn-spanish/` | publicado (artículo, insignia) | スペイン語学習 ロードマップ; 習得時間・勉強時間・何から始める (desde el 8 de diciembre de 2026; antes スペイン語 勉強, que es del hub 勉強法 y de /language/; reparto en `docs/language/curso-paso-a-paso.md`, «Mapa de palabras clave») | 5k (nodo Nivel2 `/learn-spanish/`: 25k) | xlsx + docx (única coincidencia exacta de ruta plan↔real entre las 3 fuentes) |
 | `/language/learn-spanish/{A1–C2, DELE, guías}/` (52 páginas) | publicado (artículos) | — | **N/D — construido desde PCIC, no desde keyword research** | — |
 | `/language/learn-spanish/dele-vs-seiken/` | publicado (artículo) | DELE 西検 違い / どちら | N/D | N/D — ver nota DELE abajo |
 | `/language/learn-spanish/dele-oral-interview-guide/` | publicado (artículo) | DELE面接 / 口頭試験対策 | N/D | N/D — ver nota DELE abajo |
