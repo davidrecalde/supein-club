@@ -144,6 +144,8 @@ Search Console (del 3 de agosto al 1 de noviembre de 2026, por consulta y págin
 | 活用 一覧, 動詞の活用, 覚え方 | /learn-spanish/verb-conjugation/ y /spanish-grammar/verb-conjugation/ (esta segunda llega a posición 5,2) | /learn-spanish/verb-conjugation/ | 301 de la duplicada, ya en el prompt de la semana 1 |
 | estar 点過去 (49 impr.), hablar 点過去, tener 点過去, ir 点過去 | La tabla general, en posición 9-10 | Página del verbo | Crear las 50 páginas de verbo |
 | 点過去 活用, 過去形 | La tabla general | Unidad 14; la página central de conjugación la enlaza | Unidad nueva |
+| 過去形, 過去形 活用 (≈270 impr. en 3 meses, todas en el conjugador), 現在形 活用 (101 impr.) | El conjugador (posición 5-8); la unidad 14 no salía por 「過去形」 | Unidades 14 y 4 | 8 de diciembre de 2026: la unidad 14 se titula 「スペイン語の過去形・点過去…」; el conjugador quita 「（過去形）」 de sus H3 y enlaza con 「スペイン語の過去形（点過去）の活用」 y 「スペイン語の現在形の活用」; su FAQ de 点過去 pasa a ser la del buscador |
+| \<verbo> 点過去, \<verbo> 活用 (estar 点過去 64 impr., ir 活用 ≈110…) | El conjugador, porque 46 de las 53 páginas de verbo no están indexadas (ir: «Google no reconoce esta URL»; hablar: «descubierta, sin indexar») | Página del verbo | 8 de diciembre de 2026: título de las páginas de verbo con 「点過去・線過去など全時制」; el conjugador enlaza con 「\<verbo> の点過去」 y 「\<verbo> の活用」; envío a Bing y solicitud de indexación en GSC |
 | dele b1 (58 impr.) | /dele/b1/, /dele-b1-tips/ (posición 1 con 9 impr.), /dele-vs-seiken/ | /dele/b1/ | Fusionar dele-b1-tips en /dele/b1/ con 301 |
 | dele b2 レベル, dele c1 レベル | /dele/\<nivel>/, /\<nivel>/, la guía de dificultad | /dele/\<nivel>/ para 「DELE X レベル」; /\<nivel>/ para 「スペイン語 X レベル」 | Quitar «DELE» del título de las páginas de nivel |
 | dele 難易度, 合格率 | La guía de dificultad (posición 2,8) y /dele/c1/ | /dele-difficulty-guide/ | Las páginas /dele/\<nivel>/ dejan de tratar la dificultad y enlazan a la guía |
@@ -178,7 +180,7 @@ Search Console (del 3 de agosto al 1 de noviembre de 2026, por consulta y págin
 | 勉強法 | /language/learn-spanish/study-methods/ | スペイン語 勉強法, スペイン語 独学, 独学 始め方 | 難しい？ (spanish-vs-japanese), 教室の探し方 (hub de escuelas), 習得時間・勉強時間・何から始める (hoja de ruta, decisión de David del 8 de diciembre de 2026: 勉強法 no hablaba de horas y no recibía impresiones por ellas) |
 | DELE | /language/learn-spanish/dele/ | DELE, DELEとは, DELE スペイン語, DELE 対策, 合格基準 | 難易度 (dele-difficulty-guide), 日程・費用 (dates-and-fees), 過去問 (dele-self-study), DELE Xレベル (guías por nivel) |
 | スペイン語学校 | /language/spanish-schools/ | スペイン語学校, スペイン語 教室 選び方, 日本とスペイン どちらで習う | ランキング・都市 (spanish-schools-in-japan y ciudades), スペインの語学学校 (/living/language-school/) |
-| 動詞の活用 | /language/learn-spanish/verb-conjugation/ | 動詞の活用, 活用 一覧, 覚え方 | Cada tiempo verbal (unidades), «<verbo> 活用» (páginas de verbo) |
+| 動詞の活用 | /language/learn-spanish/verb-conjugation/ | 動詞の活用, 活用 一覧, 覚え方, 活用表, 動詞 一覧, 基本動詞, 規則動詞 活用, 時制 一覧 | Cada tiempo verbal: 現在形・過去形・点過去・線過去 (unidades), «<verbo> 活用» y «<verbo> 点過去» (páginas de verbo), 近接未来形 (unidad 11), 文法 一覧 (resúmenes de gramática) |
 
 Las FAQ de los hubs no repiten preguntas de otros hubs ni de sus artículos hijos (comprobado sobre `dist`: solo coinciden las preguntas de las páginas de escuelas por ciudad, con respuestas propias de cada ciudad).
 Sin riesgo: hubs de nivel frente a la hoja de ruta, planes de estudio, vocabulario por nivel, recursos, escuelas y páginas de verbo.

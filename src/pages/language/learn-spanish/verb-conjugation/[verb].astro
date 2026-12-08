@@ -29,8 +29,8 @@ const content = VERB_CONTENT[verb];
 const rank = RANK_BY_VERB.get(verb);
 const siteUrl = 'https://supein.club';
 const canonical = `${siteUrl}${verbUrl(verb)}`;
-const title = `${verb} の活用｜スペイン語動詞活用表（全時制）`;
-const description = `スペイン語の動詞 ${verb}（${rank?.meaning ?? ''}）の活用表。直説法・接続法・命令形の全時制を、不規則な形を強調して一覧にしました。例文、日本人がよく間違えるポイント、確認クイズ付き。`;
+const title = `${verb} の活用｜点過去・線過去など全時制のスペイン語動詞活用表`;
+const description = `スペイン語の動詞 ${verb}（${rank?.meaning ?? ''}）の活用表。現在形・点過去・線過去・未来形から接続法・命令形まで全時制を、不規則な形を強調して一覧にしました。例文、日本人がよく間違えるポイント、確認クイズ付き。`;
 const updated = new Date(content.updated);
 const breadcrumbs = [
   { name: 'ホーム', url: '/' },
@@ -89,7 +89,7 @@ const headings = [
 const fmt = (d: Date) => d.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 <BaseLayout title={title}>
-  <SEO slot="seo" title={title} description={description} canonical={canonical} type="article" breadcrumbs={breadcrumbs} keywords={[verb, `${verb} 活用`, 'スペイン語 活用']} authorName={author.data.name} authorUrl={authorUrl} extraGraph={extraGraph} />
+  <SEO slot="seo" title={title} description={description} canonical={canonical} type="article" breadcrumbs={breadcrumbs} keywords={[verb, `${verb} 活用`, `${verb} 点過去`, 'スペイン語 活用']} authorName={author.data.name} authorUrl={authorUrl} extraGraph={extraGraph} />
 
   <CoursePageHeader breadcrumbs={breadcrumbs}>
     <h1 class="course-page-title"><span lang="es">{verb}</span> の活用</h1>
