@@ -88,7 +88,7 @@ const learningResource = {
   isAccessibleForFree: true,
   position: d.unit,
 };
-const extraGraph = [learningResource, ...(d.quiz.length > 0 ? [buildQuizNode(canonical, d.title, d.quiz)] : [])];
+const extraGraph = [learningResource, ...(d.quiz.length > 0 ? [buildQuizNode(canonical, d.title, d.quiz, { name: 'ミニテスト', level: d.level })] : [])];
 
 const sources = [
   { label: 'Instituto Cervantes『Plan curricular del Instituto Cervantes（PCIC）』', url: 'https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/indice.htm' },
