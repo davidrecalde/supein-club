@@ -1547,3 +1547,13 @@ Panel de audiencia semanal (web y redes) para enseñar a clientes de NODA, con e
   - Clases: `.guia` (cómo leer el panel, arriba), `.kpi-nota` (cifras del resumen) y `.explica` (paneles, con el icono «i»).
   - Lenguaje llano, sin siglas sin explicar. Al añadir un gráfico o una cifra, añadir también su nota.
 - **Actualizar:** cada lunes, con las métricas de la semana. Se ejecuta el script, se traducen los textos japoneses nuevos, se actualiza `redes.json` y se abre un PR.
+
+## Página `/sponsors/` y press kit (2026-12-08)
+
+- **Una sola página** para publicidad, colaboraciones y prensa, tomando como referencia la de Japonismo: quiénes somos, equipo (solo David), cifras, press kit, formatos de colaboración, línea editorial y PR, colaboraciones y contacto. Sin sección de apariciones en medios por ahora (decisión de David).
+- **Redirecciones 301:** `/about/sponsorship/` («準備中») y `/newsroom/press-kit/` → `/sponsors/`. La newsroom mantiene su sección «プレスキット» con las descargas y un enlace a `/sponsors/`.
+- **Cifras:** `src/data/press-kit.json`, la única fuente para la página, la newsroom y los PDF. Solo datos medibles, con fuente y fecha: GA4 y Search Console a mes vencido; Instagram y Facebook en Metricool (seguidores, país y edad). X, LINE y la newsletter salen como canales, sin número.
+- **Press kit:** `npm run press-kit` genera `public/press-kit/supein-club-press-kit-{ja,es,en}.pdf` (A4, 5 páginas) y `supein-club-logos.zip`. Textos en `scripts/press-kit/texts.mjs`, maquetación en `scripts/press-kit/build.mjs`, imágenes en `scripts/press-kit/assets/` y logotipos en `scripts/press-kit/logos/`. Necesita Chrome, Playwright (global vale) y conexión para las fuentes de Google; `-- --png` deja una vista previa por página en `scripts/press-kit/preview/` (ignorada por git).
+- **Al actualizar las cifras:** editar el JSON, ejecutar `npm run press-kit` y subir los PDF en el mismo PR.
+- **Logotipo:** solo existe en PNG de alta resolución (color para fondos oscuros y blanco). No hay versión vectorial ni para fondo claro.
+- **Línea editorial:** el contenido patrocinado se marca como 「PR」 (ステマ規制) y lleva `rel="sponsored"`; los rankings CRE y las guías de recomendación no se venden.

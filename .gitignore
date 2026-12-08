@@ -44,3 +44,6 @@ src/data/diccionario_frecuencias_corpes_alfa.tsv
 
 # Audio sin comprimir del curso (WAV de Gemini TTS); se publica ya convertido en public/audio/
 audio-src/
+
+# Vistas previas del press kit (npm run press-kit -- --png)
+scripts/press-kit/preview/

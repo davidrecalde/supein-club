@@ -1,0 +1,43 @@
+{
+  "_note": "Cifras de /sponsors/ y del press kit (npm run press-kit). Solo datos medibles, con fuente y fecha. Actualizar a mes vencido y regenerar los PDF.",
+  "updated": "2026-12-08",
+  "founded": 2018,
+  "web": {
+    "period": "2026-11",
+    "users": 4300,
+    "sessions": 5378,
+    "pageViews": 8402,
+    "japanShare": 84,
+    "mobileShare": 62,
+    "gscClicks": 2613,
+    "gscImpressions": 249373,
+    "gscClicksBaseline": 38,
+    "gscBaselinePeriod": "2026-06"
+  },
+  "social": {
+    "date": "2026-12-07",
+    "instagram": 9490,
+    "facebook": 3298,
+    "igJapanShare": 87,
+    "igSpainShare": 6,
+    "igAge35to64Share": 70
+  },
+  "content": {
+    "pages": 560,
+    "provinces": 52,
+    "creRankings": 156,
+    "courseUnits": 62,
+    "verbs": 53
+  },
+  "collaborations": [
+    { "id": "fiesta", "url": "/newsroom/2026-11-06-fiesta-de-espana-2026-yoyogi/" },
+    { "id": "paella", "url": "/newsroom/2026-06-05-paella-tapas-festival-hibiya/" },
+    { "id": "cervantes", "url": "/newsroom/2020-10-10-instituto-cervantes-tokio-webinar/" }
+  ],
+  "files": {
+    "ja": "/press-kit/supein-club-press-kit-ja.pdf",
+    "es": "/press-kit/supein-club-press-kit-es.pdf",
+    "en": "/press-kit/supein-club-press-kit-en.pdf",
+    "logos": "/press-kit/supein-club-logos.zip"
+  }
+}

@@ -3,11 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SEO from '../../components/SEO.astro';
 import { getCollection } from 'astro:content';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import kit from '../../data/press-kit.json';
 
 const releases = await getCollection('press-releases', e => !e.data.draft);
 releases.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
 const canonical = 'https://supein.club/newsroom/';
+const pressKitFiles = [
+  { href: kit.files.ja, label: '日本語', hint: 'PDF' },
+  { href: kit.files.es, label: 'Español', hint: 'PDF' },
+  { href: kit.files.en, label: 'English', hint: 'PDF' },
+  { href: kit.files.logos, label: 'ロゴデータ', hint: 'ZIP（PNG）' },
+];
 
 const breadcrumbs = [
   { name: 'ホーム', url: '/' },
@@ -227,49 +234,29 @@ const schema = {
       <h2 style="font-family:'Noto Serif JP',serif; font-size:clamp(22px,3vw,28px); font-weight:700; color:#002147; margin:0 0 16px;">
         プレスキット
       </h2>
-      <p style="font-size:16px; color:#374151; line-height:1.8; max-width:680px; margin:0 0 40px;">
-        スペイン倶楽部のブランドガイドライン、ロゴデータ、チームプロフィール、ブランドストーリーをまとめたプレスキットです。取材・掲載の際にご活用ください。
+      <p style="font-size:16px; color:#374151; line-height:1.8; max-width:680px; margin:0 0 32px;">
+        メディアデータ、タイアップのメニュー、運営チームの紹介をまとめたプレスキットです。日本語、スペイン語、英語の3言語でご用意しています。
       </p>
-
-      <!-- 2 cards de descarga -->
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:640px; margin-bottom:32px;" class="press-kit-grid">
-
-        <!-- Japonés -->
-        <div style="background:#002147; border-radius:12px; padding:28px 24px; text-align:center;">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(200,16,46,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 14px; display:block;">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <p style="font-size:15px; font-weight:700; color:white; margin:0 0 4px;">プレスキット（日本語版）</p>
-          <p style="font-size:12px; color:rgba(255,255,255,0.5); margin:0 0 18px;">日本語版ブランド資料</p>
-          <span style="display:inline-block; background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.4); font-size:12px; font-weight:600; padding:8px 20px; border-radius:6px; cursor:not-allowed;">
-            準備中
-          </span>
-        </div>
-
-        <!-- Inglés -->
-        <div style="background:#002147; border-radius:12px; padding:28px 24px; text-align:center;">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(200,16,46,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 14px; display:block;">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <p style="font-size:15px; font-weight:700; color:white; margin:0 0 4px;">プレスキット（英語版）</p>
-          <p style="font-size:12px; color:rgba(255,255,255,0.5); margin:0 0 18px;">英語版ブランド資料</p>
-          <span style="display:inline-block; background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.4); font-size:12px; font-weight:600; padding:8px 20px; border-radius:6px; cursor:not-allowed;">
-            準備中
-          </span>
-        </div>
-
-      </div>
-
+      <ul class="press-kit-grid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; max-width:760px; margin:0 0 28px; padding:0; list-style:none;">
+        {pressKitFiles.map((f) => (
+          <li>
+            <a href={f.href} download style="display:flex; flex-direction:column; gap:8px; height:100%; background:#002147; border-radius:12px; padding:20px; color:white; text-decoration:none;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span style="font-size:16px; font-weight:700;">{f.label}</span>
+              <span style="font-size:12px; color:rgba(255,255,255,0.6);">{f.hint}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
       <p style="font-size:14px; color:#6b7280; line-height:1.7; max-width:560px;">
-        プレスキットのご要望は
-        <a href="/contact/" style="color:#C8102E; font-weight:600; text-decoration:none;">お問い合わせフォーム</a>
-        よりご連絡ください。2〜3営業日以内にお送りします。
+        メディアデータや広告掲載・タイアップのメニューは
+        <a href="/sponsors/" style="color:#C8102E; font-weight:600; text-decoration:none;">広告掲載・プレスキット</a>
+        のページでもご覧いただけます。
       </p>
-
     </div>
   </section>
 
@@ -306,7 +293,7 @@ const schema = {
       grid-template-columns: 1fr !important;
     }
     .press-kit-grid {
-      grid-template-columns: 1fr !important;
+      grid-template-columns: 1fr 1fr !important;
       max-width: 100% !important;
     }
   }

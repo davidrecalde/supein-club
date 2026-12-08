@@ -147,3 +147,5 @@
 /language/learn-spanish/start-here/    /language/learn-spanish/    301
 /b1/subjunctive/    /language/learn-spanish/b1/subjunctive/    301
 /travel/barcelona/gaudi-hidden-    /travel/barcelona/gaudi-hidden-gems/    301
+/about/sponsorship/    /sponsors/    301
+/newsroom/press-kit/    /sponsors/    301
