@@ -359,6 +359,15 @@ Decisión de David: todos los rastreadores son bienvenidos, también los bots de
 
 Si la imagen principal de un artículo es de terceros con licencia libre (Wikimedia Commons…), el frontmatter lleva `heroImageCredit` («Autor / CC BY-SA 4.0»), `heroImageCreditUrl` (página de la obra) y `heroImageLicenseUrl`. `ArticleLayout` muestra «写真：…» bajo la imagen y `SEO.astro` pone ese crédito y esa licencia en los `ImageObject` en vez del «© supein.club» por defecto (que solo vale para imágenes propias).
 
+## Aviso de imagen generada con IA (2026-12-09)
+
+Si la imagen principal de un artículo está generada con IA y muestra un lugar (ciudad, paisaje, monumento, fiesta en la calle), el frontmatter lleva `heroImageAi: true` y `ArticleLayout` muestra bajo la imagen «※AIで生成したイメージ画像です。実在の場所をそのまま写したものではありません。», para que nadie la tome por una foto real de ese sitio (decisión de David).
+
+- **Solo con IA confirmada:** metadatos del original (C2PA / IPTC `trainedAlgorithmicMedia` / SynthID de Google) o confirmación de David. Las versiones `.webp` de `src/assets/hero/` pierden esos metadatos, así que se mira el original en `Artículos/`.
+- **Solo lugares:** platos, bares, interiores e ilustraciones no llevan aviso.
+- **Marcados el 2026-12-09 (168 artículos):** las fiestas de cada mes (salvo septiembre), el Día de la Comunitat Valenciana y las tradiciones (`culture/`); las tres guías de cada provincia de `food/spain-map-*` (salvo Cádiz, sin original con metadatos) y Segovia (`travel/segovia`), que comparten imagen; y el vino español.
+- Las tarjetas y miniaturas no muestran el aviso: solo la cabecera del artículo.
+
 ## Casos especiales a documentar explícitamente
 
 **`/food/spain-map/[province]/` — colección aparte, no artículos.** Vive en la colección `spain-map` (`src/content/spain-map/`, schema propio en `content/config.ts`), no en `articles`. 53 páginas. Confirmado archivo por archivo (ver `barcelona.mdx` como referencia completa): en general **no contienen nombres de restaurantes ni negocios concretos** — es overview editorial genérico (platos típicos, barrios, FAQ) más un botón de salida (`ProvinceMapEmbed.astro`, `<a href={mapUrl} target="_blank">`, **no es un iframe embebido**) hacia un mapa de Google Maps que el copy del propio sitio describe como "curado por スペイン倶楽部" — 5 de las 53 provincias (madrid, barcelona, sevilla, valencia, pais-vasco) son guías editoriales completas creadas el 2026-05-24 en una sesión anterior con Claude; las otras 48 son entradas ligeras creadas el 2026-09-07 en esta sesión. **Diferénciar claramente esta página de cualquier futura página de rankings de restaurantes reales** (el artefacto CRE — `<CRECard>`, ver sección CRECard de `CLAUDE.md` — sí muestra negocios con nombre, rating y reseñas; `spain-map` no).

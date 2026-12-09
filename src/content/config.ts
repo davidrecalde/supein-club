@@ -90,6 +90,9 @@ const articles = defineCollection({
     heroImageCredit: z.string().optional(),
     heroImageCreditUrl: z.string().url().optional(),
     heroImageLicenseUrl: z.string().url().optional(),
+    // Imagen principal generada con IA que muestra un lugar: aviso bajo la imagen para que no se tome
+    // por una foto real de ese sitio (David, 2026-12-09). Solo con IA confirmada (metadatos o David).
+    heroImageAi: z.boolean().optional(),
     video: z.object({
       youtubeId: z.string(),
       /** YouTubeへの実際のアップロード日。省略時はpubDateを代用（SEO.astro参照）。 */
