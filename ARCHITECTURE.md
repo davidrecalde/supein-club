@@ -368,7 +368,7 @@ Bajo la imagen principal del artículo, `ArticleLayout` pone un solo pie, como e
 3. **`heroImageDesign: true`** (gráfica, texto o ilustración hecha por el equipo, como las cabeceras de `/language/` o las miniaturas de 「在スペイン日本人」): «デザイン：スペイン倶楽部編集部».
 4. **Sin licencia conocida:** nada.
 
-Marcados el 2026-12-09: 194 artículos con `heroImageAi` y 56 con `heroImageDesign`. Pendientes de confirmar con David (sin pie): Cádiz, la Sagrada Familia terminada y las 12 de «mejor época» (`travel/best-season`). Las tarjetas y miniaturas no llevan pie; solo la cabecera del artículo.
+Marcados el 2026-12-09: 186 artículos con `heroImageAi` y 64 con `heroImageDesign`. Las ilustraciones de `/language/` son diseño del equipo aunque su original lleve marca de IA (decisión de David): van con `heroImageDesign`. Pendientes de confirmar con David (sin pie): Cádiz, la Sagrada Familia terminada y las 12 de «mejor época» (`travel/best-season`). Las tarjetas y miniaturas no llevan pie; solo la cabecera del artículo.
 
 ## Casos especiales a documentar explícitamente
 
