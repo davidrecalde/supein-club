@@ -359,14 +359,16 @@ Decisión de David: todos los rastreadores son bienvenidos, también los bots de
 
 Si la imagen principal de un artículo es de terceros con licencia libre (Wikimedia Commons…), el frontmatter lleva `heroImageCredit` («Autor / CC BY-SA 4.0»), `heroImageCreditUrl` (página de la obra) y `heroImageLicenseUrl`. `ArticleLayout` muestra «写真：…» bajo la imagen y `SEO.astro` pone ese crédito y esa licencia en los `ImageObject` en vez del «© supein.club» por defecto (que solo vale para imágenes propias).
 
-## Aviso de imagen generada con IA (2026-12-09)
+## Pie de la imagen principal (2026-12-09)
 
-Si la imagen principal de un artículo está generada con IA y muestra un lugar (ciudad, paisaje, monumento, fiesta en la calle), el frontmatter lleva `heroImageAi: true` y `ArticleLayout` muestra bajo la imagen «※AIで生成したイメージ画像です。実在の場所をそのまま写したものではありません。», para que nadie la tome por una foto real de ese sitio (decisión de David).
+Bajo la imagen principal del artículo, `ArticleLayout` pone un solo pie, como en un periódico (decisión de David). Por orden de prioridad:
 
-- **Solo con IA confirmada:** metadatos del original (C2PA / IPTC `trainedAlgorithmicMedia` / SynthID de Google) o confirmación de David. Las versiones `.webp` de `src/assets/hero/` pierden esos metadatos, así que se mira el original en `Artículos/`.
-- **Solo lugares:** platos, bares, interiores e ilustraciones no llevan aviso.
-- **Marcados el 2026-12-09 (168 artículos):** las fiestas de cada mes (salvo septiembre), el Día de la Comunitat Valenciana y las tradiciones (`culture/`); las tres guías de cada provincia de `food/spain-map-*` (salvo Cádiz, sin original con metadatos) y Segovia (`travel/segovia`), que comparten imagen; y el vino español.
-- Las tarjetas y miniaturas no muestran el aviso: solo la cabecera del artículo.
+1. **`heroImageCredit`** (foto de terceros con licencia libre): «写真：Autor / licencia» (ver la sección anterior).
+2. **`heroImageAi: true`** (generada con IA): «AIで生成した画像». Solo con IA confirmada: metadatos del original en `Artículos/` (C2PA / IPTC `trainedAlgorithmicMedia` / SynthID; las versiones `.webp` de `src/assets/hero/` los pierden) o confirmación de David.
+3. **`heroImageDesign: true`** (gráfica, texto o ilustración hecha por el equipo, como las cabeceras de `/language/` o las miniaturas de 「在スペイン日本人」): «デザイン：スペイン倶楽部編集部».
+4. **Sin licencia conocida:** nada.
+
+Marcados el 2026-12-09: 194 artículos con `heroImageAi` y 56 con `heroImageDesign`. Pendientes de confirmar con David (sin pie): Cádiz, la Sagrada Familia terminada y las 12 de «mejor época» (`travel/best-season`). Las tarjetas y miniaturas no llevan pie; solo la cabecera del artículo.
 
 ## Casos especiales a documentar explícitamente
 

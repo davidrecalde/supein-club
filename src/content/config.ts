@@ -90,9 +90,12 @@ const articles = defineCollection({
     heroImageCredit: z.string().optional(),
     heroImageCreditUrl: z.string().url().optional(),
     heroImageLicenseUrl: z.string().url().optional(),
-    // Imagen principal generada con IA que muestra un lugar: aviso bajo la imagen para que no se tome
-    // por una foto real de ese sitio (David, 2026-12-09). Solo con IA confirmada (metadatos o David).
+    // Pie de la imagen principal (David, 2026-12-09), como en un periódico. Solo uno por artículo:
+    // heroImageCredit (licencia libre) > heroImageAi > heroImageDesign; sin licencia conocida, nada.
+    // heroImageAi: generada con IA, confirmada por los metadatos del original o por David → 「AIで生成した画像」.
     heroImageAi: z.boolean().optional(),
+    // heroImageDesign: gráfica, texto o ilustración hecha por el equipo → 「デザイン：スペイン倶楽部編集部」.
+    heroImageDesign: z.boolean().optional(),
     video: z.object({
       youtubeId: z.string(),
       /** YouTubeへの実際のアップロード日。省略時はpubDateを代用（SEO.astro参照）。 */
