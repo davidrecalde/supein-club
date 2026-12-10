@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+
+const articles = await getCollection('articles', ({ data }) => !data.draft && data.pillar === 'culture' && data.cluster === 'christmas');
+// Selecciona explícitamente el insignia (slug === cluster), no el primero que devuelva getCollection.
+const entry = articles.find((a) => a.id.replace(/\.(md|mdx)$/, '').split('/').pop() === 'christmas');
+
+if (!entry) {
+  throw new Error('No se encontró el artículo insignia del cluster "christmas"');
+}
+---
+<ArticleLayout entry={entry} />
